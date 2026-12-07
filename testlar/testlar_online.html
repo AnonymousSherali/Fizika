@@ -2,328 +2,129 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <script src="../theme-init.js?v=20261101m"></script>
+    <script src="../theme-init.js?v=20261101n"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="10-11-sinf fizikasi bo'yicha onlayn interaktiv test: 15 mavzu (mayatniklar, qiya tekislik, impuls, gaz qonunlari, Om qonuni, kondensator, induksiya, optika, fotoeffekt, radioaktivlik, Rezerford, Kepler) — mavzu tanlash va avtomatik baholash bilan.">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📝%3C/text%3E%3C/svg%3E">
-    <title>Onlayn Testlar - Fizika</title>
-    <link rel="stylesheet" href="../styles.css?v=20261101m">
-    <link rel="stylesheet" href="../site.css?v=20261101m">
-    <style>
-        :root {
-            --primary: #4f46e5;
-            --primary-dark: #3730a3;
-            --accent: #6366f1;
-            --accent-2: #8b5cf6;
-            --header-bg: linear-gradient(135deg, #312e81 0%, #4338ca 55%, #6366f1 100%);
-        }
-
-
-        .progress-wrap { background: var(--border); height: 10px; }
-        .progress-bar {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            height: 100%; width: 0%; transition: width 0.4s;
-        }
-
-        .content { padding: 35px; color: var(--text); }
-
-        /* Start screen */
-        .start-screen { text-align: center; }
-        .start-screen .quiz-icon { font-size: 4em; margin-bottom: 15px; }
-        .start-screen h2 { color: var(--text); margin-bottom: var(--sp-4); }
-        .start-screen p { color: var(--text-muted); line-height: 1.7; margin-bottom: 12px; }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 15px; margin: 25px 0;
-        }
-        .info-card {
-            background: var(--panel-bg);
-            border-radius: 12px; padding: 18px;
-            border-left: 4px solid var(--accent);
-        }
-        .info-card .num { font-size: 1.8em; font-weight: bold; color: var(--accent); }
-        .info-card .lbl { color: var(--text-muted); font-size: 0.9em; margin-top: 5px; }
-
-        .btn {
-            display: inline-block;
-            padding: 14px 40px;
-            background: var(--header-bg);
-            color: white; border: none; border-radius: var(--r-sm);
-            font-size: 1.1em; font-weight: bold; cursor: pointer; transition: all 0.3s;
-        }
-        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 35%, transparent); }
-        .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
-        .btn-outline { background: var(--container-bg); color: var(--accent); border: 2px solid var(--accent); }
-
-        /* Question screen */
-        .q-meta { color: var(--text-muted); font-size: 0.9em; margin-bottom: 8px; }
-        .q-tag {
-            display: inline-block;
-            background: #e7f1ff; color: #2a5298;
-            padding: 3px 12px; border-radius: 12px;
-            font-size: 0.8em; font-weight: bold; margin-bottom: 14px;
-        }
-        html.dark .q-tag, body.dark .q-tag { background: color-mix(in srgb, var(--accent) 20%, transparent); color: color-mix(in srgb, var(--accent) 55%, white); }
-        .q-text { font-size: 1.3em; color: var(--text); margin-bottom: 25px; line-height: 1.5; }
-
-        .options { display: flex; flex-direction: column; gap: 12px; }
-        .option {
-            padding: 16px 20px;
-            background: var(--panel-bg);
-            border: 2px solid var(--border);
-            border-radius: 12px; cursor: pointer; transition: all 0.2s;
-            font-size: 1.05em; display: flex; align-items: center;
-            color: var(--text);
-        }
-        .option:hover { border-color: var(--accent); }
-        .option:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-        .option .letter {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 32px; height: 32px;
-            background: var(--accent); color: white;
-            border-radius: 50%; font-weight: bold;
-            margin-right: 14px; flex-shrink: 0;
-        }
-        .option.selected { border-color: var(--accent); background: #e7f1ff; color: #1e3c72; }
-        html.dark .option.selected, body.dark .option.selected { background: color-mix(in srgb, var(--accent) 18%, var(--panel-bg)); color: var(--text); }
-        html.dark .review-item.ok, body.dark .review-item.ok {
-            background: color-mix(in srgb, #10b981 14%, var(--panel-bg));
-        }
-        html.dark .review-item.no, body.dark .review-item.no {
-            background: color-mix(in srgb, #ef4444 14%, var(--panel-bg));
-        }
-        html.dark .review-item .rq, body.dark .review-item .rq { color: var(--text); }
-        html.dark .review-item .ra, body.dark .review-item .ra { color: var(--text-muted); }
-
-        .nav-row { display: flex; justify-content: space-between; margin-top: 30px; gap: 12px; }
-
-        /* Result screen */
-        .result-screen { text-align: center; }
-        .result-screen h2 { color: var(--text); }
-        .score-circle {
-            width: 180px; height: 180px; margin: 20px auto;
-            border-radius: 50%;
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            color: white; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
-        .score-circle .pct { font-size: 3em; font-weight: bold; }
-        .score-circle .frac { opacity: 0.9; }
-        .grade { font-size: 1.6em; font-weight: bold; margin: 15px 0; color: var(--text); }
-        .result-detail { color: var(--text-muted); margin-bottom: 20px; line-height: 1.7; }
-
-        .review-list { text-align: left; margin: 25px 0; }
-        .review-item { padding: 14px 18px; border-radius: 10px; margin-bottom: 10px; border-left: 4px solid; }
-        .review-item.ok { background: #d4edda; border-color: #28a745; }
-        .review-item.no { background: #f8d7da; border-color: #dc3545; }
-        .review-item .rq { font-weight: bold; margin-bottom: 6px; color: #222; }
-        .review-item .ra { font-size: 0.92em; color: #444; }
-
-        .review-item .rx { font-size: 0.9em; margin-top: 8px; padding-top: 8px;
-                           border-top: 1px dashed rgba(0,0,0,0.15); color: #334155; line-height: 1.55; }
-        html.dark .review-item .rx, body.dark .review-item .rx { color: var(--text-muted); border-top-color: rgba(255,255,255,0.15); }
-
-        /* Mavzular bo'yicha natija */
-        .topic-stats { text-align: left; margin: 10px auto 6px; max-width: 520px; display: grid; gap: 10px; }
-        .topic-row__head { display: flex; justify-content: space-between; gap: 10px; font-size: 0.9rem;
-                           font-weight: 600; color: var(--text); margin-bottom: 4px; }
-        .topic-row__head span:last-child { color: var(--text-muted); font-variant-numeric: tabular-nums; }
-        .topic-bar { height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
-        .topic-bar > i { display: block; height: 100%; border-radius: inherit; }
-
-        /* Mavzu va savollar sonini tanlash */
-        .picker { text-align: left; margin: 26px 0 0; }
-        .picker__head { display: flex; align-items: center; justify-content: space-between;
-                        gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-        .picker h3 { font-size: 1.02rem; color: var(--text); margin: 0; }
-        .picker h3 small { font-weight: 500; color: var(--text-muted); font-size: 0.85em; }
-        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-        .chip { position: relative; display: inline-flex; max-width: 100%; cursor: pointer; }
-        .chip input, .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
-        .chip__body {
-            display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
-            padding: 8px 12px 8px 10px; border-radius: 999px;
-            border: 1.5px solid var(--border); background: var(--panel-bg); color: var(--text);
-            font-size: 0.92rem; font-weight: 600; line-height: 1.25; user-select: none;
-            transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-        }
-        .chip__body::before {
-            content: ''; flex-shrink: 0; width: 18px; height: 18px; border-radius: 6px;
-            border: 2px solid color-mix(in srgb, var(--text-muted) 70%, transparent);
-            display: inline-flex; align-items: center; justify-content: center;
-            font-size: 12px; font-weight: 800; color: #fff; box-sizing: border-box;
-        }
-        .chip__n {
-            font-size: 0.74rem; font-weight: 700; color: var(--text-muted);
-            background: var(--container-bg); border: 1px solid var(--border);
-            border-radius: 999px; padding: 1px 7px; font-variant-numeric: tabular-nums;
-        }
-        .chip:hover .chip__body { border-color: var(--accent); }
-        .chip input:checked + .chip__body {
-            border-color: var(--accent);
-            background: color-mix(in srgb, var(--accent) 13%, var(--panel-bg));
-        }
-        .chip input:checked + .chip__body::before { content: '✓'; background: var(--accent); border-color: var(--accent); }
-        .chip input:indeterminate + .chip__body::before { content: '–'; background: var(--accent); border-color: var(--accent); }
-        .chip input:focus-visible + .chip__body { outline: 3px solid var(--accent); outline-offset: 2px; }
-        .chip--all .chip__body { padding: 6px 12px 6px 9px; font-size: 0.88rem; }
-
-        .seg {
-            display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; max-width: 460px;
-            background: var(--panel-bg); border: 1.5px solid var(--border); border-radius: 14px; padding: 4px;
-        }
-        .seg label { position: relative; display: block; }
-        .seg span {
-            display: block; text-align: center; padding: 9px 4px; border-radius: 10px;
-            font-weight: 700; color: var(--text-muted); cursor: pointer; user-select: none;
-            transition: background 0.2s, color 0.2s;
-        }
-        .seg label:hover span { color: var(--text); }
-        .seg input:checked + span { background: var(--header-bg); color: #fff;
-                                    box-shadow: 0 4px 12px color-mix(in srgb, var(--primary) 30%, transparent); }
-        .seg input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
-        .sel-summary { text-align: left; margin: 14px 0 0 !important; font-size: 0.95em; }
-        .sel-summary strong { color: var(--text); }
-        .sel-summary.warn { color: #dc2626 !important; font-weight: 600; }
-        html.dark .sel-summary.warn, body.dark .sel-summary.warn { color: #f87171 !important; }
-        .start-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-
-        .hidden { display: none; }
-
-        @media (max-width: 600px) {
-            .start-actions .btn { width: 100%; }
-            .chip__body { font-size: 0.88rem; padding: 7px 10px 7px 8px; gap: 6px; }
-            .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
-            .info-card { padding: 12px 14px; }
-            .info-card .num { font-size: 1.5em; }
-            .score-circle { width: 150px; height: 150px; }
-            .score-circle .pct { font-size: 2.5em; }
-            .content { padding: 20px 16px; }
-            .q-text { font-size: 1.1em; }
-            .header h1 { font-size: 1.7em; }
-            .header { padding: 24px 16px; }
-            .option { padding: 13px 14px; font-size: 0.98em; }
-            .btn { padding: 12px 26px; font-size: 1em; }
-            .nav-row { flex-direction: column-reverse; }
-            .nav-row .btn { width: 100%; }
-        }
-    </style>
+    <title>Onlayn testlar — Fizika 10–11</title>
+    <link rel="stylesheet" href="../styles.css?v=20261101n">
+    <link rel="stylesheet" href="../site.css?v=20261101n">
+    <link rel="stylesheet" href="../home.css?v=20261101n">
 </head>
-<body class="page">
+<body class="home test-page">
     <nav class="site-nav" data-site-header aria-label="Asosiy menyu"></nav>
-    <div class="container">
-        <div class="header">
-            <a href="../index.html" class="back-link">← Bosh sahifa</a>
-            <h1>📝 Onlayn Testlar</h1>
-            <p>10–11-sinf fizikasi: 15 mavzu bo'yicha test va masalalar</p>
+
+    <header class="page-hero">
+        <div class="wrap">
+            <a class="crumb" href="../index.html">← Bosh sahifa</a>
+            <h1>Onlayn testlar</h1>
+            <p class="sub">10–11-sinf fizikasi: <strong id="topicTotal">15</strong> ta mavzu bo'yicha test savollari va hisoblash masalalari — avtomatik baholash, izohlar va mavzular tahlili bilan.</p>
         </div>
+    </header>
 
-        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <main>
+        <section class="block block--soft catalog-page">
+            <div class="wrap">
+                <div class="test-layout">
+                    <!-- Mavzular (chap panel) -->
+                    <aside class="test-topics" aria-labelledby="topicsLbl">
+                        <div class="test-topics__head">
+                            <h3 id="topicsLbl">Mavzular</h3>
+                            <label class="check check--all"><input type="checkbox" id="allTopics"><span>Hammasi</span></label>
+                        </div>
+                        <div id="topicChips" role="group" aria-labelledby="topicsLbl"></div>
+                    </aside>
 
-        <div class="content">
-            <!-- START -->
-            <div id="startScreen" class="start-screen">
-                <div class="quiz-icon">🎯</div>
-                <h2>Bilimingizni sinab ko'ring!</h2>
-                <p>Test 10–11-sinf fizikasining <strong id="topicTotal">15</strong> ta mavzusini qamrab oladi:
-                   har bir mavzuda asosiy bilim, chuqur tushunish va hisoblash masalalari bor.
-                   Kerakli mavzularni va savollar sonini tanlang.</p>
+                    <div class="test-main">
+                        <div class="progress-wrap" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+                        <!-- START -->
+                        <div id="startScreen" class="tcard start-screen">
+                            <h2>Bilimingizni sinab ko'ring</h2>
+                            <p class="muted-p">Mavzularni va savollar sonini tanlang. Savollar va variantlar har safar aralashtiriladi; tanlovingiz eslab qolinadi.</p>
 
-                <section class="picker" aria-labelledby="topicsLbl">
-                    <div class="picker__head">
-                        <h3 id="topicsLbl">Mavzular</h3>
-                        <label class="chip chip--all">
-                            <input type="checkbox" id="allTopics">
-                            <span class="chip__body">Hammasi</span>
-                        </label>
+                            <div class="picker" aria-labelledby="countLbl">
+                                <h3 id="countLbl">Test savollari soni <small>(tanlangan mavzulardan tasodifiy)</small></h3>
+                                <div class="seg" role="radiogroup" aria-labelledby="countLbl" id="countSeg">
+                                    <label><input type="radio" name="qcount" value="10"><span>10</span></label>
+                                    <label><input type="radio" name="qcount" value="20"><span>20</span></label>
+                                    <label><input type="radio" name="qcount" value="40"><span>40</span></label>
+                                    <label><input type="radio" name="qcount" value="all"><span>Hammasi</span></label>
+                                </div>
+                            </div>
+
+                            <p class="sel-summary" id="selSummary" aria-live="polite"></p>
+
+                            <div class="info-grid">
+                                <div class="info-card"><div class="num" id="totalQ">20</div><div class="lbl">Test savoli</div></div>
+                                <div class="info-card"><div class="num" id="totalP">9</div><div class="lbl">Hisoblash masalasi</div></div>
+                                <div class="info-card"><div class="num" id="totalMin">~10</div><div class="lbl">Daqiqa (test)</div></div>
+                                <div class="info-card"><div class="num">60%</div><div class="lbl">O'tish balli</div></div>
+                            </div>
+
+                            <div class="start-actions">
+                                <button class="mode" id="startBtn" data-click="startQuiz()">
+                                    <span class="mode__icon" aria-hidden="true">▶️</span>
+                                    <span><b>Test savollari</b><small>To'rt variantdan to'g'risini belgilaysiz</small></span>
+                                </button>
+                                <button class="mode mode--calc" id="calcBtn" data-click="startCalc()">
+                                    <span class="mode__icon" aria-hidden="true">🧮</span>
+                                    <span><b>Hisoblash masalalari</b><small>Javobni o'zingiz hisoblab kiritasiz</small></span>
+                                </button>
+                            </div>
+                            <p class="kbd-note">⌨️ Klaviatura: <strong>A–D</strong> javob tanlash, <strong>← →</strong> navigatsiya.</p>
+                        </div>
+
+                        <!-- QUESTION -->
+                        <div id="quizScreen" class="tcard hidden">
+                            <div class="q-meta" id="qCounter">Savol 1 / 40</div>
+                            <span class="q-tag" id="qTag">Rezerford · Asosiy</span>
+                            <div class="q-text" id="qText"></div>
+                            <div class="options" id="options" role="radiogroup" aria-label="Javob variantlari"></div>
+                            <div class="nav-row">
+                                <button class="btn btn-outline" id="prevBtn" data-click="prevQuestion()">← Oldingi</button>
+                                <button class="btn" id="nextBtn" data-click="nextQuestion()" disabled>Keyingi →</button>
+                            </div>
+                        </div>
+
+                        <!-- CALC -->
+                        <div id="calcScreen" class="tcard hidden">
+                            <div class="q-meta" id="pCounter">Masala 1 / 9</div>
+                            <span class="q-tag" id="pTag">Rezerford · Hisoblash</span>
+                            <div class="q-text" id="pText"></div>
+                            <div class="p-row">
+                                <input type="text" inputmode="decimal" autocomplete="off" id="pInput" placeholder="Javob (masalan 1,66 yoki 1.66)" aria-label="Raqamli javob">
+                                <span id="pUnit" class="p-unit"></span>
+                                <button class="btn" id="pCheckBtn" data-click="checkProblem()">Tekshirish</button>
+                            </div>
+                            <div id="pFeedback" class="p-feedback"></div>
+                            <div class="nav-row">
+                                <button class="btn btn-outline" data-click="exitCalc()">← Chiqish</button>
+                                <button class="btn" id="pNextBtn" data-click="nextProblem()" disabled>Keyingi →</button>
+                            </div>
+                        </div>
+
+                        <!-- RESULT -->
+                        <div id="resultScreen" class="tcard result-screen hidden">
+                            <h2>Natija</h2>
+                            <div class="score-circle" id="scoreCircle">
+                                <div class="pct" id="scorePct">0%</div>
+                                <div class="frac" id="scoreFrac">0/40</div>
+                            </div>
+                            <div class="grade" id="gradeText"></div>
+                            <div class="result-detail" id="resultDetail"></div>
+                            <div class="topic-stats" id="topicStats" aria-label="Mavzular bo'yicha natija"></div>
+                            <div class="review-list" id="reviewList"></div>
+                            <button class="btn" data-click="restartQuiz()">🔄 Qaytadan yechish</button>
+                        </div>
                     </div>
-                    <div class="chips" id="topicChips" role="group" aria-labelledby="topicsLbl"></div>
-                </section>
-
-                <section class="picker" aria-labelledby="countLbl">
-                    <div class="picker__head">
-                        <h3 id="countLbl">Test savollari soni <small>(tanlangan mavzulardan tasodifiy)</small></h3>
-                    </div>
-                    <div class="seg" role="radiogroup" aria-labelledby="countLbl" id="countSeg">
-                        <label><input type="radio" name="qcount" value="10"><span>10</span></label>
-                        <label><input type="radio" name="qcount" value="20"><span>20</span></label>
-                        <label><input type="radio" name="qcount" value="40"><span>40</span></label>
-                        <label><input type="radio" name="qcount" value="all"><span>Hammasi</span></label>
-                    </div>
-                </section>
-
-                <p class="sel-summary" id="selSummary" aria-live="polite"></p>
-
-                <div class="info-grid">
-                    <div class="info-card"><div class="num" id="totalQ">20</div><div class="lbl">Test savoli</div></div>
-                    <div class="info-card"><div class="num" id="totalP">9</div><div class="lbl">Hisoblash masalasi</div></div>
-                    <div class="info-card"><div class="num" id="totalMin">~10</div><div class="lbl">Daqiqa (test)</div></div>
-                    <div class="info-card"><div class="num">60%</div><div class="lbl">O'tish balli</div></div>
-                </div>
-                <p style="font-size:0.9em; color:var(--text-muted);">Test savollarida javobni belgilaysiz;
-                   hisoblash masalalarida raqamli javobni o'zingiz hisoblab kiritasiz.<br>
-                   Savollar va variantlar har safar aralashtiriladi; tanlovingiz eslab qolinadi.
-                   ⌨️ Klaviatura: <strong>A–D</strong> javob tanlash, <strong>← →</strong> navigatsiya.</p>
-                <br>
-                <div class="start-actions">
-                    <button class="btn" id="startBtn" data-click="startQuiz()">▶️ Test Savollari</button>
-                    <button class="btn" id="calcBtn" style="background: linear-gradient(135deg, var(--accent-2), #db2777);" data-click="startCalc()">🧮 Hisoblash Masalalari</button>
                 </div>
             </div>
-
-            <!-- QUESTION -->
-            <div id="quizScreen" class="hidden">
-                <div class="q-meta" id="qCounter">Savol 1 / 40</div>
-                <span class="q-tag" id="qTag">Rezerford · Asosiy</span>
-                <div class="q-text" id="qText"></div>
-                <div class="options" id="options" role="radiogroup" aria-label="Javob variantlari"></div>
-                <div class="nav-row">
-                    <button class="btn btn-outline" id="prevBtn" data-click="prevQuestion()">← Oldingi</button>
-                    <button class="btn" id="nextBtn" data-click="nextQuestion()" disabled>Keyingi →</button>
-                </div>
-            </div>
-
-            <!-- CALC -->
-            <div id="calcScreen" class="hidden">
-                <div class="q-meta" id="pCounter">Masala 1 / 9</div>
-                <span class="q-tag" id="pTag">Rezerford · Hisoblash</span>
-                <div class="q-text" id="pText"></div>
-                <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-                    <input type="text" inputmode="decimal" autocomplete="off" id="pInput" placeholder="Javob (masalan 1,66 yoki 1.66)"
-                           style="flex:1; min-width:140px; padding:14px 18px; font-size:1.1em; border:2px solid var(--border);
-                                  border-radius:12px; background:var(--panel-bg); color:var(--text);"
-                           aria-label="Raqamli javob">
-                    <span id="pUnit" style="font-weight:bold; font-size:1.1em;"></span>
-                    <button class="btn" id="pCheckBtn" data-click="checkProblem()">Tekshirish</button>
-                </div>
-                <div id="pFeedback" style="margin-top:18px;"></div>
-                <div class="nav-row">
-                    <button class="btn btn-outline" data-click="exitCalc()">← Chiqish</button>
-                    <button class="btn" id="pNextBtn" data-click="nextProblem()" disabled>Keyingi →</button>
-                </div>
-            </div>
-
-            <!-- RESULT -->
-            <div id="resultScreen" class="result-screen hidden">
-                <h2>Natija</h2>
-                <div class="score-circle" id="scoreCircle">
-                    <div class="pct" id="scorePct">0%</div>
-                    <div class="frac" id="scoreFrac">0/40</div>
-                </div>
-                <div class="grade" id="gradeText"></div>
-                <div class="result-detail" id="resultDetail"></div>
-                <div class="topic-stats" id="topicStats" aria-label="Mavzular bo'yicha natija"></div>
-                <div class="review-list" id="reviewList"></div>
-                <button class="btn" data-click="restartQuiz()">🔄 Qaytadan Yechish</button>
-            </div>
-        </div>
-    </div>
+        </section>
+    </main>
 
     <footer class="site-foot" data-site-footer></footer>
-    <script src="../theme.js?v=20261101m"></script>
-    <script src="bank.js?v=20261101m"></script>
-    <script src="testlar_online.js?v=20261101m"></script>
+    <script src="../theme.js?v=20261101n"></script>
+    <script src="bank.js?v=20261101n"></script>
+    <script src="testlar_online.js?v=20261101n"></script>
 </body>
 </html>
