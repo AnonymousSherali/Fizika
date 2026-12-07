@@ -17,7 +17,7 @@ from apps.simulations.serializers import lang
 
 from . import services
 from .importers import import_questions_xlsx
-from .models import Attempt, AttemptItem, Problem, Question, Status, Topic
+from .models import Attempt, AttemptItem, Pool, Problem, Question, Status, Topic
 from .serializers import (
     AnswerSerializer,
     AttemptListSerializer,
@@ -40,8 +40,14 @@ class TopicListView(APIView):
     @method_decorator(vary_on_headers("Accept-Language"))
     def get(self, request):
         qs = Topic.objects.annotate(
-            n_questions=Count("questions", filter=Q(questions__status=Status.APPROVED), distinct=True),
-            n_problems=Count("problems", filter=Q(problems__status=Status.APPROVED), distinct=True),
+            # Ochiq mashq banki (sahifadagi mavzu tanlovi uchun)
+            n_questions=Count("questions", filter=Q(questions__status=Status.APPROVED, questions__pool=Pool.MASHQ),
+                              distinct=True),
+            n_problems=Count("problems", filter=Q(problems__status=Status.APPROVED, problems__pool=Pool.MASHQ),
+                             distinct=True),
+            # Yopiq nazorat banki — o'qituvchi topshiriq tuzayotganda qancha savol borligini ko'radi
+            n_control=Count("questions", filter=Q(questions__status=Status.APPROVED, questions__pool=Pool.NAZORAT),
+                            distinct=True),
         )
         return Response(TopicSerializer(qs, many=True).data)
 
@@ -93,9 +99,11 @@ class BankView(APIView):
         import random
 
         topics = list(Topic.objects.order_by("order", "id"))
-        questions = (Question.objects.filter(status=Status.APPROVED).select_related("topic")
+        # Faqat ochiq mashq banki: nazorat savollari javoblari bilan saytga chiqmasin
+        questions = (Question.objects.filter(status=Status.APPROVED, pool=Pool.MASHQ).select_related("topic")
                      .order_by("topic__order", "level", "id"))
-        problems = Problem.objects.filter(status=Status.APPROVED).select_related("topic").order_by("topic__order", "id")
+        problems = (Problem.objects.filter(status=Status.APPROVED, pool=Pool.MASHQ).select_related("topic")
+                    .order_by("topic__order", "id"))
         rng = random.SystemRandom()
         out_p = []
         for p in problems:

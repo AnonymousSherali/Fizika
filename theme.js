@@ -243,7 +243,7 @@ window.Fizika.esc = function (s) {
         };
         document.head.appendChild(d);
     }
-    var I18N_VER = '20261101j';
+    var I18N_VER = '20261101k';
     window.fizikaLang = getLang;
 
     // ----- Scroll-to-top ko'rinishi -----
@@ -304,24 +304,10 @@ window.Fizika.esc = function (s) {
         }
     }
 
-    // ----- O'qituvchi rejimi (?oqituvchi=1 / ?oqituvchi=0) -----
-    // Har qanday sahifadan yoqiladi; modellarda kutilgan natijalarni model-tools.js ko'rsatadi
+    // ----- Eski URL bayrog'idagi «o'qituvchi rejimi» olib tashlandi -----
+    // Kutilgan natijalar endi faqat o'qituvchi hisobiga serverdan beriladi. Eski bayroqni tozalaymiz.
     function initTeacherFlag() {
-        var q = null;
-        try { q = new URLSearchParams(location.search).get('oqituvchi'); } catch (e) {}
-        if (q !== '1' && q !== '0') return;
-        try {
-            if (q === '1') localStorage.setItem('fizika-teacher', '1');
-            else localStorage.removeItem('fizika-teacher');
-        } catch (e) {}
-        var t = document.createElement('div');
-        t.className = 'toast';
-        t.setAttribute('role', 'status');
-        t.textContent = q === '1' ? '👩‍🏫 O\'qituvchi rejimi yoqildi — modellarda kutilgan natijalar ko\'rinadi'
-                                  : 'O\'qituvchi rejimi o\'chirildi';
-        document.body.appendChild(t);
-        setTimeout(function () { t.classList.add('toast--hide'); }, 3200);
-        setTimeout(function () { t.remove(); }, 3800);
+        try { localStorage.removeItem('fizika-teacher'); } catch (e) {}
     }
 
     // ----- Backend bilan aloqa (api.js) va hisob tugmasi -----

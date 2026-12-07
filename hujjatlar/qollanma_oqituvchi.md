@@ -114,7 +114,12 @@ nashr qilinsa — barcha o'qituvchilar ko'radi; rad etilsa — sababi izohda yoz
 ## 8. O'qituvchi rejimi modellarda
 
 Hisobingiz bilan kirganingizda model sahifalarida **kutilgan natijalar** (o'quvchilarga ko'rinmaydi) chiqadi —
-darsga tayyorlanishda va tekshirishda qulay.
+darsga tayyorlanishda va tekshirishda qulay. Proyektorda ko'rsatishdan oldin «Yashirish» tugmasini bosing.
+
+**Nazorat testlari haqida.** Mashq sahifasidagi savollarning javoblari saytda ochiq, shuning uchun topshiriq
+testi faqat yopiq **nazorat bankidan** tuziladi. «Yangi topshiriq» formasida har mavzu yonida nechta nazorat
+savoli borligi ko'rsatiladi. Yetmasa — «Savollarim» bo'limida o'zingiz qo'shing yoki Excel'dan yuklang: sizning
+savollaringiz darhol sizning testlaringizda ishlatiladi va o'quvchilarga mashq sahifasida ko'rinmaydi.
 
 ## 9. Profil
 

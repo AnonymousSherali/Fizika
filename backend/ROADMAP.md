@@ -186,8 +186,8 @@ Belgilar: ✅ bajarildi · 🟡 qisman · ⬜ navbatda · ➖ olib tashlandi (bu
 | Nazorat testida savol o'tkazib yuborilishi, ruscha rejimda avto-yakunlash, ochiq yo'naltirish (next=) | ✅ | |
 | Excel/CSV formula in'ektsiyasi | ✅ | |
 | Kesh versiyasi qo'lda — `tools/bump_version.py` + CI tekshiruvi | ✅ | |
-| Mashq banki to'g'ri javoblar bilan ochiq; nazorat testi o'sha banklardan | 🟡 | buyurtmachi qarori kerak (README → «Muhim kelishuvlar») |
-| `?oqituvchi=1` bilan kutilgan natijalar hammaga ochiq | 🟡 | buyurtmachi qarori kerak |
+| Mashq banki to'g'ri javoblar bilan ochiq; nazorat testi o'sha banklardan | ✅ | `pool` maydoni: mashq/nazorat; topshiriq testi faqat nazorat (+ parametrli masalalar) |
+| `?oqituvchi=1` bilan kutilgan natijalar hammaga ochiq | ✅ | olib tashlandi; natijalar faqat o'qituvchiga serverdan (`data/expected.json`) |
 
 ## Frontend kodini tartibga keltirish ✅
 | Band | Holat | Izoh |
@@ -217,7 +217,7 @@ yangi sahifalar shu uslubdagi statik HTML. Backend ishlamasa sayt hozirgidek (of
 | FT-4.2 Model jurnali avtomatik saqlanadi (2 s), holat ko'rsatiladi | ✅ | |
 | FT-4.3 Internet yo'q — navbatga, ulanganda yuboriladi | ✅ | |
 | Modelda topshiriq rejimi (`?topshiriq=`): banner, o'qituvchi qadamlari, «Topshirish», avto-tekshiruv natijasi, qaytarilgan izoh | ✅ | |
-| O'qituvchi rejimi rol bo'yicha (kutilgan natijalar serverdan) | ✅ | `?oqituvchi=1` ham ishlaydi |
+| O'qituvchi rejimi rol bo'yicha (kutilgan natijalar serverdan) | ✅ | faqat rol bo'yicha |
 | `oquvchi/index.html`: topshiriqlar (holat, baho, izoh), jurnallar (CSV), test natijalari, sinfga qo'shilish | ✅ | |
 | `testlar/nazorat.html`: nazorat testi (taymer, navigatsiya, davom ettirish, natija va xatolar tahlili) | ✅ | |
 | `oqituvchi/index.html`: sinflar, kod/havola, o'quvchilar (import, parol, ko'chirish), **login kartochkalari (chop etish/PDF)** | ✅ | FT-1.2 kartochkalar |

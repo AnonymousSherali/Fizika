@@ -632,117 +632,21 @@
         };
     }
 
-    // ---------- O'qituvchi rejimi: kutilgan natijalar ----------
-    // Yoqish: sahifa manziliga ?oqituvchi=1 qo'shing (bir marta — eslab qolinadi);
-    // o'chirish: ?oqituvchi=0 yoki kutilgan natijalar blokidagi «Yashirish».
-    var TEACHER = {
-        'mayatnik_model.html': [
-            'L = 1.00 m, θ = 10°: T ≈ 2.006 s, g o\'lch. ≈ 9.77 m/s² (xatolik ≈ 0.4%)',
-            'L = 0.5 / 1.5 / 2 m: T ≈ 1.419 / 2.457 / 2.837 s — g har safar ≈ 9.8 m/s²',
-            'θ = 20°: xatolik ≈ 1.5%; θ = 45°: ≈ 7.5%; θ = 60°: ≈ 13% (g ≈ 8.5 m/s²) — T = 2π√(L/g) faqat kichik burchakda aniq',
-            'Grafik: T² ning L ga bog\'liqligi to\'g\'ri chiziq, qiyalik 4π²/g ≈ 4.02 s²/m'],
-        'prujinali_mayatnik_model.html': [
-            'm = 0.5 kg, k = 20 N/m: T ≈ 0.993 s',
-            'm = 1 kg: T ≈ 1.405 s (√2 marta); k = 80 N/m, m = 0.5 kg: T ≈ 0.497 s (2 marta kam)',
-            'Amplituda davrga ta\'sir qilmaydi (garmonik tebranish)',
-            'b > 0 da to\'liq energiya E eksponensial kamayadi, davr juda oz ortadi'],
-        'qiya_tekislik_model.html': [
-            'μ = 0.20: FIK = sinα / (sinα + μ·cosα)',
-            'α = 15°: ≈ 57.3%; 25°: ≈ 70.0%; 35°: ≈ 77.8%; 45°: ≈ 83.3% — burchak ortsa FIK ortadi',
-            'Massa FIK ga ta\'sir qilmaydi: foydali ish ham, ishqalanish ishi ham m ga proporsional'],
-        'om_qonuni_model.html': [
-            'U = 6 V, R = 10 Ω: I = 0.60 A, P = 3.6 W',
-            'U = 12 V: I = 1.20 A (2 marta), P = 14.4 W (4 marta — ogohlantirish chiqadi)',
-            'U = 6 V, R = 20 Ω: I = 0.30 A (2 marta kam)',
-            'Grafik: I(U) to\'g\'ri chiziq, qiyalik 1/R'],
-        'induksiya_model.html': [
-            'Maks. |EYK| tezlikka taxminan proporsional: 0.5x → 2x da ≈ 4 marta ortadi',
-            'N = 10 → 25: EYK ≈ 2.5 marta ortadi (ε = −N·ΔΦ/Δt)',
-            'Magnit to\'xtasa ΔΦ/Δt = 0 → EYK = 0, galvanometr nolni ko\'rsatadi'],
-        'rezerford_model.html': [
-            'v = 1.0·10⁷ m/s: E ≈ 2.07 MeV, r_min ≈ 110 fm',
-            'v = 3.0·10⁷ m/s: E 9 marta katta, r_min ≈ 12.2 fm (9 marta kichik, r_min ∝ 1/v²)',
-            'Tez zarralar kamroq og\'adi — sochilish foizi kamayadi'],
-        'kepler_model.html': [
-            'Yer: perigeliy ≈ 0.983 AU, afeliy ≈ 1.017 AU; Mars: ≈ 1.38 / 1.66 AU',
-            'e ortganda orbita cho\'ziladi, Quyosh fokus markazdan uzoqlashadi',
-            '2-qonun: yuzalar nisbati ≈ 1.00',
-            '3-qonun: barcha sayyoralarda T²/a³ ≈ 1 (yil²/AU³) — bitta markaziy jism (Quyosh) atrofida'],
-        'otilgan_jism_model.html': [
-            'v₀ = 20 m/s, h₀ = 0: L(30°) = L(60°) ≈ 35.31 m (sin60° = sin120°)',
-            'Eng katta L: α = 45° da ≈ 40.77 m (40° va 50° da ≈ 40.16 m)',
-            'H(30°) ≈ 5.10 m, H(60°) ≈ 15.29 m',
-            'h₀ = 10 m: 40° da L ≈ 49.77 m, 45° da ≈ 49.08 m — eng qulay burchak ≈ 39°'],
-        'gaz_qonunlari_model.html': [
-            'Boshlang\'ich: V = 2.00 L, T = 300 K, p ≈ 62.3 kPa',
-            'Izotermik V: 2 → 1 L: p ≈ 124.7 kPa (2 marta), pV ≈ 124.65 J o\'zgarmas',
-            'Izobarik T: 300 → 600 K: V = 2 L (2 marta), V/T ≈ 3.333 mL/K',
-            'Izoxorik T: 600 → 300 K: p 2 marta kamayadi, p/T ≈ 207.8 Pa/K — gaz boshlang\'ich holatga qaytadi'],
-        'kondensator_model.html': [
-            'S = 100 cm², d = 2 mm, havo, U = 20 V: C ≈ 44.25 pF, q ≈ 0.885 nC, E = 10 kV/m, W ≈ 8.85 nJ',
-            'd = 4 mm (ulangan): C, q, E — 2 marta kam',
-            'Shisha (ε = 7): C va q — 7 marta katta (≈ 309.8 pF, 6.2 nC)',
-            'Uzilgan, d: 2 → 4 mm: q o\'zgarmas, U = 40 V (2 marta), E o\'zgarmas, W 2 marta ortadi — plastinkalarni ajratishda bajarilgan ish hisobiga'],
-        'impuls_model.html': [
-            'Elastik, m₁ = m₂ = 1 kg, v₁ = 2 m/s, v₂ = 0: tezliklar almashinadi (v₁′ = 0, v₂′ = 2 m/s)',
-            'Noelastik, m₁ = m₂: umumiy tezlik 1 m/s, kinetik energiyaning yarmi issiqlikka aylanadi',
-            'Elastik, m₁ = 1 kg, m₂ = 4 kg, v₁ = 2 m/s: v₁′ = −1.2 m/s (orqaga qaytadi), v₂′ = 0.8 m/s',
-            'Qisman elastik, k = 0.5 (m₁ = m₂ = 1 kg, v₁ = 2): v₁′ = 0.5, v₂′ = 1.5 m/s, Q = 0.75 J',
-            'Noelastik, v₁ = +2, v₂ = −2 m/s: aravachalar to\'xtaydi, p = 0, butun Eₖ = 4 J issiqlikka aylanadi',
-            'Barcha holatlarda umumiy impuls saqlanadi (Δp = 0)'],
-        'yoruglik_sinishi_model.html': [
-            'Havo → shisha (n = 1.5): α = 30° → β ≈ 19.5°; 45° → ≈ 28.1°; 60° → ≈ 35.3°; sinα/sinβ = 1.5',
-            'Impuls tezligi: v₁/v₂ = n₂/n₁ = 1.5 (havoda 3.00, shishada 2.00·10⁸ m/s)',
-            'Shisha → havo: chegaraviy burchak α_kr = arcsin(1/1.5) ≈ 41.8°',
-            'Suv → havo: α_kr ≈ 48.8°; olmos → havo: ≈ 24.4°'],
-        'linza_model.html': [
-            'F = 10 cm, d = 30 cm (3F): f = 15 cm, Γ = 0.5 — haqiqiy, teskari, kichiklashgan',
-            'd = 20 cm (2F): f = 20 cm, Γ = 1 — haqiqiy, teskari, kattaligi teng',
-            'd = 15 cm (1.5F): f = 30 cm, Γ = 2 — haqiqiy, teskari, kattalashgan',
-            'd = 5 cm (0.5F): f = −10 cm, Γ = 2 — mavhum, to\'g\'ri, kattalashgan (lupa), ekranda tutib bo\'lmaydi',
-            'Har qatorda 1/d + 1/f = 10 dptr; sochuvchi linza (F = −10 cm), d = 20 cm: f ≈ −6.67 cm'],
-        'fotoeffekt_model.html': [
-            'Sezyi (A ≈ 1.9 eV): λ_kr = hc/A ≈ 654 nm',
-            'λ = 400 nm: hν ≈ 3.11 eV, E_k max ≈ 1.21 eV, to\'xtatuvchi kuchlanish ≈ 1.21 V',
-            'Rux (A = 4.3 eV): 400 nm da fotoeffekt yo\'q (λ_kr ≈ 289 nm); 250 nm da U_t ≈ 0.67 V',
-            'Yorug\'lik intensivligi tok kuchini o\'zgartiradi, lekin to\'xtatuvchi kuchlanishni emas'],
-        'radioaktiv_yemirilish_model.html': [
-            'N₀ = 400, T½ = 5 s: t = 5 / 10 / 15 s da N ≈ 200 / 100 / 50 (statistik tebranish ±√N, masalan ±10–14)',
-            'N₀ = 100 da nisbiy tebranish kattaroq (≈ ±10%) — qonun statistik',
-            'Har bir yadroning yemirilish vaqtini oldindan aytib bo\'lmaydi, lekin ko\'p yadrolar uchun N = N₀·2^(−t/T½)']
-    };
-
-    function initTeacherMode() {
-        var on = false;
-        try {
-            var q = new URLSearchParams(location.search).get('oqituvchi');
-            if (q === '1') localStorage.setItem('fizika-teacher', '1');
-            if (q === '0') localStorage.removeItem('fizika-teacher');
-            on = localStorage.getItem('fizika-teacher') === '1';
-        } catch (e) {}
-        if (on) showTeacherBox(TEACHER[currentFile()]);
-    }
-
-    function showTeacherBox(list, replace) {
+    // ---------- O'qituvchi uchun: kutilgan natijalar ----------
+    // Faqat o'qituvchi hisobi bilan kirganda serverdan keladi (api: simulations/<slug>/expected/).
+    // Avval natijalar shu faylda edi va ?oqituvchi=1 bilan istalgan o'quvchiga ochilardi — endi saytda yo'q.
+    function showTeacherBox(list) {
         var card = document.querySelector('.task-card');
-        var existing = document.querySelector('.teacher-box');
-        if (existing && replace && list && list.length) {
-            existing.querySelector('ul').innerHTML = list.map(function (t) { return '<li>' + t + '</li>'; }).join('');
-            return;
-        }
-        if (!list || !list.length || !card || existing) return;
+        if (!list || !list.length || !card || document.querySelector('.teacher-box')) return;
         var box = document.createElement('div');
         box.className = 'teacher-box';
         box.innerHTML = '<div class="teacher-box__head"><strong>👩‍🏫 O\'qituvchi uchun: kutilgan natijalar</strong>' +
             '<button type="button" class="lab-btn" id="teacherOff">Yashirish</button></div>' +
             '<ul>' + list.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
-            '<p class="hint-note">Taxminiy qiymatlar (g = 9.81 m/s²). O\'quvchilar ekraniga ko\'rsatmang. ' +
-            'O\'chirish: <code>?oqituvchi=0</code></p>';
+            '<p class="hint-note">Taxminiy qiymatlar (g = 9.81 m/s²). Faqat o\'qituvchi hisobida ko\'rinadi — ' +
+            'proyektorda ko\'rsatishdan oldin yashiring.</p>';
         card.parentNode.insertBefore(box, card.nextSibling);
-        box.querySelector('#teacherOff').onclick = function () {
-            try { localStorage.removeItem('fizika-teacher'); } catch (e) {}
-            box.remove();
-        };
+        box.querySelector('#teacherOff').onclick = function () { box.remove(); };
     }
 
     // ---------- To'liq ekran (proyektor va telefon uchun) ----------
@@ -776,13 +680,12 @@
         var assignmentId = params.get('topshiriq');
         var log = window.labLog;
 
-        // O'qituvchi kirgan bo'lsa — kutilgan natijalar serverdan (o'qituvchi rejimi rol bo'yicha)
+        // O'qituvchi kirgan bo'lsa — kutilgan natijalar serverdan (server rolni tekshiradi)
         if (api.isLoggedIn() && api.isTeacher()) {
             api.get('simulations/' + slug + '/expected/').then(function (rows) {
                 // Serverdagi matn admin paneldan keladi — faqat xavfsiz teglar (<b>, <sub> ...) qoldiriladi
-                // Server ro'yxati bo'sh bo'lsa — sahifadagi zaxira ro'yxat; mavjud blok (?oqituvchi=1) yangilanadi
-                showTeacherBox(rows.length ? rows.map(function (r) { return safeInline(r.text); }) : TEACHER[currentFile()], true);
-            }, function () { showTeacherBox(TEACHER[currentFile()]); });
+                showTeacherBox(rows.map(function (r) { return safeInline(r.text); }));
+            }, function () {});
         }
         if (!assignmentId) api.available().then(function (ok) { if (ok) syncTasks(api, slug); });
         if (!log) return;
@@ -1000,7 +903,6 @@
         initStickyCanvas();
         initLabGraph();
         initReport();
-        initTeacherMode();
         initFullscreen();
         // Backend bilan aloqa: api.js theme.js orqali asinxron yuklanadi
         if (window.FizikaAPI) initCloud(window.FizikaAPI);

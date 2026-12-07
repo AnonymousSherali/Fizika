@@ -202,8 +202,8 @@ def test_import_bank_idempotent(db):
     from django.core.management import call_command
 
     call_command("import_quiz_bank", verbosity=0)
-    assert Question.objects.filter(status=Status.APPROVED).count() == 170
-    assert Problem.objects.count() == 48 and Topic.objects.count() == 15
+    assert Question.objects.filter(status=Status.APPROVED, pool="mashq").count() == 170
+    assert Problem.objects.filter(pool="mashq").count() == 48 and Topic.objects.count() == 15
 
 
 def test_no_reanswer_in_immediate_mode(api, auth, student):

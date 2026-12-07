@@ -14,7 +14,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
-from apps.quizzes.models import Level, Problem, Question, Status, Topic
+from apps.quizzes.models import Level, Pool, Problem, Question, Status, Topic
 from apps.simulations.models import Simulation
 
 # Mavzu nomi (frontend TOPICS) → model slug (mavzu kaliti sifatida ishlatiladi)
@@ -86,7 +86,7 @@ class Command(BaseCommand):
                               "options": [{"uz": o, "ru": r(o)} for o in q["o"]],
                               "correct_index": q["correct"], "explanation_uz": q.get("ex", ""),
                               "explanation_ru": r(q.get("ex", "")),
-                              "status": Status.APPROVED})
+                              "status": Status.APPROVED, "pool": Pool.MASHQ})
                 nq += 1
             for p in problems:
                 name = p["tag"].split(" · ")[0]
@@ -94,7 +94,8 @@ class Command(BaseCommand):
                     source_key=source_key("p", p["q"]),
                     defaults={"topic": topics[name], "text_uz": p["q"], "text_ru": r(p["q"]), "answer": p["ans"],
                               "unit": p.get("unit", ""), "tolerance_pct": p["tol"], "solution_uz": p.get("sol", ""),
-                              "solution_ru": r(p.get("sol", "")), "status": Status.APPROVED})
+                              "solution_ru": r(p.get("sol", "")), "status": Status.APPROVED,
+                              "pool": Pool.MASHQ})
                 np_ += 1
         self.stdout.write(self.style.SUCCESS(f"{len(topics)} mavzu, {nq} savol, {np_} masala import qilindi"))
 

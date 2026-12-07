@@ -235,8 +235,13 @@
                 '<div class="checks"><label><input type="checkbox" id="aGraph" checked> Grafik talab qilinadi (R² ≥ 0,98)</label><label><input type="checkbox" id="aConcl" checked> Xulosa talab qilinadi</label></div>' +
                 '<div class="field" style="margin-top:12px"><label for="aSteps">O\'z qadamlaringiz (ixtiyoriy, har qatorga bittasi)</label><textarea id="aSteps" placeholder="Bo\'sh qoldirilsa — modelning standart topshirig\'i"></textarea></div></fieldset>' +
                 '<fieldset id="testBox" hidden><legend>Test</legend><div class="field"><label>Mavzular</label><div class="checks">' + topics.map(function (t) {
-                    return '<label><input type="checkbox" name="topic" value="' + E(t.key) + '"> ' + E(t.title) + ' <span class="muted small">(' + t.questions + '+' + t.problems + ')</span></label>';
-                }).join('') + '</div></div><div class="row">' +
+                    // Topshiriq testi yopiq nazorat bankidan tuziladi — mavzuda nechta nazorat savoli borligi ko'rinadi
+                    var n = t.control || 0;
+                    return '<label><input type="checkbox" name="topic" value="' + E(t.key) + '"> ' + E(t.title) +
+                        ' <span class="small ' + (n ? 'muted' : 'warn-text') + '">(' + n + ' nazorat savoli)</span></label>';
+                }).join('') + '</div><p class="muted small">Test yopiq nazorat bankidan tuziladi: mashq sahifasidagi savollar ' +
+                'ishlatilmaydi, chunki ularning javoblari saytda ochiq. Savol yetmasa — «Savollarim» bo\'limida o\'zingiz qo\'shing ' +
+                '(sizning savollaringiz darhol shu testlarda ishlatiladi). Hisoblash masalalarining sonlari har o\'quvchiga alohida tanlanadi.</p></div><div class="row">' +
                 '<div class="field"><label for="tCount">Test savollari</label><input id="tCount" type="number" min="0" max="200" value="20"></div>' +
                 '<div class="field"><label for="tProb">Hisoblash masalalari</label><input id="tProb" type="number" min="0" max="60" value="2"></div>' +
                 '<div class="field"><label for="tTime">Vaqt (daqiqa, bo\'sh — cheksiz)</label><input id="tTime" type="number" min="1" max="240" value="30"></div>' +
@@ -505,7 +510,8 @@
             var list = res[0].results, topics = res[1], probs = res[2].results;
             var st = { draft: 'Qoralama', approved: 'Tasdiqlangan', archived: 'Arxiv' };
             view.innerHTML = '<div class="panel"><h2>❓ Mening savollarim (' + list.length + ')</h2>' +
-                '<p class="muted small">Siz qo\'shgan savollar administrator tasdiqlaguncha faqat sizning topshiriqlaringizda ishlatiladi.</p>' +
+                '<p class="muted small">Siz qo\'shgan savollar yopiq nazorat bankiga tushadi — o\'quvchilar ularni mashq sahifasida ko\'rmaydi. ' +
+                'Administrator tasdiqlaguncha ular faqat sizning topshiriqlaringizda ishlatiladi.</p>' +
                 (list.length ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Mavzu</th><th>Savol</th><th>Holat</th><th>Statistika</th></tr></thead><tbody>' +
                     list.map(function (q) {
                         return '<tr><td>' + E(q.topic) + '</td><td>' + E(q.text_uz) + '</td><td>' + E(st[q.status] || q.status) + '</td><td>' +

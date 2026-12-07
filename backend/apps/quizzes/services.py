@@ -10,7 +10,7 @@ from django.utils import timezone
 from apps.labs.analysis import safe_eval
 
 from .answers import is_close, parse_answer
-from .models import Attempt, AttemptItem, Problem, Question, Status, Topic
+from .models import Attempt, AttemptItem, Pool, Problem, Question, Status, Topic
 from .validators import problem_is_usable, question_is_usable
 
 
@@ -25,11 +25,23 @@ def grade_from_percent(pct: float) -> int:
     return 2
 
 
-def _pool(model, topic_ids, author=None):
+def _pool(model, topic_ids, author=None, control=False):
+    """
+    Savollar manbai.
+    • Mashq (control=False): faqat ochiq mashq banki — u saytda baribir javoblari bilan turibdi.
+    • Nazorat (control=True, o'qituvchi topshirig'i): yopiq nazorat banki + o'qituvchining o'z savollari.
+      Hisoblash masalalaridan mashq bankidagilari ham olinadi, lekin faqat parametrlilari — ularning sonlari
+      har urinishda yangidan tanlanadi, javobni oldindan bilib bo'lmaydi.
+    """
     q = Q(status=Status.APPROVED)
     if author is not None:  # o'qituvchi o'z topshirig'ida o'zi tuzgan savollarni ham ishlatadi
         q |= Q(author=author) & ~Q(status=Status.ARCHIVED)
-    return model.objects.filter(q, topic_id__in=topic_ids).select_related("topic")
+    qs = model.objects.filter(q, topic_id__in=topic_ids).select_related("topic")
+    if not control:
+        return qs.filter(pool=Pool.MASHQ)
+    if model is Problem:
+        return [p for p in qs if p.pool == Pool.NAZORAT or p.params]
+    return qs.filter(pool=Pool.NAZORAT)
 
 
 def _round_robin(items_by_topic: "OrderedDict[int, list]", count: int | None, rng) -> list:
@@ -45,7 +57,7 @@ def _round_robin(items_by_topic: "OrderedDict[int, list]", count: int | None, rn
     return picked
 
 
-def select_items(topic_keys, count, problems_count, author=None, seed=None):
+def select_items(topic_keys, count, problems_count, author=None, seed=None, control=False):
     # seed berilmasa — tizimning kriptografik generatori: variantlar tartibini oldindan bilib bo'lmaydi
     # Urug'li tanlov — takrorlanuvchanlik uchun (xavfsizlik emas)
     rng = random.Random(seed) if seed is not None else random.SystemRandom()  # nosec B311
@@ -55,11 +67,11 @@ def select_items(topic_keys, count, problems_count, author=None, seed=None):
     tids = [t.id for t in topics]
     qmap = OrderedDict((t.id, []) for t in topics)
     # Admin panelda qo'lda buzilgan yozuv (variantlar soni noto'g'ri, formula xato) testga tushmaydi
-    for q in _pool(Question, tids, author):
+    for q in _pool(Question, tids, author, control):
         if question_is_usable(q):
             qmap[q.topic_id].append(q)
     pmap = OrderedDict((t.id, []) for t in topics)
-    for p in _pool(Problem, tids, author):
+    for p in _pool(Problem, tids, author, control):
         if problem_is_usable(p):
             pmap[p.topic_id].append(p)
     questions = _round_robin(qmap, count, rng) if count != 0 else []
@@ -80,9 +92,13 @@ def _deadline(now, time_limit_min, assignment):
 def create_attempt(user, *, topics, count=20, problems=0, time_limit_min=None, assignment=None,
                    show_answers=Attempt.ShowAnswers.IMMEDIATELY, seed=None) -> Attempt:
     author = assignment.teacher if assignment else None
-    questions, probs, rng = select_items(topics, count, problems, author=author, seed=seed)
+    # Topshiriq testi — yopiq nazorat bankidan; o'quvchining o'zi boshlagan test — ochiq mashq bankidan
+    # (u javoblarni darhol ko'rsatadi: nazorat savollari shu yo'l bilan oshkor bo'lmasin)
+    control = assignment is not None
+    questions, probs, rng = select_items(topics, count, problems, author=author, seed=seed, control=control)
     if not questions and not probs:
-        raise ValueError("Tanlangan mavzularda savol topilmadi")
+        raise ValueError("Tanlangan mavzularda nazorat savollari yo'q — o'qituvchi ularni qo'shishi kerak"
+                         if control else "Tanlangan mavzularda savol topilmadi")
     now = timezone.now()
     attempt = Attempt.objects.create(
         user=user, assignment=assignment, show_answers=show_answers,

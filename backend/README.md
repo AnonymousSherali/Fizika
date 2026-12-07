@@ -187,10 +187,14 @@ Qo'llanmalar: [`hujjatlar/qollanma_oqituvchi.md`](../hujjatlar/qollanma_oqituvch
 - **Bolalar ma'lumotlari:** o'quvchidan faqat ism, familiya va login olinadi. Production server **O'zbekistonda**
   bo'lishi shart (O'RQ-547, TZ 11.1).
 - **Frontend backendsiz ham ishlaydi:** API ishlamasa sayt hozirgidek (oflayn) ishlayveradi.
-- **Mashq va nazorat testi bitta bankdan.** Mashq sahifasi (`testlar_online.html`) internetsiz ishlashi uchun
-  barcha 170 savolni to'g'ri javoblari bilan o'z ichida saqlaydi — demak, o'quvchi umumiy bankdagi savollarning
-  javobini oldindan ko'rishi mumkin. Nazorat testida variantlar tartibi aralashtiriladi va vaqt cheklanadi, lekin
-  jiddiy nazorat uchun o'qituvchi **o'z savollarini** («Savollarim») ishlatishi tavsiya etiladi — qoralama
-  holidagi bu savollar faqat uning topshiriqlarida ishlatiladi va mashq sahifasida chiqmaydi. Shu sababli `?oqituvchi=1` dagi kutilgan natijalar ham maxfiy emas.
+- **Ikki bank: mashq (ochiq) va nazorat (yopiq).** Mashq sahifasi (`testlar_online.html`) internetsiz ishlashi
+  uchun 170 savolni to'g'ri javoblari bilan o'z ichida saqlaydi (`testlar/bank.js`) — bu savollar `pool=mashq`.
+  O'qituvchi topshirig'idagi test faqat `pool=nazorat` savollaridan tuziladi (admin, o'qituvchi yoki Excel orqali
+  kiritilganlar — yangi savol sukut bo'yicha nazorat bankiga tushadi); hisoblash masalalaridan mashq bankidagi
+  **parametrli** masalalar ham olinadi — sonlari har urinishda yangidan tanlanadi. O'quvchining o'zi boshlagan
+  test (javoblar darhol ko'rinadi) faqat mashq bankidan. Mavzuda nazorat savoli bo'lmasa, test boshlanmaydi va
+  sababi aytiladi; o'qituvchi formada har mavzudagi nazorat savollari sonini ko'radi.
+- **Kutilgan natijalar** (`apps/simulations/data/expected.json`) faqat o'qituvchi roliga API orqali beriladi —
+  ochiq sayt fayllarida yo'q (avvalgi `?oqituvchi=1` rejimi olib tashlandi).
 - Modellar o'zgarsa: `python manage.py import_simulations` qayta ishga tushiriladi — jurnal ustunlari
   o'zgargan bo'lsa yangi sxema versiyasi yaratiladi, eski jurnallar eski versiyada qoladi.

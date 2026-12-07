@@ -90,6 +90,17 @@ const ok = (name, cond, info) => {
     await adm.fill('[name=correct_index]', '2');
     await adm.fill('[name=explanation_uz]', 'Uchta qonun bor.');
     await adm.selectOption('[name=status]', 'approved');
+    await adm.selectOption('[name=pool]', 'mashq');
+    await save();
+    // Nazorat (yopiq) bankidagi savol — tasdiqlangan bo'lsa ham mashq sahifasiga chiqmasligi kerak
+    const QC = 'ADMIN NAZORAT: Kepler qonunlari nechta? ' + Date.now();
+    await adm.goto(A + 'quizzes/question/add/');
+    await adm.selectOption('[name=topic]', { label: 'Kepler' });
+    await adm.fill('[name=text_uz]', QC);
+    await adm.fill('[name=options]', '[{"uz":"1"},{"uz":"2"},{"uz":"3"},{"uz":"4"}]');
+    await adm.fill('[name=correct_index]', '2');
+    await adm.selectOption('[name=status]', 'approved');
+    await adm.selectOption('[name=pool]', 'nazorat');
     await save();
     let p = await site('uz');
     await p.goto(SITE + 'testlar/testlar_online.html');
@@ -98,6 +109,13 @@ const ok = (name, cond, info) => {
         "Savol qo'shildi (holat: tasdiqlangan) → mashq testida",
         await p.evaluate((q) => questions.some((x) => x.q === q), Q),
         'testlar_online.html',
+    );
+    ok(
+        "Nazorat bankidagi savol → mashq sahifasida YO'Q (javobi ochilmaydi)",
+        !(await p.evaluate((q) => questions.some((x) => x.q === q) ||
+            JSON.stringify(window.FIZIKA_RU || {}).includes(q), QC)) &&
+            !(await (await fetch(API + 'quiz/bank/')).text()).includes(QC),
+        'testlar_online.html + /api/v1/quiz/bank/',
     );
     await p.context().close();
 

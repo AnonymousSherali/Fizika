@@ -15,6 +15,23 @@ def django_db_setup(django_db_setup, django_db_blocker):
         call_command("import_simulations", verbosity=0)
         call_command("import_quiz_bank", verbosity=0)
         call_command("import_lesson_plans", verbosity=0)
+        _make_control_bank()
+
+
+def _make_control_bank():
+    """Yopiq nazorat banki: real saytda admin/o'qituvchi qo'lda kiritadi. Testlarda — mashq bankining nusxasi
+    (import kalitisiz, pool=nazorat), shunda topshiriq testlari ishlaydi va banklar aralashmasligi tekshiriladi."""
+    from apps.quizzes.models import Pool, Problem, Question
+
+    for model in (Question, Problem):
+        copies = []
+        for obj in model.objects.filter(pool=Pool.MASHQ):
+            obj.pk = None
+            obj.source_key = ""
+            obj.pool = Pool.NAZORAT
+            obj.text_uz = "[N] " + obj.text_uz
+            copies.append(obj)
+        model.objects.bulk_create(copies)
 
 
 @pytest.fixture
