@@ -1,6 +1,17 @@
 /* Rus tili lug'ati: o'zbekcha matn (bo'shliqlar siqilgan holda) → ruscha.
    i18n.js ishlatadi. Yangi matn qo'shilsa — shu yerga juftlik qo'shing. */
 window.FIZIKA_RU = {"\"Bilim — yorug'lik, bilim olish — eng ulug' maqsad\"":"«Знание — свет, стремление к знанию — высшая цель»",
+"10–11-sinf fizikasi:":"Физика 10–11 классов:",
+"ta mavzu bo'yicha test savollari va hisoblash masalalari — avtomatik baholash, izohlar va mavzular tahlili bilan.":"тем: тестовые вопросы и расчётные задачи — с автоматической оценкой, пояснениями и разбором по темам.",
+"⌨️ Klaviatura:":"⌨️ Клавиатура:",
+"Onlayn testlar":"Онлайн-тесты",
+"Onlayn testlar — Fizika 10–11":"Онлайн-тесты — Физика 10–11",
+"Bilimingizni sinab ko'ring":"Проверьте свои знания",
+"Mavzularni va savollar sonini tanlang. Savollar va variantlar har safar aralashtiriladi; tanlovingiz eslab qolinadi.":"Выберите темы и количество вопросов. Вопросы и варианты каждый раз перемешиваются; ваш выбор запоминается.",
+"To'rt variantdan to'g'risini belgilaysiz":"Выбираете верный из четырёх вариантов",
+"Javobni o'zingiz hisoblab kiritasiz":"Вычисляете и вводите ответ сами",
+"🔄 Qaytadan yechish":"🔄 Решить заново",
+"Boshqa":"Другое",
 "Xususiyatlar":"Особенности",
 "Mavzu bo'yicha qidirish…":"Поиск по теме…",
 "Barcha dars ishlanmalar →":"Все разработки уроков →",

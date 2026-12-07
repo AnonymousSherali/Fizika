@@ -264,3 +264,154 @@ html.dark .lbtn--pdf, body.dark .lbtn--pdf { color: #0d1520; }
     .lessons.is-list .lesson { flex-direction: column; align-items: stretch; }
 }
 html.dark .lesson .tag--grade, body.dark .lesson .tag--grade { color: color-mix(in srgb, var(--c) 55%, white); }
+
+/* ===== Onlayn testlar (testlar/testlar_online.html) ===== */
+.test-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+/* Test yoki natija ochilganda chap panel yashiriladi va test markazda to'liq kenglikda */
+.test-layout:has(#startScreen.hidden) { grid-template-columns: minmax(0, 1fr); }
+.test-layout:has(#startScreen.hidden) .test-topics { display: none; }
+.test-layout:has(#startScreen.hidden) .test-main { max-width: 860px; width: 100%; margin: 0 auto; }
+.test-topics { position: sticky; top: 84px; display: grid; gap: var(--sp-4); }
+.test-topics__head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.test-topics h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-muted); margin: 0; }
+.test-topics .check--all { padding: 4px 10px; border: 1px solid var(--c-line); border-radius: var(--r-pill); background: var(--c-bg); font-size: 0.85rem; font-weight: 600; }
+.tgroup { display: grid; gap: 2px; margin-bottom: var(--sp-3); }
+.tgroup h4 { font-size: 0.75rem; font-weight: 700; color: var(--c-muted); margin: 0 0 2px 10px; }
+.tgroup .check { font-size: 0.92rem; }
+
+.tcard {
+    background: var(--c-bg); border: 1px solid var(--c-line); border-radius: var(--r-lg);
+    padding: var(--sp-6); box-shadow: 0 1px 3px rgba(15, 30, 50, 0.06); color: var(--c-ink);
+}
+.tcard h2 { font-size: 1.45rem; letter-spacing: -0.02em; color: var(--c-ink); margin-bottom: var(--sp-2); }
+.muted-p { color: var(--c-muted); line-height: 1.6; max-width: 70ch; }
+.hidden { display: none !important; }
+
+.test-main .progress-wrap { height: 6px; border-radius: var(--r-pill); background: var(--c-line); overflow: hidden; margin-bottom: var(--sp-4); }
+.test-main .progress-bar { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--c-primary), #3b8fd4); transition: width 0.4s var(--ease); }
+.test-layout:not(:has(#startScreen.hidden)) .progress-wrap { display: none; }
+
+.picker { margin-top: var(--sp-5); }
+.picker h3 { font-size: 1rem; color: var(--c-ink); margin-bottom: var(--sp-3); }
+.picker h3 small { font-weight: 500; color: var(--c-muted); font-size: 0.85em; }
+.seg {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; max-width: 460px;
+    background: var(--c-soft); border: 1px solid var(--c-line); border-radius: 14px; padding: 4px;
+}
+.seg label { position: relative; display: block; }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.seg span { display: block; text-align: center; padding: 9px 4px; border-radius: 10px; font-weight: 700; color: var(--c-muted); cursor: pointer; user-select: none; }
+.seg label:hover span { color: var(--c-ink); }
+.seg input:checked + span { background: var(--c-primary); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--c-primary) 30%, transparent); }
+html.dark .seg input:checked + span, body.dark .seg input:checked + span { color: #0d1520; }
+.seg input:focus-visible + span { outline: 3px solid var(--c-primary); outline-offset: 2px; }
+.sel-summary { margin: var(--sp-4) 0 0; color: var(--c-muted); font-size: 0.95rem; }
+.sel-summary strong { color: var(--c-ink); }
+.sel-summary.warn { color: var(--c-bad); font-weight: 600; }
+
+.info-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-3); margin: var(--sp-5) 0; }
+.info-card { background: var(--c-soft); border: 1px solid var(--c-line); border-radius: var(--r-md); padding: var(--sp-3) var(--sp-4); }
+.info-card .num { font-size: 1.6rem; font-weight: 800; color: var(--c-primary); letter-spacing: -0.02em; }
+.info-card .lbl { color: var(--c-muted); font-size: 0.85rem; }
+
+.start-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+.mode {
+    display: flex; align-items: center; gap: var(--sp-3); text-align: left; padding: var(--sp-4); cursor: pointer;
+    border-radius: var(--r-lg); border: 1px solid var(--c-primary); background: var(--c-primary); color: #fff; font: inherit;
+    transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease), background 0.2s var(--ease);
+}
+.mode:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 10px 22px color-mix(in srgb, var(--c-primary) 30%, transparent); }
+.mode b { display: block; font-size: 1.05rem; }
+.mode small { display: block; opacity: 0.85; font-size: 0.85rem; margin-top: 2px; }
+.mode__icon { width: 44px; height: 44px; display: grid; place-items: center; font-size: 1.3rem; border-radius: 12px; background: rgba(255, 255, 255, 0.18); flex-shrink: 0; }
+.mode--calc { background: var(--c-bg); color: var(--c-ink); border-color: var(--c-line); }
+.mode--calc .mode__icon { background: var(--c-sky); }
+.mode--calc:hover:not(:disabled) { border-color: var(--c-primary); box-shadow: 0 10px 22px rgba(15, 30, 50, 0.08); }
+.mode:disabled { opacity: 0.5; cursor: not-allowed; }
+html.dark .mode:not(.mode--calc), body.dark .mode:not(.mode--calc) { color: #0d1520; }
+.kbd-note { margin-top: var(--sp-4); font-size: 0.85rem; color: var(--c-muted); }
+
+/* Savol va masala */
+.test-page .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 26px;
+    border-radius: var(--r-pill); border: 1px solid var(--c-primary); background: var(--c-primary); color: #fff;
+    font: inherit; font-weight: 700; cursor: pointer; transition: background 0.2s var(--ease), transform 0.2s var(--ease-out);
+}
+.test-page .btn:hover:not(:disabled) { background: var(--c-primary-d); transform: translateY(-1px); }
+.test-page .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.test-page .btn-outline { background: var(--c-bg); color: var(--c-primary); border-color: var(--c-line); }
+.test-page .btn-outline:hover:not(:disabled) { background: var(--c-sky); }
+html.dark .test-page .btn:not(.btn-outline), body.dark.test-page .btn:not(.btn-outline) { color: #0d1520; }
+.q-meta { color: var(--c-muted); font-size: 0.9rem; margin-bottom: var(--sp-2); }
+.q-tag { display: inline-block; padding: 3px 12px; border-radius: var(--r-pill); background: var(--c-sky); color: var(--c-primary); font-size: 0.8rem; font-weight: 700; margin-bottom: var(--sp-4); }
+.q-text { font-size: 1.25rem; line-height: 1.5; color: var(--c-ink); margin-bottom: var(--sp-5); }
+.options { display: flex; flex-direction: column; gap: var(--sp-3); }
+.option {
+    display: flex; align-items: center; padding: 14px 18px; border-radius: var(--r-md); cursor: pointer;
+    background: var(--c-bg); border: 1.5px solid var(--c-line); color: var(--c-ink); font-size: 1.02rem; text-align: left;
+    transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.option:hover { border-color: var(--c-primary); }
+.option:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 2px; }
+.option .letter {
+    display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-right: 14px; flex-shrink: 0;
+    border-radius: 50%; background: var(--c-sky); color: var(--c-primary); font-weight: 800;
+}
+.option.selected { border-color: var(--c-primary); background: var(--c-sky); }
+.option.selected .letter { background: var(--c-primary); color: #fff; }
+.nav-row { display: flex; justify-content: space-between; gap: var(--sp-3); margin-top: var(--sp-6); }
+.p-row { display: flex; gap: var(--sp-3); align-items: center; flex-wrap: wrap; }
+.p-row input {
+    flex: 1; min-width: 140px; padding: 13px 16px; font: inherit; font-size: 1.05rem; color: var(--c-ink);
+    border: 1.5px solid var(--c-line); border-radius: var(--r-md); background: var(--c-bg);
+}
+.p-row input:focus { outline: 3px solid color-mix(in srgb, var(--c-primary) 35%, transparent); border-color: var(--c-primary); }
+.p-unit { font-weight: 700; font-size: 1.05rem; }
+.p-feedback { margin-top: var(--sp-4); }
+
+/* Natija */
+.result-screen { text-align: center; }
+.score-circle {
+    width: 170px; height: 170px; margin: var(--sp-4) auto; border-radius: 50%; color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(15, 30, 50, 0.18);
+}
+.score-circle .pct { font-size: 2.8rem; font-weight: 800; }
+.score-circle .frac { opacity: 0.9; }
+.grade { font-size: 1.5rem; font-weight: 800; margin: var(--sp-3) 0; color: var(--c-ink); }
+.result-detail { color: var(--c-muted); margin-bottom: var(--sp-5); line-height: 1.6; }
+.topic-stats { text-align: left; margin: var(--sp-2) auto var(--sp-2); max-width: 520px; display: grid; gap: 10px; }
+.topic-row__head { display: flex; justify-content: space-between; gap: 10px; font-size: 0.9rem; font-weight: 600; color: var(--c-ink); margin-bottom: 4px; }
+.topic-row__head span:last-child { color: var(--c-muted); font-variant-numeric: tabular-nums; }
+.topic-bar { height: 8px; border-radius: 999px; background: var(--c-line); overflow: hidden; }
+.topic-bar > i { display: block; height: 100%; border-radius: inherit; }
+.review-list { text-align: left; margin: var(--sp-5) 0; }
+.review-head { font-weight: 700; color: var(--c-bad); margin-bottom: var(--sp-3); }
+.review-item { padding: 14px 18px; border-radius: var(--r-md); margin-bottom: 10px; border: 1px solid; border-left-width: 4px; }
+.review-item.ok { background: color-mix(in srgb, var(--c-ok) 9%, var(--c-bg)); border-color: color-mix(in srgb, var(--c-ok) 45%, transparent); }
+.review-item.no { background: color-mix(in srgb, var(--c-bad) 8%, var(--c-bg)); border-color: color-mix(in srgb, var(--c-bad) 40%, transparent); }
+.review-item .rq { font-weight: 700; margin-bottom: 6px; color: var(--c-ink); }
+.review-item .ra { font-size: 0.92rem; color: var(--c-muted); }
+.review-item .rx { font-size: 0.9rem; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--c-line); color: var(--c-muted); line-height: 1.55; }
+
+@media (max-width: 900px) {
+    .test-layout { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+    .test-topics { position: static; background: var(--c-bg); border: 1px solid var(--c-line); border-radius: var(--r-lg); padding: var(--sp-4); }
+    /* Telefonda mavzular — ixcham «chip»lar: ro'yxat uzun bo'lib, boshlash tugmasini pastga surmasin */
+    #topicChips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tgroup { display: contents; }
+    .tgroup h4 { display: none; }   /* bo'lim rangi nuqtada ko'rinadi */
+    .tgroup .check { padding: 4px 9px 4px 7px; border: 1px solid var(--c-line); border-radius: var(--r-pill); font-size: 0.82rem; gap: 5px; }
+    .tgroup .check input { width: 15px; height: 15px; }
+    .tgroup .check__n { display: none; }
+}
+@media (max-width: 640px) {
+    .tcard { padding: var(--sp-4); }
+    .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .start-actions { grid-template-columns: minmax(0, 1fr); }
+    .q-text { font-size: 1.08rem; }
+    .option { padding: 12px 14px; font-size: 0.98rem; }
+    .nav-row { flex-direction: column-reverse; }
+    .nav-row .btn { width: 100%; }
+    .score-circle { width: 140px; height: 140px; }
+    .score-circle .pct { font-size: 2.3rem; }
+}

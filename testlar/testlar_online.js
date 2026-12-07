@@ -37,6 +37,15 @@ function loadSelection() {
         if (s && COUNT_OPTIONS.indexOf(s.count) > -1) qCount = s.count;
     } catch (e) { /* xotira yopiq bo'lsa standart tanlov qoladi */ }
 }
+// ?mavzu=Kepler,Linza — havola orqali kelganda shu mavzular tanlanadi (model sahifasidan, o'qituvchidan)
+function fromUrl() {
+    let raw;
+    try { raw = new URLSearchParams(location.search).get('mavzu'); } catch (e) { return; }
+    if (!raw) return;
+    const want = raw.split(',').map(x => x.trim().toLowerCase());
+    const picked = TOPICS.filter(t => want.indexOf(t.toLowerCase()) > -1);
+    if (picked.length) selTopics = new Set(picked);
+}
 function saveSelection() {
     try { localStorage.setItem(SEL_KEY, JSON.stringify({ topics: Array.from(selTopics), count: qCount })); }
     catch (e) { /* e'tiborsiz */ }
@@ -50,25 +59,46 @@ function quizSize() {
     return qCount === 'all' ? n : Math.min(n, +qCount);
 }
 
+// Mavzular bo'limlar bo'yicha guruhlanadi (bosh sahifadagi ranglar bilan); notanish mavzu — «Boshqa»
+const GROUPS = [
+    ['Mexanika', '#1c7ed6', ['Qiya tekislik', 'Otilgan jism', 'Impuls']],
+    ['Tebranishlar', '#9c36b5', ['Matematik mayatnik', 'Prujinali mayatnik']],
+    ['Molekulyar fizika', '#e03131', ['Gaz qonunlari']],
+    ['Elektr va magnetizm', '#f08c00', ['Om qonuni', 'Kondensator', 'Elektromagnit induksiya']],
+    ['Optika', '#0ca678', ["Yorug'lik sinishi", 'Linza']],
+    ['Atom va yadro', '#5f3dc4', ['Rezerford', 'Fotoeffekt', 'Radioaktiv yemirilish']],
+    ['Astronomiya', '#364fc7', ['Kepler']]
+];
+
 function buildPicker() {
     const box = document.getElementById('topicChips');
     box.innerHTML = '';
-    TOPICS.forEach(t => {
-        const nq = countIn(questions, t), np = countIn(problems, t);
-        const lab = document.createElement('label');
-        lab.className = 'chip';
-        lab.title = nq + ' ta test savoli, ' + np + ' ta masala';
-        lab.innerHTML = '<input type="checkbox" value="' + esc(t) + '">' +
-            '<span class="chip__body"><span>' + esc(t) + '</span>' +
-            '<span class="chip__n" aria-hidden="true">' + nq + '</span></span>';
-        const inp = lab.querySelector('input');
-        inp.setAttribute('aria-label', t + ': ' + lab.title);
-        inp.checked = selTopics.has(t);
-        inp.addEventListener('change', () => {
-            if (inp.checked) selTopics.add(t); else selTopics.delete(t);
-            refreshStart();
+    const known = new Set(GROUPS.flatMap(g => g[2]));
+    const groups = GROUPS.map(g => [g[0], g[1], g[2].filter(t => TOPICS.indexOf(t) > -1)]);
+    groups.push(['Boshqa', '#5b6b7c', TOPICS.filter(t => !known.has(t))]);
+    groups.forEach(([name, color, list]) => {
+        if (!list.length) return;
+        const grp = document.createElement('div');
+        grp.className = 'tgroup';
+        grp.innerHTML = '<h4>' + esc(name) + '</h4>';
+        list.forEach(t => {
+            const nq = countIn(questions, t), np = countIn(problems, t);
+            const lab = document.createElement('label');
+            lab.className = 'check';
+            lab.title = nq + ' ta test savoli, ' + np + ' ta masala';
+            lab.innerHTML = '<input type="checkbox" value="' + esc(t) + '">' +
+                '<span class="check__dot" style="--c:' + color + '"></span><span>' + esc(t) + '</span>' +
+                '<span class="check__n" aria-hidden="true">' + nq + '</span>';
+            const inp = lab.querySelector('input');
+            inp.setAttribute('aria-label', t + ': ' + lab.title);
+            inp.checked = selTopics.has(t);
+            inp.addEventListener('change', () => {
+                if (inp.checked) selTopics.add(t); else selTopics.delete(t);
+                refreshStart();
+            });
+            grp.appendChild(lab);
         });
-        box.appendChild(lab);
+        box.appendChild(grp);
     });
     // onchange (addEventListener emas): bank serverdan kelganda buildPicker qayta chaqiriladi
     document.getElementById('allTopics').onchange = function () {
@@ -274,7 +304,7 @@ function showResult() {
         reviewEl.innerHTML = '<div class="review-item ok"><div class="rq">🎉 Barcha savollarga to\'g\'ri javob berdingiz!</div></div>';
     } else {
         const heading = document.createElement('p');
-        heading.style.cssText = 'font-weight:bold;color:#dc3545;margin-bottom:12px;';
+        heading.className = 'review-head';
         heading.textContent = `Xato javoblar (${wrong.length} ta):`;
         reviewEl.appendChild(heading);
         quiz.forEach((q, i) => {
@@ -444,6 +474,7 @@ function restartQuiz() {
 }
 
 loadSelection();
+fromUrl();
 buildPicker();
 refreshStart();
 
