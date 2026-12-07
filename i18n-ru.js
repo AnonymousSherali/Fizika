@@ -1,6 +1,13 @@
 /* Rus tili lug'ati: o'zbekcha matn (bo'shliqlar siqilgan holda) → ruscha.
    i18n.js ishlatadi. Yangi matn qo'shilsa — shu yerga juftlik qo'shing. */
 window.FIZIKA_RU = {"\"Bilim — yorug'lik, bilim olish — eng ulug' maqsad\"":"«Знание — свет, стремление к знанию — высшая цель»",
+"Xususiyatlar":"Особенности",
+"Mavzu bo'yicha qidirish…":"Поиск по теме…",
+"Barcha dars ishlanmalar →":"Все разработки уроков →",
+"Barcha {} ta dars ishlanmani ko'rish →":"Смотреть все разработки уроков: {} →",
+"Tayyor dars rejalari — PDF va tahrirlanadigan DOCX formatlarida, interaktiv model bilan birga.":"Готовые планы уроков — в форматах PDF и редактируемом DOCX, вместе с интерактивной моделью.",
+"Fizika fanidan {} ta tayyor dars rejasi — PDF va tahrirlanadigan DOCX formatlarida, ko'pchiligi interaktiv model bilan.":"{} готовых планов уроков по физике — в форматах PDF и редактируемом DOCX, большинство с интерактивной моделью.",
+"Dars ishlanmalar — Fizika 10–11":"Разработки уроков — Физика 10–11",
 "Tavsiya etilgan simulyatsiyalar":"Рекомендуемые симуляции",
 "Barcha simulyatsiyalar →":"Все симуляции →",
 "Barcha {} ta simulyatsiyani ko'rish →":"Смотреть все симуляции: {} →",

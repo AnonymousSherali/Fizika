@@ -244,7 +244,7 @@ window.Fizika.esc = function (s) {
         };
         document.head.appendChild(d);
     }
-    var I18N_VER = '20261101l';
+    var I18N_VER = '20261101m';
     window.fizikaLang = getLang;
 
     // ----- Scroll-to-top ko'rinishi -----

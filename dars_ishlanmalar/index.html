@@ -2,438 +2,332 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <script src="../theme-init.js?v=20261101l"></script>
+    <script src="../theme-init.js?v=20261101m"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Fizika dars ishlanmalari - 10 va 11-sinflar uchun tayyor dars rejalari, PDF va DOCX formatlarida.">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📚%3C/text%3E%3C/svg%3E">
-    <title>Dars Ishlanmalar - Fizika</title>
-    <link rel="stylesheet" href="../styles.css?v=20261101l">
-    <link rel="stylesheet" href="../site.css?v=20261101l">
-    <style>
-        .container { max-width: 1200px; }
-        .content { padding: var(--sp-7) var(--sp-6); color: var(--text); }
-
-        .grade-nav {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            margin: 18px 0 0;
-        }
-        .grade-nav a {
-            color: white;
-            text-decoration: none;
-            background: rgba(255,255,255,0.2);
-            padding: var(--sp-2) var(--sp-5);
-            border-radius: var(--r-pill);
-            font-weight: bold;
-            transition: all 0.3s;
-        }
-        .grade-nav a:hover { background: rgba(255,255,255,0.35); transform: scale(1.05); }
-
-        .section { margin-bottom: var(--sp-8); }
-        .section h2 {
-            color: var(--primary-dark);
-            font-size: 1.9em;
-            margin-bottom: 8px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid var(--accent);
-        }
-        .section .count { color: var(--text-muted); margin-bottom: 20px; font-size: 0.95em; }
-        html.dark .section h2, body.dark .section h2 { color: var(--text); border-bottom-color: var(--border); }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 22px;
-            margin-top: 22px;
-        }
-        .card {
-            background: var(--card-bg);
-            border-radius: var(--r-lg);
-            padding: var(--sp-5);
-            box-shadow: var(--shadow-sm);
-            transition: all 0.3s;
-            border: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--shadow-lg);
-            border-color: var(--accent);
-        }
-        .card-icon {
-            font-size: 1.9em; width: 56px; height: 56px; margin-bottom: 14px;
-            display: grid; place-items: center; border-radius: var(--r-md);
-            background: color-mix(in srgb, var(--primary) 10%, var(--panel-bg));
-        }
-
-        /* Qidiruv va filtrlar */
-        .toolbar {
-            display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center;
-            margin-bottom: var(--sp-6); padding: var(--sp-4);
-            background: var(--panel-bg); border: 1px solid var(--border); border-radius: var(--r-lg);
-        }
-        .toolbar input[type="search"] {
-            flex: 1 1 260px; min-width: 0; padding: 10px 14px;
-            border: 1px solid var(--border); border-radius: var(--r-sm);
-            background: var(--card-bg); color: var(--text); font: inherit; font-size: 0.95rem;
-        }
-        .toolbar input[type="search"]:focus { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); border-color: var(--accent); }
-        .chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-        .chip {
-            padding: 8px 14px; border-radius: var(--r-pill); border: 1px solid var(--border);
-            background: var(--card-bg); color: var(--text-muted); font: inherit; font-size: 0.85rem;
-            font-weight: 600; cursor: pointer; transition: all 0.2s var(--ease);
-        }
-        .chip:hover { border-color: var(--primary); color: var(--primary); }
-        .chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
-        .card[hidden], .section[hidden] { display: none; }
-        .no-result { text-align: center; color: var(--text-muted); padding: var(--sp-6) 0; }
-        .card h3 { color: var(--primary-dark); font-size: 1.25em; margin-bottom: 10px; line-height: 1.35; }
-        html.dark .card h3, body.dark .card h3 { color: var(--text); }
-        .card .meta { color: var(--text-muted); font-size: 0.88em; margin-bottom: 16px; }
-
-        .card-links { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-        .btn {
-            display: inline-block;
-            padding: 10px 22px;
-            background: var(--header-bg);
-            color: white;
-            text-decoration: none;
-            border-radius: var(--r-sm);
-            font-weight: bold;
-            font-size: 0.92em;
-            transition: all 0.3s;
-        }
-        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 35%, transparent); }
-        .docx-link {
-            color: var(--primary);
-            font-size: 0.88em;
-            font-weight: bold;
-            text-decoration: none;
-            padding: 8px 14px;
-            border: 2px solid var(--primary);
-            border-radius: 20px;
-            transition: all 0.3s;
-        }
-        .docx-link:hover { background: var(--primary); color: white; }
-        html.dark .docx-link, body.dark .docx-link { color: color-mix(in srgb, var(--accent) 55%, white); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
-        html.dark .docx-link:hover, body.dark .docx-link:hover { background: var(--accent); color: white; }
-
-        .model-badge {
-            display: inline-block;
-            background: #d4edda;
-            color: #155724;
-            padding: 3px 12px;
-            border-radius: 12px;
-            font-size: 0.78em;
-            font-weight: bold;
-            margin-left: 8px;
-            text-decoration: none;
-        }
-        .model-badge:hover { background: #28a745; color: white; }
-        html.dark .model-badge, body.dark .model-badge { background: #1d3524; color: #7bd696; }
-
-        .type-tag {
-            display: inline-block;
-            background: #e7f1ff;
-            color: #2a5298;
-            padding: 3px 12px;
-            border-radius: 12px;
-            font-size: 0.78em;
-            font-weight: bold;
-        }
-        html.dark .type-tag, body.dark .type-tag { background: color-mix(in srgb, var(--accent) 20%, transparent); color: color-mix(in srgb, var(--accent) 55%, white); }
-
-        @media (max-width: 600px) {
-            .content { padding: 20px 16px; }
-            .cards { grid-template-columns: 1fr; }
-            .header { padding: 24px 16px; }
-            .grade-nav { flex-wrap: wrap; }
-            .section h2 { font-size: 1.5em; }
-        }
-    </style>
+    <title>Dars ishlanmalar — Fizika 10–11</title>
+    <link rel="stylesheet" href="../styles.css?v=20261101m">
+    <link rel="stylesheet" href="../site.css?v=20261101m">
+    <link rel="stylesheet" href="../home.css?v=20261101m">
 </head>
-<body class="page">
+<body class="home">
     <nav class="site-nav" data-site-header aria-label="Asosiy menyu"></nav>
-    <div class="container">
-        <div class="header">
-            <a href="../index.html" class="back-link">← Bosh sahifa</a>
-            <h1>📚 Dars Ishlanmalar</h1>
-            <p>Fizika fanidan 22 ta tayyor dars rejasi — PDF va DOCX formatlarida, interaktiv modellar bilan</p>
-            <div class="grade-nav">
-                <a href="#sinf10">🔟 10-sinf</a>
-                <a href="#sinf11">1️⃣1️⃣ 11-sinf</a>
-            </div>
+
+    <header class="page-hero">
+        <div class="wrap">
+            <a class="crumb" href="../index.html">← Bosh sahifa</a>
+            <h1>Dars ishlanmalar</h1>
+            <p class="sub">Fizika fanidan 22 ta tayyor dars rejasi — PDF va tahrirlanadigan DOCX formatlarida, ko'pchiligi interaktiv model bilan.</p>
         </div>
+    </header>
 
-        <div class="content">
-            <div class="toolbar" role="search">
-                <input type="search" id="darsSearch" placeholder="🔍 Mavzu bo'yicha qidirish (masalan: mayatnik, linza, kondensator)"
-                       aria-label="Dars ishlanmalarni qidirish" autocomplete="off">
-                <div class="chips" role="group" aria-label="Filtr">
-                    <button type="button" class="chip" data-f="all" aria-pressed="true">Hammasi</button>
-                    <button type="button" class="chip" data-f="sinf10" aria-pressed="false">10-sinf</button>
-                    <button type="button" class="chip" data-f="sinf11" aria-pressed="false">11-sinf</button>
-                    <button type="button" class="chip" data-f="model" aria-pressed="false">🎮 Modeli bor</button>
-                    <button type="button" class="chip" data-f="docx" aria-pressed="false">✏️ DOCX bor</button>
+    <main>
+        <section class="block block--soft catalog-page" id="darslar">
+            <div class="wrap">
+                <div class="catalog">
+                    <aside class="filters" aria-label="Filtrlar">
+                        <div>
+                            <h3>Sinf</h3>
+                            <label class="check"><input type="checkbox" name="grade" value="10"><span class="check__dot" style="--c:#1c7ed6"></span><span>10-sinf</span><span class="check__n">12</span></label>
+                            <label class="check"><input type="checkbox" name="grade" value="11"><span class="check__dot" style="--c:#5f3dc4"></span><span>11-sinf</span><span class="check__n">10</span></label>
+                        </div>
+                        <div>
+                            <h3>Xususiyatlar</h3>
+                            <label class="check"><input type="checkbox" name="feat" value="model"><span>🎮 Modeli bor</span><span class="check__n">16</span></label>
+                            <label class="check"><input type="checkbox" name="feat" value="docx"><span>✏️ DOCX bor</span><span class="check__n">20</span></label>
+                        </div>
+                        <div><button type="button" class="linkbtn" id="clearFilters">✕ Filtrlarni tozalash</button></div>
+                        <div class="filters__mobile" role="group" aria-label="Sinf">
+                            <button type="button" class="chip-m" data-g="" aria-pressed="true">Hammasi</button>
+                            <button type="button" class="chip-m" data-g="10" aria-pressed="false">10-sinf</button>
+                            <button type="button" class="chip-m" data-g="11" aria-pressed="false">11-sinf</button>
+                        </div>
+                    </aside>
+                    <div>
+                        <div class="toolbar">
+                            <span class="found" id="found" aria-live="polite">22 ta dars ishlanma</span>
+                            <label class="search" role="search">
+                                <span aria-hidden="true">🔍</span>
+                                <input type="search" id="q" placeholder="Mavzu bo'yicha qidirish…" aria-label="Dars ishlanmalarni qidirish" autocomplete="off">
+                            </label>
+                            <select id="sort" aria-label="Saralash">
+                                <option value="order">Tavsiya etilgan</option>
+                                <option value="name">Nomi bo'yicha (A–Z)</option>
+                                <option value="grade">Sinf bo'yicha</option>
+                            </select>
+                            <span class="viewsw" role="group" aria-label="Ko'rinish">
+                                <button type="button" data-view="grid" aria-pressed="true" title="To'r" aria-label="To'r ko'rinishi">▦</button>
+                                <button type="button" data-view="list" aria-pressed="false" title="Ro'yxat" aria-label="Ro'yxat ko'rinishi">☰</button>
+                            </span>
+                        </div>
+                        <div class="lessons" id="lessons">
+                    <article class="lesson" data-grade="10" data-order="0" data-name="Matematik mayatnik yordamida erkin tushish tezlanishini aniqlash" data-model="1" data-docx="1" style="--c:#1c7ed6">
+                        <span class="lesson__icon" aria-hidden="true">🕰️</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Matematik mayatnik yordamida erkin tushish tezlanishini aniqlash</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">10-sinf</span><span class="tag tag--type">Amaliy laboratoriya</span></span>
+                            <a class="lesson__model" href="../modellar/mayatnik_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="10-sinf/matematik_mayatnik.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="10-sinf/matematik_mayatnik.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="10" data-order="1" data-name="Energiyaning bir turdan boshqasiga aylanishi" data-docx="1" style="--c:#1c7ed6">
+                        <span class="lesson__icon" aria-hidden="true">⚡</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Energiyaning bir turdan boshqasiga aylanishi</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">10-sinf</span><span class="tag tag--type">Nazariy + amaliy</span></span>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="10-sinf/energiya_aylanishi.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="10-sinf/energiya_aylanishi.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="10" data-order="2" data-name="Elektromagnit induksiya hodisasini o&#x27;rganish" data-model="1" data-docx="1" style="--c:#1c7ed6">
+                        <span class="lesson__icon" aria-hidden="true">🧲</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Elektromagnit induksiya hodisasini o'rganish</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">10-sinf</span><span class="tag tag--type">Laboratoriya ishi</span></span>
+                            <a class="lesson__model" href="../modellar/induksiya_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="10-sinf/elektromagnit_induksiya.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="10-sinf/elektromagnit_induksiya.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="10" data-order="3" data-name="Tok manbaining EYK va ichki qarshiligini aniqlash" data-docx="1" style="--c:#1c7ed6">
+                        <span class="lesson__icon" aria-hidden="true">🔋</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Tok manbaining EYK va ichki qarshiligini aniqlash</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">10-sinf</span><span class="tag tag--type">Amaliy mashg'ulot</span></span>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="10-sinf/ichki_qarshilik.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="10-sinf/ichki_qarshilik.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="10" data-order="4" data-name="Qiya tekislikning foydali ish koeffitsiyentini aniqlash" data-model="1" data-docx="1" style="--c:#1c7ed6">
+                        <span class="lesson__icon" aria-hidden="true">📐</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Qiya tekislikning foydali ish koeffitsiyentini aniqlash</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">10-sinf</span><span class="tag tag--type">Interaktiv laboratoriya</span></span>
+                            <a class="lesson__model" href="../modellar/qiya_tekislik_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="10-sinf/qiya_tekislik.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="10-sinf/qiya_tekislik.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="10" data-order="5" data-name="Zanjirning bir qismi uchun Om qonuni" data-model="1" data-docx="1" style="--c:#1c7ed6">
+                        <span class="lesson__icon" aria-hidden="true">🔌</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Zanjirning bir qismi uchun Om qonuni</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">10-sinf</span><span class="tag tag--type">Amaliy mashg'ulot</span></span>
+                            <a class="lesson__model" href="../modellar/om_qonuni_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="10-sinf/om_qonuni.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="10-sinf/om_qonuni.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="10" data-order="6" data-name="Yarim o&#x27;tkazgichli diod. P–N o&#x27;tish va uning ishlash prinsipi" data-docx="1" style="--c:#1c7ed6">
+                        <span class="lesson__icon" aria-hidden="true">💡</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Yarim o'tkazgichli diod. P–N o'tish va uning ishlash prinsipi</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">10-sinf</span><span class="tag tag--type">Ko'rgazmali</span></span>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="10-sinf/yarim_otkazgichli_diod.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="10-sinf/yarim_otkazgichli_diod.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="10" data-order="7" data-name="Prujinali mayatnik. Tebranish davrining massa va bikrlikka bog&#x27;liqligi" data-model="1" data-docx="1" style="--c:#1c7ed6">
+                        <span class="lesson__icon" aria-hidden="true">🌀</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Prujinali mayatnik. Tebranish davrining massa va bikrlikka bog'liqligi</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">10-sinf</span><span class="tag tag--type">Yangi bilim + interaktiv laboratoriya</span></span>
+                            <a class="lesson__model" href="../modellar/prujinali_mayatnik_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="10-sinf/prujinali_mayatnik.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="10-sinf/prujinali_mayatnik.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="10" data-order="8" data-name="Gorizontga burchak ostida otilgan jismning harakati" data-model="1" data-docx="1" style="--c:#1c7ed6">
+                        <span class="lesson__icon" aria-hidden="true">🎯</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Gorizontga burchak ostida otilgan jismning harakati</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">10-sinf</span><span class="tag tag--type">Yangi bilim + interaktiv tajriba</span></span>
+                            <a class="lesson__model" href="../modellar/otilgan_jism_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="10-sinf/otilgan_jism.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="10-sinf/otilgan_jism.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="10" data-order="9" data-name="Ideal gaz qonunlari: Boyl–Mariott, Gey-Lyussak, Sharl" data-model="1" data-docx="1" style="--c:#1c7ed6">
+                        <span class="lesson__icon" aria-hidden="true">🎈</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Ideal gaz qonunlari: Boyl–Mariott, Gey-Lyussak, Sharl</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">10-sinf</span><span class="tag tag--type">Yangi bilim + virtual laboratoriya</span></span>
+                            <a class="lesson__model" href="../modellar/gaz_qonunlari_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="10-sinf/gaz_qonunlari.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="10-sinf/gaz_qonunlari.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="10" data-order="10" data-name="Elektr sig&#x27;imi. Yassi kondensator va uning energiyasi" data-model="1" data-docx="1" style="--c:#1c7ed6">
+                        <span class="lesson__icon" aria-hidden="true">🔋</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Elektr sig'imi. Yassi kondensator va uning energiyasi</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">10-sinf</span><span class="tag tag--type">Yangi bilim + interaktiv tajriba</span></span>
+                            <a class="lesson__model" href="../modellar/kondensator_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="10-sinf/kondensator.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="10-sinf/kondensator.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="10" data-order="11" data-name="Impulsning saqlanish qonuni. Elastik va noelastik to&#x27;qnashuvlar" data-model="1" data-docx="1" style="--c:#1c7ed6">
+                        <span class="lesson__icon" aria-hidden="true">🛒</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Impulsning saqlanish qonuni. Elastik va noelastik to'qnashuvlar</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">10-sinf</span><span class="tag tag--type">Yangi bilim + interaktiv tajriba</span></span>
+                            <a class="lesson__model" href="../modellar/impuls_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="10-sinf/impuls.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="10-sinf/impuls.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="11" data-order="12" data-name="O&#x27;zgaruvchan tok zanjirida rezonans hodisasi" data-docx="1" style="--c:#5f3dc4">
+                        <span class="lesson__icon" aria-hidden="true">📳</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">O'zgaruvchan tok zanjirida rezonans hodisasi</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">11-sinf</span><span class="tag tag--type">Yangi bilim beruvchi</span></span>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="11-sinf/rezonans.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="11-sinf/rezonans.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="11" data-order="13" data-name="Rezerford tajribasi — atom tuzilishi" data-model="1" style="--c:#5f3dc4">
+                        <span class="lesson__icon" aria-hidden="true">⚛️</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Rezerford tajribasi — atom tuzilishi</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">11-sinf</span><span class="tag tag--type">Nazariy + interaktiv</span></span>
+                            <a class="lesson__model" href="../modellar/rezerford_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="11-sinf/rezerford_tajribasi.pdf" download>📄 PDF</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="11" data-order="14" data-name="Kepler qonunlari — sayyoralar harakati" data-model="1" style="--c:#5f3dc4">
+                        <span class="lesson__icon" aria-hidden="true">🪐</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Kepler qonunlari — sayyoralar harakati</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">11-sinf</span><span class="tag tag--type">Nazariy + interaktiv</span></span>
+                            <a class="lesson__model" href="../modellar/kepler_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="11-sinf/kepler_qonunlari.pdf" download>📄 PDF</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="11" data-order="15" data-name="Difraksion panjarada yorug&#x27;lik qutblanishini o&#x27;rganish" data-docx="1" style="--c:#5f3dc4">
+                        <span class="lesson__icon" aria-hidden="true">🌈</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Difraksion panjarada yorug'lik qutblanishini o'rganish</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">11-sinf</span><span class="tag tag--type">Ko'rgazmali-tajribali</span></span>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="11-sinf/difraksion_panjara.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="11-sinf/difraksion_panjara.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="11" data-order="16" data-name="Xarita metodi — Kepler qonunlari (Astronomiya)" data-model="1" data-docx="1" style="--c:#5f3dc4">
+                        <span class="lesson__icon" aria-hidden="true">🗺️</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Xarita metodi — Kepler qonunlari (Astronomiya)</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">11-sinf</span><span class="tag tag--type">Xarita (aqliy xarita) metodi</span></span>
+                            <a class="lesson__model" href="../modellar/kepler_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="11-sinf/xarita_metodi.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="11-sinf/xarita_metodi.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="11" data-order="17" data-name="Yorug&#x27;lik kuchini aniqlash" data-docx="1" style="--c:#5f3dc4">
+                        <span class="lesson__icon" aria-hidden="true">🔦</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Yorug'lik kuchini aniqlash</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">11-sinf</span><span class="tag tag--type">Yangi bilim beruvchi (tajribali)</span></span>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="11-sinf/yoruglik_kuchi.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="11-sinf/yoruglik_kuchi.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="11" data-order="18" data-name="Yorug&#x27;likning sinishi va to&#x27;liq ichki qaytish" data-model="1" data-docx="1" style="--c:#5f3dc4">
+                        <span class="lesson__icon" aria-hidden="true">🔍</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Yorug'likning sinishi va to'liq ichki qaytish</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">11-sinf</span><span class="tag tag--type">Yangi bilim + interaktiv tajriba</span></span>
+                            <a class="lesson__model" href="../modellar/yoruglik_sinishi_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="11-sinf/yoruglik_sinishi.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="11-sinf/yoruglik_sinishi.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="11" data-order="19" data-name="Yupqa linza. Tasvir yasash va linza formulasi" data-model="1" data-docx="1" style="--c:#5f3dc4">
+                        <span class="lesson__icon" aria-hidden="true">👓</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Yupqa linza. Tasvir yasash va linza formulasi</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">11-sinf</span><span class="tag tag--type">Yangi bilim + interaktiv tajriba</span></span>
+                            <a class="lesson__model" href="../modellar/linza_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="11-sinf/yupqa_linza.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="11-sinf/yupqa_linza.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="11" data-order="20" data-name="Fotoeffekt. Eynshteyn tenglamasi" data-model="1" data-docx="1" style="--c:#5f3dc4">
+                        <span class="lesson__icon" aria-hidden="true">☀️</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Fotoeffekt. Eynshteyn tenglamasi</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">11-sinf</span><span class="tag tag--type">Yangi bilim + interaktiv tajriba</span></span>
+                            <a class="lesson__model" href="../modellar/fotoeffekt_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="11-sinf/fotoeffekt.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="11-sinf/fotoeffekt.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="11" data-order="21" data-name="Radioaktiv yemirilish qonuni. Yarim yemirilish davri" data-model="1" data-docx="1" style="--c:#5f3dc4">
+                        <span class="lesson__icon" aria-hidden="true">☢️</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Radioaktiv yemirilish qonuni. Yarim yemirilish davri</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">11-sinf</span><span class="tag tag--type">Yangi bilim + interaktiv tajriba</span></span>
+                            <a class="lesson__model" href="../modellar/radioaktiv_yemirilish_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="11-sinf/radioaktiv_yemirilish.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="11-sinf/radioaktiv_yemirilish.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                        </div>
+                        <p class="empty" id="empty">Hech narsa topilmadi. Boshqa so'z bilan qidirib ko'ring yoki filtrlarni tozalang.</p>
+                    </div>
                 </div>
             </div>
-            <p class="no-result" id="noResult" hidden>Hech narsa topilmadi. Boshqa so'z bilan qidirib ko'ring.</p>
-
-            <!-- ============ 10-SINF ============ -->
-            <div class="section" id="sinf10">
-                <h2>🔟 10-sinf</h2>
-                <p class="count">12 ta dars ishlanma</p>
-                <div class="cards">
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">🕰️</div>
-                        <h3>Matematik mayatnik yordamida erkin tushish tezlanishini aniqlash</h3>
-                        <p class="meta"><span class="type-tag">Amaliy laboratoriya</span>
-                            <a href="../modellar/mayatnik_model.html" class="model-badge">🎮 Interaktiv model bor</a></p>
-                        <div class="card-links">
-                            <a href="10-sinf/matematik_mayatnik.pdf" class="btn" download>📄 PDF</a>
-                            <a href="10-sinf/matematik_mayatnik.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">⚡</div>
-                        <h3>Energiyaning bir turdan boshqasiga aylanishi</h3>
-                        <p class="meta"><span class="type-tag">Nazariy + amaliy</span></p>
-                        <div class="card-links">
-                            <a href="10-sinf/energiya_aylanishi.pdf" class="btn" download>📄 PDF</a>
-                            <a href="10-sinf/energiya_aylanishi.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">🧲</div>
-                        <h3>Elektromagnit induksiya hodisasini o'rganish</h3>
-                        <p class="meta"><span class="type-tag">Laboratoriya ishi</span>
-                            <a href="../modellar/induksiya_model.html" class="model-badge">🎮 Interaktiv model bor</a></p>
-                        <div class="card-links">
-                            <a href="10-sinf/elektromagnit_induksiya.pdf" class="btn" download>📄 PDF</a>
-                            <a href="10-sinf/elektromagnit_induksiya.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">🔋</div>
-                        <h3>Tok manbaining EYK va ichki qarshiligini aniqlash</h3>
-                        <p class="meta"><span class="type-tag">Amaliy mashg'ulot</span></p>
-                        <div class="card-links">
-                            <a href="10-sinf/ichki_qarshilik.pdf" class="btn" download>📄 PDF</a>
-                            <a href="10-sinf/ichki_qarshilik.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">📐</div>
-                        <h3>Qiya tekislikning foydali ish koeffitsiyentini aniqlash</h3>
-                        <p class="meta"><span class="type-tag">Interaktiv laboratoriya</span>
-                            <a href="../modellar/qiya_tekislik_model.html" class="model-badge">🎮 Interaktiv model bor</a></p>
-                        <div class="card-links">
-                            <a href="10-sinf/qiya_tekislik.pdf" class="btn" download>📄 PDF</a>
-                            <a href="10-sinf/qiya_tekislik.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">🔌</div>
-                        <h3>Zanjirning bir qismi uchun Om qonuni</h3>
-                        <p class="meta"><span class="type-tag">Amaliy mashg'ulot</span>
-                            <a href="../modellar/om_qonuni_model.html" class="model-badge">🎮 Interaktiv model bor</a></p>
-                        <div class="card-links">
-                            <a href="10-sinf/om_qonuni.pdf" class="btn" download>📄 PDF</a>
-                            <a href="10-sinf/om_qonuni.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">💡</div>
-                        <h3>Yarim o'tkazgichli diod. P–N o'tish va uning ishlash prinsipi</h3>
-                        <p class="meta"><span class="type-tag">Ko'rgazmali</span></p>
-                        <div class="card-links">
-                            <a href="10-sinf/yarim_otkazgichli_diod.pdf" class="btn" download>📄 PDF</a>
-                            <a href="10-sinf/yarim_otkazgichli_diod.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">🌀</div>
-                        <h3>Prujinali mayatnik. Tebranish davrining massa va bikrlikka bog'liqligi</h3>
-                        <p class="meta"><span class="type-tag">Yangi bilim + interaktiv laboratoriya</span>
-                            <a href="../modellar/prujinali_mayatnik_model.html" class="model-badge">🎮 Interaktiv model bor</a></p>
-                        <div class="card-links">
-                            <a href="10-sinf/prujinali_mayatnik.pdf" class="btn" download>📄 PDF</a>
-                            <a href="10-sinf/prujinali_mayatnik.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">🎯</div>
-                        <h3>Gorizontga burchak ostida otilgan jismning harakati</h3>
-                        <p class="meta"><span class="type-tag">Yangi bilim + interaktiv tajriba</span>
-                            <a href="../modellar/otilgan_jism_model.html" class="model-badge">🎮 Interaktiv model bor</a></p>
-                        <div class="card-links">
-                            <a href="10-sinf/otilgan_jism.pdf" class="btn" download>📄 PDF</a>
-                            <a href="10-sinf/otilgan_jism.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">🎈</div>
-                        <h3>Ideal gaz qonunlari: Boyl–Mariott, Gey-Lyussak, Sharl</h3>
-                        <p class="meta"><span class="type-tag">Yangi bilim + virtual laboratoriya</span>
-                            <a href="../modellar/gaz_qonunlari_model.html" class="model-badge">🎮 Interaktiv model bor</a></p>
-                        <div class="card-links">
-                            <a href="10-sinf/gaz_qonunlari.pdf" class="btn" download>📄 PDF</a>
-                            <a href="10-sinf/gaz_qonunlari.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">🔋</div>
-                        <h3>Elektr sig'imi. Yassi kondensator va uning energiyasi</h3>
-                        <p class="meta"><span class="type-tag">Yangi bilim + interaktiv tajriba</span>
-                            <a href="../modellar/kondensator_model.html" class="model-badge">🎮 Interaktiv model bor</a></p>
-                        <div class="card-links">
-                            <a href="10-sinf/kondensator.pdf" class="btn" download>📄 PDF</a>
-                            <a href="10-sinf/kondensator.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">🛒</div>
-                        <h3>Impulsning saqlanish qonuni. Elastik va noelastik to'qnashuvlar</h3>
-                        <p class="meta"><span class="type-tag">Yangi bilim + interaktiv tajriba</span>
-                            <a href="../modellar/impuls_model.html" class="model-badge">🎮 Interaktiv model bor</a></p>
-                        <div class="card-links">
-                            <a href="10-sinf/impuls.pdf" class="btn" download>📄 PDF</a>
-                            <a href="10-sinf/impuls.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ============ 11-SINF ============ -->
-            <div class="section" id="sinf11">
-                <h2>1️⃣1️⃣ 11-sinf</h2>
-                <p class="count">10 ta dars ishlanma</p>
-                <div class="cards">
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">📳</div>
-                        <h3>O'zgaruvchan tok zanjirida rezonans hodisasi</h3>
-                        <p class="meta"><span class="type-tag">Yangi bilim beruvchi</span></p>
-                        <div class="card-links">
-                            <a href="11-sinf/rezonans.pdf" class="btn" download>📄 PDF</a>
-                            <a href="11-sinf/rezonans.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">⚛️</div>
-                        <h3>Rezerford tajribasi — atom tuzilishi</h3>
-                        <p class="meta"><span class="type-tag">Nazariy + interaktiv</span>
-                            <a href="../modellar/rezerford_model.html" class="model-badge">🎮 Interaktiv model bor</a></p>
-                        <div class="card-links">
-                            <a href="11-sinf/rezerford_tajribasi.pdf" class="btn" download>📄 PDF</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">🪐</div>
-                        <h3>Kepler qonunlari — sayyoralar harakati</h3>
-                        <p class="meta"><span class="type-tag">Nazariy + interaktiv</span>
-                            <a href="../modellar/kepler_model.html" class="model-badge">🎮 Interaktiv model bor</a></p>
-                        <div class="card-links">
-                            <a href="11-sinf/kepler_qonunlari.pdf" class="btn" download>📄 PDF</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">🌈</div>
-                        <h3>Difraksion panjarada yorug'lik qutblanishini o'rganish</h3>
-                        <p class="meta"><span class="type-tag">Ko'rgazmali-tajribali</span></p>
-                        <div class="card-links">
-                            <a href="11-sinf/difraksion_panjara.pdf" class="btn" download>📄 PDF</a>
-                            <a href="11-sinf/difraksion_panjara.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">🗺️</div>
-                        <h3>Xarita metodi — Kepler qonunlari (Astronomiya)</h3>
-                        <p class="meta"><span class="type-tag">Xarita (aqliy xarita) metodi</span>
-                            <a href="../modellar/kepler_model.html" class="model-badge">🎮 Interaktiv model bor</a></p>
-                        <div class="card-links">
-                            <a href="11-sinf/xarita_metodi.pdf" class="btn" download>📄 PDF</a>
-                            <a href="11-sinf/xarita_metodi.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">🔦</div>
-                        <h3>Yorug'lik kuchini aniqlash</h3>
-                        <p class="meta"><span class="type-tag">Yangi bilim beruvchi (tajribali)</span></p>
-                        <div class="card-links">
-                            <a href="11-sinf/yoruglik_kuchi.pdf" class="btn" download>📄 PDF</a>
-                            <a href="11-sinf/yoruglik_kuchi.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">🔍</div>
-                        <h3>Yorug'likning sinishi va to'liq ichki qaytish</h3>
-                        <p class="meta"><span class="type-tag">Yangi bilim + interaktiv tajriba</span>
-                            <a href="../modellar/yoruglik_sinishi_model.html" class="model-badge">🎮 Interaktiv model bor</a></p>
-                        <div class="card-links">
-                            <a href="11-sinf/yoruglik_sinishi.pdf" class="btn" download>📄 PDF</a>
-                            <a href="11-sinf/yoruglik_sinishi.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">👓</div>
-                        <h3>Yupqa linza. Tasvir yasash va linza formulasi</h3>
-                        <p class="meta"><span class="type-tag">Yangi bilim + interaktiv tajriba</span>
-                            <a href="../modellar/linza_model.html" class="model-badge">🎮 Interaktiv model bor</a></p>
-                        <div class="card-links">
-                            <a href="11-sinf/yupqa_linza.pdf" class="btn" download>📄 PDF</a>
-                            <a href="11-sinf/yupqa_linza.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">☀️</div>
-                        <h3>Fotoeffekt. Eynshteyn tenglamasi</h3>
-                        <p class="meta"><span class="type-tag">Yangi bilim + interaktiv tajriba</span>
-                            <a href="../modellar/fotoeffekt_model.html" class="model-badge">🎮 Interaktiv model bor</a></p>
-                        <div class="card-links">
-                            <a href="11-sinf/fotoeffekt.pdf" class="btn" download>📄 PDF</a>
-                            <a href="11-sinf/fotoeffekt.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-
-                    <div class="card">
-                        <div class="card-icon" aria-hidden="true">☢️</div>
-                        <h3>Radioaktiv yemirilish qonuni. Yarim yemirilish davri</h3>
-                        <p class="meta"><span class="type-tag">Yangi bilim + interaktiv tajriba</span>
-                            <a href="../modellar/radioaktiv_yemirilish_model.html" class="model-badge">🎮 Interaktiv model bor</a></p>
-                        <div class="card-links">
-                            <a href="11-sinf/radioaktiv_yemirilish.pdf" class="btn" download>📄 PDF</a>
-                            <a href="11-sinf/radioaktiv_yemirilish.docx" class="docx-link" download>✏️ DOCX</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+        </section>
+    </main>
 
     <footer class="site-foot" data-site-footer></footer>
-    <script src="../theme.js?v=20261101l"></script>
-    <script src="index.js?v=20261101l"></script>
+    <script src="../theme.js?v=20261101m"></script>
+    <script src="../lessons.js?v=20261101m"></script>
 </body>
 </html>

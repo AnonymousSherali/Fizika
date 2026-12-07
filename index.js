@@ -2,6 +2,13 @@
    bu yerda faqat tavsiya etilgan bir nechta model ko'rsatiladi. */
 (function () {
     'use strict';
+    // Tavsiya etilgan dars ishlanmalar: nashrdan olinganlari yashiriladi, yuklab olishlar hisoblanadi
+    var lessons = document.getElementById('featuredLessons');
+    if (lessons && window.FizikaLessons) {
+        window.FizikaLessons.sync(lessons, {}, function (cards, list) {
+            document.querySelectorAll('[data-lesson-total]').forEach(function (el) { el.textContent = el.textContent.replace(/\d+/, list.length); });
+        });
+    }
     var box = document.getElementById('featured');
     if (!box || !window.FizikaCatalog) return;
     var cards = Array.prototype.slice.call(box.querySelectorAll('.sim'));

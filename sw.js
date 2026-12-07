@@ -8,7 +8,7 @@
    Yangilash: fayllar o'zgarganda pastdagi VERSION ni o'zgartiring —
    eski kesh o'chiriladi va yangi fayllar yuklanadi.
    ============================================================ */
-var VERSION = 'fizika-20261101l';
+var VERSION = 'fizika-20261101m';
 var CORE = [
     './',
     './api.js',
@@ -16,7 +16,6 @@ var CORE = [
     './app.js',
     './catalog.js',
     './dars_ishlanmalar/index.html',
-    './dars_ishlanmalar/index.js',
     './fonts/inter-latin-ext-wght-normal.woff2',
     './fonts/inter-latin-wght-normal.woff2',
     './home.css',
@@ -47,8 +46,11 @@ var CORE = [
     './index.js',
     './kirish.html',
     './kirish.js',
+    './lessons.js',
     './manifest.webmanifest',
     './maxfiylik.html',
+    './mobnav_index.html.png',
+    './mobnav_oqituvchi.png',
     './model-tools.css',
     './model-tools.js',
     './modellar/fotoeffekt_model.html',

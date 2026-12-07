@@ -222,3 +222,45 @@ html.dark .btn-all--big, body.dark .btn-all--big { color: #0d1520; }
 .page-hero h1 { font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.5rem); letter-spacing: -0.03em; color: var(--c-ink); margin: var(--sp-2) 0; }
 .page-hero .sub { color: var(--c-muted); max-width: 70ch; }
 .catalog-page { border-top: 0; padding-top: var(--sp-5); }
+
+/* ===== Dars ishlanmalar (dars_ishlanmalar/index.html va bosh sahifa) ===== */
+.lessons { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--sp-4); }
+.lessons--featured { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.lesson {
+    display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-lg);
+    background: var(--c-bg); border: 1px solid var(--c-line); box-shadow: 0 1px 2px rgba(15, 30, 50, 0.04);
+    border-top: 4px solid var(--c); transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.lesson:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(15, 30, 50, 0.1); }
+.lesson[hidden] { display: none; }
+.lesson__icon {
+    width: 48px; height: 48px; display: grid; place-items: center; font-size: 1.5rem; border-radius: var(--r-md);
+    background: color-mix(in srgb, var(--c) 10%, var(--c-bg)); flex-shrink: 0;
+}
+.lesson__body { display: flex; flex-direction: column; gap: var(--sp-2); flex: 1; min-width: 0; }
+.lesson__title { font-size: 1rem; line-height: 1.35; color: var(--c-ink); margin: 0; letter-spacing: -0.01em; }
+.lesson__meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.lesson .tag--grade { color: var(--c); border-color: color-mix(in srgb, var(--c) 30%, transparent); background: color-mix(in srgb, var(--c) 8%, var(--c-bg)); }
+.lesson__model { font-size: 0.85rem; font-weight: 600; color: var(--c-ok); text-decoration: none; align-self: flex-start; }
+.lesson__model:hover { text-decoration: underline; }
+.lesson__author { font-size: 0.82rem; color: var(--c-muted); }
+.lesson__actions { display: flex; gap: var(--sp-2); flex-wrap: wrap; margin-top: auto; }
+.lbtn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--r-pill);
+    border: 1px solid var(--c-line); color: var(--c-primary); background: var(--c-bg); font-size: 0.85rem; font-weight: 700;
+    text-decoration: none; transition: background 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.lbtn:hover { background: var(--c-sky); border-color: var(--c-sky-2); }
+.lbtn--pdf { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
+.lbtn--pdf:hover { background: var(--c-primary-d); border-color: var(--c-primary-d); }
+html.dark .lbtn--pdf, body.dark .lbtn--pdf { color: #0d1520; }
+/* Ro'yxat ko'rinishi */
+.lessons.is-list { grid-template-columns: 1fr; gap: var(--sp-3); }
+.lessons.is-list .lesson { flex-direction: row; align-items: center; border-top-width: 1px; border-left: 4px solid var(--c); }
+.lessons.is-list .lesson__actions { margin-top: 0; flex-shrink: 0; }
+@media (max-width: 1100px) { .lessons--featured { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+    .lessons--featured { grid-template-columns: minmax(0, 1fr); }
+    .lessons.is-list .lesson { flex-direction: column; align-items: stretch; }
+}
+html.dark .lesson .tag--grade, body.dark .lesson .tag--grade { color: color-mix(in srgb, var(--c) 55%, white); }
