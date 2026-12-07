@@ -1,6 +1,13 @@
 /* Rus tili lug'ati: o'zbekcha matn (bo'shliqlar siqilgan holda) → ruscha.
    i18n.js ishlatadi. Yangi matn qo'shilsa — shu yerga juftlik qo'shing. */
 window.FIZIKA_RU = {"\"Bilim — yorug'lik, bilim olish — eng ulug' maqsad\"":"«Знание — свет, стремление к знанию — высшая цель»",
+"Tavsiya etilgan simulyatsiyalar":"Рекомендуемые симуляции",
+"Barcha simulyatsiyalar →":"Все симуляции →",
+"Barcha {} ta simulyatsiyani ko'rish →":"Смотреть все симуляции: {} →",
+"← Simulyatsiyalar":"← Симуляции",
+"Bo'limni tanlang — shu mavzudagi barcha simulyatsiyalar ochiladi.":"Выберите раздел — откроются все симуляции по этой теме.",
+"Har bir modelda tayyor topshiriq, jonli o'lchovlar va laboratoriya jurnali bor. Bo'lim, sinf yoki nom bo'yicha toping.":"В каждой модели есть готовое задание, живые измерения и лабораторный журнал. Ищите по разделу, классу или названию.",
+"Simulyatsiyalar — Fizika 10–11":"Симуляции — Физика 10–11",
 "Profil":"Профиль",
 "({} nazorat savoli)":"(контрольных вопросов: {})",
 "Test yopiq nazorat bankidan tuziladi: mashq sahifasidagi savollar ishlatilmaydi, chunki ularning javoblari saytda ochiq. Savol yetmasa — «Savollarim» bo'limida o'zingiz qo'shing (sizning savollaringiz darhol shu testlarda ishlatiladi). Hisoblash masalalarining sonlari har o'quvchiga alohida tanlanadi.":"Тест составляется из закрытого контрольного банка: вопросы со страницы тренировки не используются, так как их ответы открыты на сайте. Если вопросов не хватает — добавьте свои в разделе «Мои вопросы» (они сразу используются в ваших тестах). Числа в расчётных задачах подбираются для каждого ученика отдельно.",
