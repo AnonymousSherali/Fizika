@@ -135,6 +135,71 @@ window.Fizika.esc = function (s) {
         }
     }
 
+    // ----- Umumiy yuqori menyu va pastki qism (har sahifada bir xil) -----
+    // Sahifada <nav class="site-nav" data-site-header> va <footer class="site-foot" data-site-footer>
+    // joylari bo'ladi — ichini shu yerda chizamiz, shunda menyu bitta joyda o'zgartiriladi.
+    var NAV = [
+        ['index.html#modellar', 'Simulyatsiyalar'],
+        ['testlar/testlar_online.html', 'Testlar'],
+        ['dars_ishlanmalar/index.html', 'Dars ishlanmalar'],
+        ['index.html#oqituvchi', 'O\'qituvchilar uchun']
+    ];
+    var CATS = [['mexanika', 'Mexanika'], ['tebranish', 'Tebranishlar'], ['molekulyar', 'Molekulyar fizika'],
+        ['elektr', 'Elektr va magnetizm'], ['optika', 'Optika'], ['atom', 'Atom va yadro'], ['astronomiya', 'Astronomiya']];
+    function brandHtml() {
+        return '<a class="brand" href="' + ROOT + 'index.html"><img src="' + ROOT + 'img/icons/icon-192.png" alt="" width="36" height="36">' +
+            '<span>Fizika 10–11<small>Interaktiv simulyatsiyalar</small></span></a>';
+    }
+    function isCurrent(href) {
+        if (href.indexOf('#') > -1) return false;   // bosh sahifa bo'limlari — havola, sahifa emas
+        var dir = href.split('/')[0];
+        return location.pathname.indexOf('/' + dir + '/') > -1;
+    }
+    function renderSiteNav() {
+        var el = document.querySelector('[data-site-header]');
+        if (!el || el.querySelector('.brand')) return;
+        var links = NAV.map(function (l) {
+            return '<a href="' + ROOT + l[0] + '"' + (isCurrent(l[0]) ? ' aria-current="page"' : '') + '>' + l[1] + '</a>';
+        }).join('');
+        el.setAttribute('aria-label', 'Asosiy menyu');
+        el.innerHTML = '<div class="wrap">' + brandHtml() +
+            '<div class="nav-links">' + links + '</div>' +
+            '<div class="nav-tools"><span data-header-extra></span>' +
+            '<a class="nav-account" href="' + ROOT + 'kirish.html" data-account hidden>👤 Kirish</a></div>' +
+            '<details class="nav-menu"><summary aria-label="Menyu">☰</summary><div class="nav-drop">' + links + '</div></details>' +
+            '</div>';
+        document.body.classList.add('has-site-nav');
+        placeToggles();
+        // Mobil menyu: havola bosilganda yoki tashqariga bosilganda yopiladi
+        var menu = el.querySelector('.nav-menu');
+        document.addEventListener('click', function (e) { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+        menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { menu.open = false; }); });
+    }
+    // Til va rejim tugmalari: menyuda (.nav-tools) yoki model sahifasining pastki panelida (.sim-bar__tools).
+    // Ikkalasi ham bo'lmasa — sahifa burchagida suzuvchi tugma bo'lib qoladi.
+    function placeToggles() {
+        var host = document.querySelector('.site-nav .nav-tools, .sim-bar__tools');
+        if (!host) return;
+        ['langToggle', 'themeToggle'].forEach(function (id) {
+            var b = document.getElementById(id);
+            if (b && b.parentNode !== host) { b.className = 'icon-btn'; host.appendChild(b); }
+        });
+    }
+    function renderSiteFoot() {
+        var el = document.querySelector('[data-site-footer]');
+        if (!el || el.querySelector('.cols')) return;
+        var li = function (href, text) { return '<li><a href="' + ROOT + href + '">' + text + '</a></li>'; };
+        el.innerHTML = '<div class="wrap"><div class="cols">' +
+            '<div>' + brandHtml() + '<p>Fizik jarayonlarni modellashtirishning dasturiy ta\'minoti</p>' +
+            '<p class="quote">"Bilim — yorug\'lik, bilim olish — eng ulug\' maqsad"</p></div>' +
+            '<div><h4>Simulyatsiyalar</h4><ul>' + CATS.map(function (c) { return li('index.html#modellar', c[1]); }).join('') + '</ul></div>' +
+            '<div><h4>Resurslar</h4><ul>' + li('dars_ishlanmalar/index.html', 'Dars ishlanmalar') +
+            li('testlar/testlar_online.html', 'Onlayn interaktiv test') + li('hujjatlar/loyiha_algoritmi.html', 'Loyiha algoritmi') +
+            li('maxfiylik.html', 'Maxfiylik siyosati') + '</ul></div>' +
+            '</div><div class="bottom"><span>10–11 sinflar uchun · Versiya 2.0 · 2026-yil</span>' +
+            '<span>Ta\'lim maqsadida bepul foydalanish uchun</span></div></div>';
+    }
+
     // ----- Til (o'zbek / rus) -----
     function getLang() {
         try { return localStorage.getItem('fizika-lang') === 'ru' ? 'ru' : 'uz'; } catch (e) { return 'uz'; }
@@ -178,7 +243,7 @@ window.Fizika.esc = function (s) {
         };
         document.head.appendChild(d);
     }
-    var I18N_VER = '20261101i';
+    var I18N_VER = '20261101j';
     window.fizikaLang = getLang;
 
     // ----- Scroll-to-top ko'rinishi -----
@@ -206,7 +271,7 @@ window.Fizika.esc = function (s) {
                     obs.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.1 });
+        }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
         targets.forEach(function (el) {
             el.classList.add('reveal');
             obs.observe(el);
@@ -263,7 +328,13 @@ window.Fizika.esc = function (s) {
     // api.js har sahifada avtomatik yuklanadi. «Kirish» tugmasi faqat server ishlayotgan bo'lsa
     // ko'rinadi — backendsiz (faqat statik hosting) saytda ortiqcha tugma chiqmaydi.
     function loadApi() {
-        if (!ROOT || !/^https?:/.test(location.protocol) || window.FizikaAPI) return;
+        if (!ROOT || !/^https?:/.test(location.protocol)) return;
+        if (window.FizikaAPI) {
+            // Hisob sahifalarida api.js sahifaning o'zida ulangan — menyudagi hisob tugmasini to'ldiramiz
+            renderAccount();
+            window.addEventListener('fizika:auth', renderAccount);
+            return;
+        }
         var s = document.createElement('script');
         s.src = ROOT + 'api.js?v=' + I18N_VER;
         s.onload = function () { renderAccount(); };
@@ -314,6 +385,9 @@ window.Fizika.esc = function (s) {
         var saved = 'light';
         try { saved = localStorage.getItem('fizika-theme') || 'light'; } catch (e) {}
         createFloatingButtons();
+        renderSiteNav();
+        placeToggles();
+        renderSiteFoot();
         applyTheme(saved);
         initScrollTop();
         initReveal();
@@ -331,4 +405,6 @@ window.Fizika.esc = function (s) {
 
     // Tashqaridan chaqirish uchun
     window.toggleTheme = toggleTheme;
+    window.Fizika.renderSiteNav = renderSiteNav;
+    window.Fizika.placeToggles = placeToggles;
 })();

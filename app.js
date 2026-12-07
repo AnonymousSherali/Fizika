@@ -50,35 +50,26 @@
         return '<span class="badge ' + esc(status) + '">' + esc(STATUS[status] || status) + '</span>';
     }
 
+    // Umumiy menyu (theme.js chizadi) ga hisob sahifalari uchun qo'shimcha: bildirishnomalar, profil, chiqish.
+    // Hisob tugmasi (👤 Ism → o'z paneli) menyuning o'zida — theme.js to'ldiradi.
     function nav(active) {
-        var el = document.getElementById('appNav');
-        if (!el || !api) return;
+        if (!api) return;
+        if (window.Fizika && window.Fizika.renderSiteNav) window.Fizika.renderSiteNav();
+        var el = document.querySelector('[data-header-extra]');
+        if (!el) return;
         var u = api.user();
-        var links = [['index.html', '🏠 Bosh sahifa']];
-        if (u && api.isTeacher()) {
-            links.push(['oqituvchi/index.html', '👩‍🏫 O\'qituvchi paneli']);
-        } else if (u) {
-            links.push(['oquvchi/index.html', '📋 Topshiriqlarim']);
-        }
-        links.push(['testlar/testlar_online.html', '📝 Testlar']);
-        if (u) links.push(['profil.html', '👤 Profil']);
-        else links.push(['kirish.html', '👤 Kirish']);
-        el.innerHTML = links.map(function (l) {
-            return '<a href="' + ROOT + l[0] + '"' + (l[0] === active ? ' aria-current="page"' : '') + '>' + l[1] + '</a>';
-        }).join('') + (u ? '<button type="button" id="navBell" class="bell" aria-haspopup="true" aria-expanded="false" ' +
+        el.innerHTML = u ? '<button type="button" id="navBell" class="bell" aria-haspopup="true" aria-expanded="false" ' +
             'title="Bildirishnomalar" aria-label="Bildirishnomalar">🔔<span class="bell__n" id="bellN" hidden></span></button>' +
-            '<button type="button" id="navLogout">Chiqish</button>' : '');
+            '<a href="' + ROOT + 'profil.html"' + (active === 'profil.html' ? ' aria-current="page"' : '') + '>Profil</a>' +
+            '<button type="button" id="navLogout">Chiqish</button>' : '';
+        if (active) {
+            document.querySelectorAll('[data-account]').forEach(function (a) {
+                if (a.getAttribute('href') && a.getAttribute('href').indexOf(active) > -1) a.setAttribute('aria-current', 'page');
+            });
+        }
         if (u) initBell();
         var lo = document.getElementById('navLogout');
         if (lo) lo.onclick = function () { api.logout().then(function () { location.href = ROOT + 'index.html'; }); };
-        var mb = document.querySelector('.app-nav .menu-btn');
-        if (mb) {
-            mb.setAttribute('aria-expanded', 'false');
-            mb.onclick = function () {
-                var open = document.querySelector('.app-nav').classList.toggle('open');
-                mb.setAttribute('aria-expanded', String(open));
-            };
-        }
     }
 
     // ---------- Bildirishnomalar (FT-9.1) ----------

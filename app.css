@@ -5,51 +5,14 @@
    och-moviy aksent. styles.css dan keyin ulanadi.
    ============================================================ */
 body.app {
-    --a-blue: #1f6fb5;
-    --a-blue-d: #174f84;
-    --a-sky: #eaf4fc;
-    --a-bg: #ffffff;
-    --a-soft: #f5f8fb;
-    --a-line: #e1e8ef;
-    --a-ink: #13283d;
-    --a-muted: #5b6b7c;
-    --a-ok: #16a34a;
-    --a-warn: #d97706;
-    --a-bad: #dc2626;
+    /* Ranglar (--a-*) site.css dagi yagona tokenlardan (--c-*) olinadi */
     padding: 0;
     background: var(--a-soft);
     color: var(--a-ink);
     min-height: 100vh;
 }
-html.dark body.app, body.app.dark {
-    --a-blue: #6cb2f0;
-    --a-blue-d: #a5d0f5;
-    --a-sky: #10223a;
-    --a-bg: #121d2b;
-    --a-soft: #0d1520;
-    --a-line: #223246;
-    --a-ink: #e6edf5;
-    --a-muted: #9fb0c3;
-}
 body.app::before { display: none; }
 .app .wrap { max-width: 1160px; margin: 0 auto; padding: 0 var(--sp-5); }
-
-/* ----- Yuqori menyu ----- */
-.app-nav {
-    position: sticky; top: 0; z-index: 50; background: var(--a-bg);
-    border-bottom: 1px solid var(--a-line);
-}
-.app-nav .wrap { display: flex; align-items: center; gap: var(--sp-4); height: 60px; }
-.app-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--a-ink);
-             font-weight: 800; letter-spacing: -0.02em; }
-.app-brand img { width: 32px; height: 32px; border-radius: 8px; }
-.app-nav nav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
-.app-nav nav a, .app-nav nav button {
-    padding: 7px 12px; border-radius: var(--r-pill); text-decoration: none; color: var(--a-ink);
-    font: inherit; font-weight: 600; font-size: 0.88rem; background: none; border: 0; cursor: pointer;
-}
-.app-nav nav a:hover, .app-nav nav button:hover, .app-nav nav a[aria-current="page"] { background: var(--a-sky); color: var(--a-blue); }
-.app #accountBtn { display: none !important; }
 
 /* ----- Sahifa sarlavhasi ----- */
 .app-head { padding: var(--sp-6) 0 var(--sp-4); }
@@ -167,12 +130,7 @@ html.dark .btn-a, body.dark .btn-a { color: #0d1520; }
 
 @media (max-width: 760px) {
     .grid2, .grid3 { grid-template-columns: minmax(0, 1fr); }
-    .app-nav nav { display: none; }
-    .app-nav .menu-btn { display: inline-flex; }
 }
-.app-nav .menu-btn { display: none; margin-left: auto; }
-.app-nav.open nav { display: flex; position: absolute; top: 60px; right: 12px; flex-direction: column; background: var(--a-bg);
-                    border: 1px solid var(--a-line); border-radius: var(--r-md); padding: 6px; box-shadow: var(--shadow-xl); }
 .app [hidden] { display: none !important; }
 
 /* ----- Bildirishnomalar ----- */

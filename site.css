@@ -1,0 +1,180 @@
+/* ============================================================
+   site.css — saytning yagona dizayn tizimi (barcha sahifalar, styles.css dan keyin).
+   • Ranglar (--c-*): bitta asosiy ko'k, yorug' va qorong'i rejim
+   • Yuqori menyu (.site-nav) va pastki qism (.site-foot) — theme.js chizadi, har sahifada bir xil
+   • Sahifa sarlavhasi (.page-head) va eski sahifalar (body.page) uchun umumiy ko'rinish
+   Modellar o'z bo'lim rangini (--primary) saqlaydi — u faqat aksent sifatida ishlatiladi.
+   ============================================================ */
+
+:root {
+    --c-primary: #1f6fb5;     /* asosiy: havolalar, tugmalar, faol holat */
+    --c-primary-d: #174f84;   /* hover */
+    --c-sky: #eaf4fc;         /* och fon (chip, hover) */
+    --c-sky-2: #d7ebf9;
+    --c-bg: #ffffff;          /* kartalar, menyu */
+    --c-soft: #f5f8fb;        /* sahifa foni */
+    --c-line: #e1e8ef;        /* chegaralar */
+    --c-ink: #13283d;         /* asosiy matn */
+    --c-muted: #5b6b7c;       /* ikkinchi darajali matn */
+    --c-ok: #16a34a;
+    --c-warn: #d97706;
+    --c-bad: #dc2626;
+    --c-accent: #f59f00;      /* «ishga tushirish» belgisi */
+    --nav-h: 64px;
+}
+html.dark, body.dark {
+    --c-primary: #6cb2f0;
+    --c-primary-d: #a5d0f5;
+    --c-sky: #10223a;
+    --c-sky-2: #16304f;
+    --c-bg: #121d2b;
+    --c-soft: #0d1520;
+    --c-line: #223246;
+    --c-ink: #e6edf5;
+    --c-muted: #9fb0c3;
+}
+
+/* ===================== Yuqori menyu ===================== */
+.site-nav {
+    position: sticky; top: 0; z-index: 60; min-height: var(--nav-h);
+    background: color-mix(in srgb, var(--c-bg) 92%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--c-line);
+    font-family: var(--font);
+}
+.site-nav > .wrap, body .site-nav > .wrap {   /* hisob sahifalarining .app .wrap (1160px) ni bosib o'tadi */
+    max-width: 1240px; margin: 0 auto; padding: 0 var(--sp-5);
+    display: flex; align-items: center; gap: var(--sp-4); height: var(--nav-h);
+}
+.site-nav .brand, .site-foot .brand {
+    display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--c-ink);
+    font-weight: 800; letter-spacing: -0.02em; font-size: 1.1rem; flex-shrink: 0; line-height: 1.2;
+}
+.site-nav .brand img, .site-foot .brand img { width: 36px; height: 36px; border-radius: 9px; }
+.site-nav .brand small, .site-foot .brand small {
+    display: block; font-size: 0.7rem; font-weight: 600; color: var(--c-muted); letter-spacing: 0.02em;
+}
+.site-nav .nav-links { display: flex; gap: 2px; margin-left: auto; align-items: center; }
+.site-nav .nav-links a, .site-nav .nav-tools a, .site-nav .nav-tools button {
+    display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px;
+    border-radius: var(--r-pill); text-decoration: none; color: var(--c-ink); background: none; border: 0;
+    font: inherit; font-weight: 600; font-size: 0.92rem; cursor: pointer; white-space: nowrap;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.site-nav .nav-links a:hover, .site-nav .nav-tools a:hover, .site-nav .nav-tools button:hover,
+.site-nav .nav-links a[aria-current="page"] { background: var(--c-sky); color: var(--c-primary); }
+.site-nav .nav-tools { display: flex; align-items: center; gap: 4px; }
+.site-nav .nav-account { border: 1px solid var(--c-line) !important; }
+/* Til va rejim — kichik dumaloq tugmalar (avval sahifa burchagida suzib yurardi va matnni yopardi) */
+.site-nav .nav-tools .icon-btn {
+    width: 40px; padding: 0; justify-content: center; border: 1px solid var(--c-line); font-size: 0.8rem; font-weight: 800;
+}
+[data-account][hidden], [data-header-extra]:empty { display: none !important; }
+.site-nav [data-header-extra] { display: flex; align-items: center; gap: 2px; }
+/* Mobil menyu */
+.site-nav .nav-menu { display: none; position: relative; }
+.site-nav .nav-menu summary {
+    list-style: none; cursor: pointer; width: 42px; height: 42px; display: grid; place-items: center;
+    border-radius: var(--r-sm); border: 1px solid var(--c-line); font-size: 1.2rem; color: var(--c-ink);
+}
+.site-nav .nav-menu summary::-webkit-details-marker { display: none; }
+.site-nav .nav-menu[open] .nav-drop { display: flex; }
+.site-nav .nav-drop {
+    display: none; flex-direction: column; position: absolute; right: 0; top: 50px; min-width: 230px;
+    background: var(--c-bg); border: 1px solid var(--c-line); border-radius: var(--r-md); padding: 6px;
+    box-shadow: var(--shadow-xl);
+}
+.site-nav .nav-drop a { padding: 10px 14px; border-radius: var(--r-sm); text-decoration: none; color: var(--c-ink); font-weight: 600; }
+.site-nav .nav-drop a:hover, .site-nav .nav-drop a[aria-current="page"] { background: var(--c-sky); color: var(--c-primary); }
+@media (max-width: 960px) {
+    .site-nav .nav-links { display: none; }
+    .site-nav .nav-tools { margin-left: auto; }
+    .site-nav .nav-menu { display: block; }
+    .site-nav .brand small { display: none; }
+}
+@media (max-width: 520px) {
+    .site-nav .wrap { padding: 0 var(--sp-3); gap: var(--sp-2); }
+    .site-nav .nav-tools .nav-account { padding: 0 10px; }
+    .site-nav .brand span { font-size: 1rem; }
+}
+/* Menyu bor sahifada suzuvchi til/rejim tugmalari kerak emas (ular menyuga ko'chadi) */
+body.has-site-nav #langToggle:not(.icon-btn), body.has-site-nav #themeToggle:not(.icon-btn) { display: none; }
+
+/* ===================== Pastki qism ===================== */
+.site-foot { background: #0f2238; color: #c9d6e3; padding: var(--sp-8) 0 var(--sp-6); font-family: var(--font); }
+.site-foot .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--sp-5); }
+.site-foot .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--sp-6); }
+.site-foot h4 { color: #fff; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--sp-3); }
+.site-foot ul { list-style: none; display: grid; gap: 6px; }
+.site-foot a { color: #c9d6e3; text-decoration: none; font-size: 0.92rem; }
+.site-foot a:hover { color: #fff; text-decoration: underline; }
+.site-foot .brand { color: #fff; margin-bottom: var(--sp-3); }
+.site-foot .brand small { color: #9fb3c8; }
+.site-foot p { font-size: 0.88rem; line-height: 1.6; }
+.site-foot .quote { font-style: italic; color: #9fb3c8; margin-top: var(--sp-3); }
+.site-foot .bottom {
+    border-top: 1px solid rgba(255,255,255,0.12); margin-top: var(--sp-6); padding-top: var(--sp-4);
+    font-size: 0.82rem; color: #8ea3b8; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); justify-content: space-between;
+}
+@media (max-width: 900px) { .site-foot .cols { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===================== Eski uslubdagi sahifalar (body.page) =====================
+   testlar, dars ishlanmalar, loyiha hujjati: binafsha gradient «kartochka ichidagi sahifa» o'rniga —
+   bosh sahifa bilan bir xil: menyu, och sarlavha, oq kartalar. */
+body.page {
+    --primary: var(--c-primary); --primary-dark: var(--c-primary-d);
+    --accent: #3b8fd4; --accent-2: #2b7bc0;
+    --page-bg: var(--c-soft); --container-bg: transparent; --panel-bg: var(--c-soft); --card-bg: var(--c-bg);
+    --text: var(--c-ink); --text-muted: var(--c-muted); --border: var(--c-line);
+    /* Eski sahifalar tugmalarida (Boshlash, PDF, faol tanlov) shu gradient ishlatiladi — kuchli ko'k */
+    --header-bg: linear-gradient(135deg, #174f84 0%, #1f6fb5 60%, #3b8fd4 100%);
+    padding: 0; background: var(--c-soft); color: var(--c-ink);
+}
+body.page::before { display: none; }
+body.page > .container, body.page > .main-container {
+    max-width: 1240px; margin: 0 auto; padding: 0 var(--sp-5) var(--sp-8);
+    background: transparent; border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+}
+/* Sahifa sarlavhasi: chapga tekislangan, och fon, «non bo'laklari» (breadcrumb) bilan */
+body.page .header {
+    background: transparent; color: var(--c-ink); text-align: left; padding: var(--sp-6) 0 var(--sp-5);
+    border-radius: 0; isolation: auto;
+}
+body.page .header::after { display: none; }
+body.page .header h1 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); letter-spacing: -0.03em; margin: var(--sp-2) 0 var(--sp-2); color: var(--c-ink); }
+body.page .header p { color: var(--c-muted); opacity: 1; font-size: 1.02rem; max-width: 760px; }
+body.page .back-link {
+    position: static; display: inline-flex; align-items: center; gap: 6px; padding: 0; margin: 0;
+    background: none; border: 0; color: var(--c-primary); font-size: 0.88rem; font-weight: 600;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+body.page .back-link:hover { transform: none; background: none; text-decoration: underline; }
+/* Sarlavhadagi tez o'tish tugmalari (masalan, «10-sinf / 11-sinf») — och fon uchun */
+body.page .header .grade-nav { justify-content: flex-start; margin-top: var(--sp-4); }
+body.page .header .grade-nav a {
+    background: var(--c-bg); color: var(--c-ink); border: 1px solid var(--c-line); box-shadow: var(--shadow-xs);
+}
+body.page .header .grade-nav a:hover { background: var(--c-sky); color: var(--c-primary); border-color: var(--c-sky-2); }
+/* Test jarayoni chizig'i — ingichka, yumaloq */
+body.page .progress-wrap { background: var(--c-line); height: 6px; border-radius: var(--r-pill); overflow: hidden; margin-bottom: var(--sp-4); }
+body.page .progress-bar { background: linear-gradient(90deg, var(--c-primary), #3b8fd4); border-radius: var(--r-pill); }
+/* Asosiy tarkib — oq karta */
+body.page .content, body.page .card-shell {
+    background: var(--c-bg); border: 1px solid var(--c-line); border-radius: var(--r-lg);
+    box-shadow: var(--shadow-sm);
+}
+@media (max-width: 640px) {
+    body.page > .container, body.page > .main-container { padding: 0 var(--sp-3) var(--sp-6); }
+    body.page .header { padding: var(--sp-5) 0 var(--sp-4); }
+}
+
+/* ===================== Hisob sahifalari (body.app) =====================
+   app.css o'z ranglarini shu tokenlardan oladi */
+body.app {
+    --a-blue: var(--c-primary); --a-blue-d: var(--c-primary-d); --a-sky: var(--c-sky); --a-bg: var(--c-bg);
+    --a-soft: var(--c-soft); --a-line: var(--c-line); --a-ink: var(--c-ink); --a-muted: var(--c-muted);
+    --a-ok: var(--c-ok); --a-warn: var(--c-warn); --a-bad: var(--c-bad);
+}
+
+/* Tepaga qaytish tugmasi — til/rejim tugmalari menyuga ko'chgani uchun pastki burchakda yolg'iz */
+body.has-site-nav #scrollTop { bottom: var(--sp-5); }

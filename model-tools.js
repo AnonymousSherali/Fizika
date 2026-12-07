@@ -55,8 +55,11 @@
             (prev ? '<a href="' + prev.file + '" title="' + prev.name + '" aria-label="Oldingi model">‹ <span class="sim-bar__txt">Oldingi</span></a>' : '') +
             (next ? '<a href="' + next.file + '" title="' + next.name + '" aria-label="Keyingi model"><span class="sim-bar__txt">Keyingi</span> ›</a>' : '') +
             '<a class="sim-bar__account" href="../kirish.html" data-account hidden>👤 Kirish</a>' +
+            '<span class="sim-bar__tools"></span>' +
             '<span class="sim-bar__brand"><img src="../img/icons/icon-192.png" alt="" width="26" height="26">Fizika 10–11</span>';
         document.body.appendChild(bar);
+        // Til va rejim tugmalari panelga (sahifa burchagida suzib, simulyatsiyani yopmasin)
+        if (window.Fizika && window.Fizika.placeToggles) window.Fizika.placeToggles();
     }
 
     function currentFile() {

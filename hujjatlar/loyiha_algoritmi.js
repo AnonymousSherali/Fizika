@@ -230,7 +230,7 @@ function draw1() {
     arrow(200, 310, 200, 340);
 
     // Interaktiv qism
-    drawBox(100, 480, 200, 95, C.cyan, '10 ta Interaktiv Model', '🎮');
+    drawBox(100, 480, 200, 95, C.cyan, '15 ta Interaktiv Model', '🎮');
     arrow(160, 420, 200, 480);
 
     drawBox(350, 480, 200, 95, C.cyan, 'Laboratoriya Jurnali', '📋');
@@ -518,7 +518,7 @@ function zoomIn() {
 }
 
 function zoomOut() {
-    currentZoom = Math.max(currentZoom - 0.1, 0.5);
+    currentZoom = Math.max(currentZoom - 0.1, 0.2);
     applyZoom();
 }
 
@@ -547,5 +547,14 @@ function printDiagram() {
     setTimeout(() => w.print(), 250);
 }
 
+// Boshida diagramma konteyner kengligiga sig'diriladi (2400 px kenglikdagi kanvas 100% da kesilib qolardi)
+function fitZoom() {
+    const box = canvas.parentElement;
+    const pad = parseFloat(getComputedStyle(box).paddingLeft) + parseFloat(getComputedStyle(box).paddingRight);
+    const fit = (box.clientWidth - pad) / canvas.width;
+    currentZoom = Math.max(0.2, Math.min(1, Math.floor(fit * 100) / 100));
+    applyZoom();
+}
+
 draw1();
-applyZoom();
+fitZoom();

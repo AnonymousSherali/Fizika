@@ -8,7 +8,7 @@
    Yangilash: fayllar o'zgarganda pastdagi VERSION ni o'zgartiring —
    eski kesh o'chiriladi va yangi fayllar yuklanadi.
    ============================================================ */
-var VERSION = 'fizika-20261101i';
+var VERSION = 'fizika-20261101j';
 var CORE = [
     './',
     './api.js',
@@ -86,6 +86,7 @@ var CORE = [
     './oquvchi/index.js',
     './profil.html',
     './profil.js',
+    './site.css',
     './styles.css',
     './tekshiruv.html',
     './tekshiruv.js',
