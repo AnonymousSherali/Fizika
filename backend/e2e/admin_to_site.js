@@ -183,6 +183,11 @@ const ok = (name, cond, info) => {
         'index.html',
     );
     await p.context().close();
+    // Modelni qayta yoqamiz — import_simulations is_active ni tiklamaydi, test qayta ishga tushsin
+    await adm.goto(KEPLER);
+    await adm.check('[name=is_active]');
+    await save();
+    await flush();
 
     // 7) Maktab → ro'yxatdan o'tish formasida
     await adm.goto(A + 'schools/school/add/');
@@ -224,13 +229,13 @@ const ok = (name, cond, info) => {
     );
     await p.context().close();
 
-    // 9) Tarjima (rus)
-    await adm.goto(A + 'content/translation/?q=Bosh+sahifa');
+    // 9) Tarjima (rus): yuqori menyudagi «Simulyatsiyalar» — har sahifada bor
+    await adm.goto(A + 'content/translation/?q=Simulyatsiyalar');
     const tl = await adm.$$eval('#result_list a', (as) => as.map((a) => [a.textContent.trim(), a.href]));
-    const t = tl.find((x) => x[0] === '🏠 Bosh sahifa');
+    const t = tl.find((x) => x[0] === 'Simulyatsiyalar');
     if (t) {
         await adm.goto(t[1]);
-        await adm.fill('[name=ru]', '🏠 Главная (АДМИН)');
+        await adm.fill('[name=ru]', 'Симуляции (АДМИН)');
         await save();
     }
     p = await site('ru');
@@ -240,7 +245,7 @@ const ok = (name, cond, info) => {
     await p.waitForTimeout(3000);
     ok(
         "Ruscha tarjima o'zgartirildi → saytda (ruscha rejim)",
-        (await p.textContent('body')).includes('Главная (АДМИН)'),
+        (await p.textContent('body')).includes('Симуляции (АДМИН)'),
         'barcha sahifalar',
     );
     await p.context().close();

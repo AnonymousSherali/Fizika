@@ -188,7 +188,7 @@ if (SH) fs.mkdirSync(SH, { recursive: true });
     await s.waitForTimeout(1200);
     console.log(
         '  index account:',
-        await s.$eval('.nav-links [data-account]', (a) => (a.hidden ? 'hidden' : a.textContent)),
+        await s.$eval('.site-nav [data-account]', (a) => (a.hidden ? 'hidden' : a.textContent)),
     );
     console.log('errors', errs);
     await b.close();
