@@ -164,7 +164,7 @@ def test_param_problem_validation(api, auth, teacher):
 
 def test_param_problem_in_attempt(api, auth, teacher, student, classroom):
     pid = param_problem(api, auth, teacher)
-    Problem.objects.filter(pk=pid).update(status="approved")
+    Problem.objects.filter(pk=pid).update(status="approved", pool="mashq")  # o'quvchining o'z testi — mashq banki
     Problem.objects.filter(topic__key="om_qonuni").exclude(pk=pid).update(status="archived")
     auth(api, student)
     r = api.post("/api/v1/quiz/attempts/", {"topics": ["om_qonuni"], "count": 0, "problems": 1}, format="json")

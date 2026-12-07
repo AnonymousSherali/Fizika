@@ -11,10 +11,11 @@ class TopicSerializer(serializers.ModelSerializer):
     title = serializers.SerializerMethodField()
     questions = serializers.IntegerField(source="n_questions", read_only=True)
     problems = serializers.IntegerField(source="n_problems", read_only=True)
+    control = serializers.IntegerField(source="n_control", read_only=True)
 
     class Meta:
         model = Topic
-        fields = ["key", "title", "order", "questions", "problems"]
+        fields = ["key", "title", "order", "questions", "problems", "control"]
 
     def get_title(self, obj) -> str:
         return obj.title_ru if lang() == "ru" and obj.title_ru else obj.title_uz
@@ -35,7 +36,7 @@ class QuestionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Question
         fields = ["id", "topic", "level", "difficulty", "text_uz", "text_ru", "options", "correct_index",
-                  "explanation_uz", "explanation_ru", "status", "author_name",
+                  "explanation_uz", "explanation_ru", "status", "pool", "author_name",
                   "stats_total", "stats_correct", "stats_choices", "created_at"]
         read_only_fields = ["stats_total", "stats_correct", "created_at"]
 
@@ -65,7 +66,7 @@ class ProblemSerializer(serializers.ModelSerializer):
     class Meta:
         model = Problem
         fields = ["id", "topic", "text_uz", "text_ru", "answer", "unit", "tolerance_pct", "solution_uz",
-                  "solution_ru", "params", "formula", "status", "stats_total", "stats_correct", "created_at"]
+                  "solution_ru", "params", "formula", "status", "pool", "stats_total", "stats_correct", "created_at"]
         read_only_fields = ["stats_total", "stats_correct", "created_at"]
         # Parametrli masalada javob formuladan hisoblanadi — majburiy emas
         extra_kwargs = {"answer": {"required": False}}

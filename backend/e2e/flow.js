@@ -69,6 +69,25 @@ if (SH) fs.mkdirSync(SH, { recursive: true });
     await t.click('#fA button.btn-a');
     await t.waitForURL(/#topshiriq\//);
     const labA = t.url().split('/').pop();
+    step('teacher adds own control questions (closed bank)');
+    await t.goto(U + 'oqituvchi/index.html#savollar');
+    await t.waitForSelector('#fQ');
+    await t.selectOption('#qTopic', 'kepler');
+    await t.fill('#qText', 'E2E nazorat: Kepler 1-qonuni nimani ifodalaydi?');
+    for (const [i, v] of ['Orbita — ellips', 'Orbita — aylana', 'Orbita — parabola', 'Orbita — to\'g\'ri chiziq'].entries()) {
+        await t.fill('#qO' + i, v);
+    }
+    await t.click('#fQ button.btn-a');
+    await t.waitForFunction(() => document.body.textContent.includes('E2E nazorat: Kepler 1-qonuni'));
+    await t.evaluate(async () => {
+        for (let n = 2; n <= 4; n++) {
+            await window.FizikaAPI.post('quiz/questions/', {
+                topic: 'kepler', level: 'asosiy', text_uz: 'E2E nazorat: Kepler savoli ' + n + '?',
+                options: [{ uz: 'A' + n }, { uz: 'B' + n }, { uz: 'C' + n }, { uz: 'D' + n }], correct_index: 0,
+            });
+        }
+    });
+
     step('create test assignment');
     await t.goto(U + 'oqituvchi/index.html#yangi');
     await t.waitForSelector('#fA');
@@ -142,6 +161,8 @@ if (SH) fs.mkdirSync(SH, { recursive: true });
             await s.fill('#calc', '11,86');
             await s.click('#calcBtn');
         } else {
+            // Nazorat bankida savollar kamroq bo'lishi mumkin — oxirgi savolga yetgach to'xtaymiz
+            if (await s.$eval('.opt[data-i="0"]', (b) => b.disabled)) break;
             await s.click('.opt[data-i="0"]');
         }
         await s.waitForTimeout(300);

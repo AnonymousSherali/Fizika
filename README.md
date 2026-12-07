@@ -30,9 +30,9 @@ O'quvchilarga fizik jarayonlarni visualizatsiya qilish va interaktiv tarzda o'rg
 - 📋 Laboratoriya jurnali: jadval, **grafik va chiziqli tahlil** (eng kichik kvadratlar, R²),
   CSV (Excel) va **PDF hisobot** (o'quvchi F.I.Sh., sinf, xulosa satrlari bilan)
 - ⛶ To'liq ekran (proyektor uchun), ⌨️ klaviatura: Space / R / S
-- 👩‍🏫 **O'qituvchi rejimi**: istalgan sahifa manziliga `?oqituvchi=1` qo'shing — modellarda
-  kutilgan natijalar ko'rinadi; `?oqituvchi=0` bilan o'chiriladi
-- 🌐 Interfeys tilini o'zgartirish: o'zbekcha / ruscha (suzuvchi «RU» tugmasi)
+- 👩‍🏫 **Kutilgan natijalar**: o'qituvchi hisobi bilan kirilganda har bir modelda chiqadi
+  (serverdan, faqat o'qituvchi roliga — o'quvchilar ko'ra olmaydi)
+- 🌐 Interfeys tilini o'zgartirish: o'zbekcha / ruscha (yuqori menyudagi «RU» tugmasi)
 
 ### Backend (hisoblar, sinflar, topshiriqlar, baholash):
 Python + Django + PostgreSQL — [`backend/`](backend/README.md). Texnik topshiriq:

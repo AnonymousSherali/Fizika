@@ -4,7 +4,8 @@ Mavjud statik saytdan modellar katalogini bazaga ko'chiradi (TZ 13: scripts/impo
 Manbalar (FRONTEND_DIR, standart — repozitoriy ildizi):
   index.html               — katalog kartalari: nom, tavsif, bo'lim, sinf, rasm, tartib
   modellar/*_model.html    — topshiriq qadamlari; *_model.js — jurnal ustunlari (window.labFields)
-  model-tools.js           — kutilgan natijalar (TEACHER obyekti)
+  backend/apps/simulations/data/expected.json — kutilgan natijalar (faqat o'qituvchiga API orqali;
+                             ochiq saytda yo'q — avval model-tools.js da edi va ?oqituvchi=1 bilan hammaga ochilardi)
   i18n-ru.js               — rus tilidagi tarjimalar
 
 Qayta ishga tushirish xavfsiz: yozuvlar slug bo'yicha yangilanadi, jurnal sxemasi
@@ -86,7 +87,7 @@ class Command(BaseCommand):
         if not index.exists():
             raise CommandError(f"{index} topilmadi")
         ru = self._load_ru(root / "i18n-ru.js")
-        teacher = self._load_teacher(root / "model-tools.js")
+        teacher = self._load_teacher(Path(__file__).resolve().parents[2] / "data" / "expected.json")
         cards = self._parse_index(index.read_text(encoding="utf-8"))
         with transaction.atomic():
             for card in cards:
@@ -103,12 +104,10 @@ class Command(BaseCommand):
         return json.loads(text[start:end + 1])
 
     def _load_teacher(self, path: Path) -> dict:
-        text = path.read_text(encoding="utf-8")
-        m = re.search(r"var TEACHER = (\{.*?\n    \});", text, re.S)
-        if not m:
+        """{"mayatnik_model.html": [{"uz": "...", "ru": "..."}, ...]}"""
+        if not path.exists():
             return {}
-        # JS obyekt literal (bir tirnoqli satrlar, \' bilan) Python literaliga mos keladi
-        return ast.literal_eval(m.group(1))
+        return json.loads(path.read_text(encoding="utf-8"))
 
     def _parse_index(self, text: str) -> list[dict]:
         cards = []
@@ -170,7 +169,7 @@ class Command(BaseCommand):
         ])
         sim.expected.all().delete()
         SimulationExpected.objects.bulk_create([
-            SimulationExpected(simulation=sim, order=i, text_uz=t, text_ru=ru.get(t, ""))
+            SimulationExpected(simulation=sim, order=i, text_uz=t["uz"], text_ru=t.get("ru", ""))
             for i, t in enumerate(teacher.get(card["page_path"].split("/")[-1], []))
         ])
         current = sim.current_schema

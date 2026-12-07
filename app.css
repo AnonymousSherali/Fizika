@@ -157,3 +157,4 @@ html.dark .btn-a, body.dark .btn-a { color: #0d1520; }
 .spark { display: flex; align-items: flex-end; gap: 4px; height: 70px; padding: 6px 0; }
 .spark i { flex: 1; max-width: 26px; border-radius: 4px 4px 0 0; background: var(--a-blue); min-height: 3px; }
 @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.warn-text { color: var(--a-warn); font-weight: 600; }

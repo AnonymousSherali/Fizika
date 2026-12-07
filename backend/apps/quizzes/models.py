@@ -36,6 +36,13 @@ class Level(models.TextChoices):
     CHUQUR = "chuqur", "Chuqur"
 
 
+class Pool(models.TextChoices):
+    """Savollar banki. Mashq banki ochiq (saytda javoblari bilan, testlar/bank.js), shuning uchun nazorat
+    testlari faqat yopiq «nazorat» bankidan tuziladi — aks holda o'quvchi javoblarni oldindan ko'rib olardi."""
+    MASHQ = "mashq", "Mashq (ochiq: saytda javoblari bilan)"
+    NAZORAT = "nazorat", "Nazorat (yopiq: faqat nazorat testlarida)"
+
+
 class Topic(models.Model):
     """Test mavzusi: «Kepler», «Linza» ... (FT-6.1)."""
 
@@ -70,6 +77,8 @@ class Question(TimeStampedModel):
     author = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
                                related_name="questions")
     status = models.CharField("holat", max_length=10, choices=Status.choices, default=Status.DRAFT)
+    pool = models.CharField("bank", max_length=10, choices=Pool.choices, default=Pool.NAZORAT, db_index=True,
+                            help_text="Mashq — saytda hamma ko'radi (javoblari bilan). Nazorat — faqat topshiriq testlarida.")
     # FT-6.8: savol statistikasi (har variant necha marta tanlangan)
     stats_total = models.PositiveIntegerField(default=0)
     stats_correct = models.PositiveIntegerField(default=0)
@@ -139,6 +148,8 @@ class Problem(TimeStampedModel):
     author = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
                                related_name="problems")
     status = models.CharField("holat", max_length=10, choices=Status.choices, default=Status.DRAFT)
+    pool = models.CharField("bank", max_length=10, choices=Pool.choices, default=Pool.NAZORAT, db_index=True,
+                            help_text="Mashq — saytda hamma ko'radi (javoblari bilan). Nazorat — faqat topshiriq testlarida.")
     stats_total = models.PositiveIntegerField(default=0)
     stats_correct = models.PositiveIntegerField(default=0)
     source_key = models.CharField("import kaliti", max_length=64, blank=True, db_index=True)
