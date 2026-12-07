@@ -86,16 +86,26 @@ html.dark, body.dark {
 }
 .site-nav .nav-drop a { padding: 10px 14px; border-radius: var(--r-sm); text-decoration: none; color: var(--c-ink); font-weight: 600; }
 .site-nav .nav-drop a:hover, .site-nav .nav-drop a[aria-current="page"] { background: var(--c-sky); color: var(--c-primary); }
+.site-nav .nav-drop hr { border: 0; border-top: 1px solid var(--c-line); margin: 6px 4px; }
+.site-nav .nav-drop button {
+    padding: 10px 14px; border-radius: var(--r-sm); border: 0; background: none; color: var(--c-ink);
+    font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+}
+.site-nav .nav-drop button:hover { background: var(--c-sky); color: var(--c-primary); }
 @media (max-width: 960px) {
     .site-nav .nav-links { display: none; }
+    .site-nav [data-header-extra] .nav-wide { display: none; }
     .site-nav .nav-tools { margin-left: auto; }
     .site-nav .nav-menu { display: block; }
     .site-nav .brand small { display: none; }
 }
 @media (max-width: 520px) {
     .site-nav .wrap { padding: 0 var(--sp-3); gap: var(--sp-2); }
-    .site-nav .nav-tools .nav-account { padding: 0 10px; }
-    .site-nav .brand span { font-size: 1rem; }
+    .site-nav .nav-tools .nav-account {
+        padding: 0 10px; max-width: 112px; overflow: hidden; text-overflow: ellipsis; display: inline-block; line-height: 38px;
+    }
+    /* Kichik ekranda faqat logotip — hisob, til, rejim va menyu tugmalariga joy qolsin */
+    .site-nav .brand span { display: none; }
 }
 /* Menyu bor sahifada suzuvchi til/rejim tugmalari kerak emas (ular menyuga ko'chadi) */
 body.has-site-nav #langToggle:not(.icon-btn), body.has-site-nav #themeToggle:not(.icon-btn) { display: none; }
@@ -149,12 +159,6 @@ body.page .back-link {
     -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 body.page .back-link:hover { transform: none; background: none; text-decoration: underline; }
-/* Sarlavhadagi tez o'tish tugmalari (masalan, «10-sinf / 11-sinf») — och fon uchun */
-body.page .header .grade-nav { justify-content: flex-start; margin-top: var(--sp-4); }
-body.page .header .grade-nav a {
-    background: var(--c-bg); color: var(--c-ink); border: 1px solid var(--c-line); box-shadow: var(--shadow-xs);
-}
-body.page .header .grade-nav a:hover { background: var(--c-sky); color: var(--c-primary); border-color: var(--c-sky-2); }
 /* Test jarayoni chizig'i — ingichka, yumaloq */
 body.page .progress-wrap { background: var(--c-line); height: 6px; border-radius: var(--r-pill); overflow: hidden; margin-bottom: var(--sp-4); }
 body.page .progress-bar { background: linear-gradient(90deg, var(--c-primary), #3b8fd4); border-radius: var(--r-pill); }

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <script src="theme-init.js?v=20261101m"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="10-11 sinflar uchun barcha interaktiv fizika simulyatsiyalari: bo'lim, sinf va nom bo'yicha qidirish.">
+    <meta name="keywords" content="fizika, simulyatsiya, interaktiv model, 10-sinf, 11-sinf, test, dars ishlanma">
+    <link rel="icon" href="img/icons/icon-192.png" type="image/png">
+    <title>Simulyatsiyalar — Fizika 10–11</title>
+    <link rel="stylesheet" href="styles.css?v=20261101m">
+    <link rel="stylesheet" href="site.css?v=20261101m">
+    <link rel="stylesheet" href="model-tools.css?v=20261101m">
+    <link rel="stylesheet" href="home.css?v=20261101m">
+</head>
+<body class="home">
+    <nav class="site-nav" data-site-header aria-label="Asosiy menyu"></nav>
+
+    <header class="page-hero">
+        <div class="wrap">
+            <a class="crumb" href="index.html">← Bosh sahifa</a>
+            <h1>Interaktiv simulyatsiyalar</h1>
+            <p class="sub">Har bir modelda tayyor topshiriq, jonli o'lchovlar va laboratoriya jurnali bor. Bo'lim, sinf yoki nom bo'yicha toping.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="block block--soft catalog-page" id="modellar">
+            <div class="wrap">
+                <div class="catalog">
+                    <aside class="filters" aria-label="Filtrlar">
+                        <div>
+                            <h3>Bo'lim</h3>
+                        <label class="check"><input type="checkbox" name="cat" value="mexanika"><span class="check__dot" style="--c:#1c7ed6"></span><span>Mexanika</span><span class="check__n">3</span></label>
+                        <label class="check"><input type="checkbox" name="cat" value="tebranish"><span class="check__dot" style="--c:#9c36b5"></span><span>Tebranishlar</span><span class="check__n">2</span></label>
+                        <label class="check"><input type="checkbox" name="cat" value="molekulyar"><span class="check__dot" style="--c:#e03131"></span><span>Molekulyar fizika</span><span class="check__n">1</span></label>
+                        <label class="check"><input type="checkbox" name="cat" value="elektr"><span class="check__dot" style="--c:#f08c00"></span><span>Elektr va magnetizm</span><span class="check__n">3</span></label>
+                        <label class="check"><input type="checkbox" name="cat" value="optika"><span class="check__dot" style="--c:#0ca678"></span><span>Optika</span><span class="check__n">2</span></label>
+                        <label class="check"><input type="checkbox" name="cat" value="atom"><span class="check__dot" style="--c:#5f3dc4"></span><span>Atom va yadro</span><span class="check__n">3</span></label>
+                        <label class="check"><input type="checkbox" name="cat" value="astronomiya"><span class="check__dot" style="--c:#364fc7"></span><span>Astronomiya</span><span class="check__n">1</span></label>
+                        </div>
+                        <div>
+                            <h3>Sinf</h3>
+                            <label class="check"><input type="checkbox" name="grade" value="10"><span>10-sinf</span></label>
+                            <label class="check"><input type="checkbox" name="grade" value="11"><span>11-sinf</span></label>
+                        </div>
+                        <div><button type="button" class="linkbtn" id="clearFilters">✕ Filtrlarni tozalash</button></div>
+                        <div class="filters__mobile" role="group" aria-label="Sinf">
+                            <button type="button" class="chip-m" data-g="" aria-pressed="true">Hammasi</button>
+                            <button type="button" class="chip-m" data-g="10" aria-pressed="false">10-sinf</button>
+                            <button type="button" class="chip-m" data-g="11" aria-pressed="false">11-sinf</button>
+                        </div>
+                    </aside>
+                    <div>
+                        <div class="toolbar">
+                            <span class="found" id="found" aria-live="polite">15 ta simulyatsiya</span>
+                            <label class="search" role="search">
+                                <span aria-hidden="true">🔍</span>
+                                <input type="search" id="q" placeholder="Qidirish…" aria-label="Simulyatsiyalarni qidirish" autocomplete="off">
+                            </label>
+                            <select id="sort" aria-label="Saralash">
+                                <option value="order">Tavsiya etilgan</option>
+                                <option value="name">Nomi bo'yicha (A–Z)</option>
+                                <option value="grade">Sinf bo'yicha</option>
+                            </select>
+                            <span class="viewsw" role="group" aria-label="Ko'rinish">
+                                <button type="button" data-view="grid" aria-pressed="true" title="To'r" aria-label="To'r ko'rinishi">▦</button>
+                                <button type="button" data-view="list" aria-pressed="false" title="Ro'yxat" aria-label="Ro'yxat ko'rinishi">☰</button>
+                            </span>
+                        </div>
+                        <div class="sims" id="sims">
+                    <a class="sim" href="modellar/rezerford_model.html" data-cat="atom" data-grade="11" data-order="0" data-name="Rezerford tajribasi" style="--c:#5f3dc4">
+                        <span class="sim__thumb"><img src="img/rezerford.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                        <span class="sim__body">
+                            <span class="sim__title">Rezerford tajribasi</span>
+                            <span class="sim__desc">Alfa zarralarning oltin folgadan sochilishi. Zarra energiyasi va yadroga minimal yaqinlashuv masofasi jonli hisoblanadi.</span>
+                            <span class="sim__meta"><span class="tag tag--cat">⚛️ Atom va yadro</span><span class="tag">11-sinf</span></span>
+                        </span>
+                    </a>
+
+                    <a class="sim" href="modellar/kepler_model.html" data-cat="astronomiya" data-grade="11" data-order="1" data-name="Kepler qonunlari" style="--c:#364fc7">
+                        <span class="sim__thumb"><img src="img/kepler.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                        <span class="sim__body">
+                            <span class="sim__title">Kepler qonunlari</span>
+                            <span class="sim__desc">Uchala qonun alohida bo'limda: ellips orbita, teng yuzalar va T²=a³ munosabati. Sekkizta sayyora haqiqiy ma'lumotlar bilan.</span>
+                            <span class="sim__meta"><span class="tag tag--cat">🪐 Astronomiya</span><span class="tag">11-sinf</span></span>
+                        </span>
+                    </a>
+
+                    <a class="sim" href="modellar/mayatnik_model.html" data-cat="tebranish" data-grade="10" data-order="2" data-name="Matematik mayatnik" style="--c:#9c36b5">
+                        <span class="sim__thumb"><img src="img/mayatnik.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                        <span class="sim__body">
+                            <span class="sim__title">Matematik mayatnik</span>
+                            <span class="sim__desc">Tebranish davri orqali erkin tushish tezlanishini aniqlang. Oltita osmoniy jismda sinab, o'lchov xatoligini baholang.</span>
+                            <span class="sim__meta"><span class="tag tag--cat">〰️ Tebranishlar</span><span class="tag">10-sinf</span></span>
+                        </span>
+                    </a>
+
+                    <a class="sim" href="modellar/qiya_tekislik_model.html" data-cat="mexanika" data-grade="10" data-order="3" data-name="Qiya tekislik (FIK)" style="--c:#1c7ed6">
+                        <span class="sim__thumb"><img src="img/qiya_tekislik.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                        <span class="sim__body">
+                            <span class="sim__title">Qiya tekislik (FIK)</span>
+                            <span class="sim__desc">To'rtta kuch vektori bilan foydali ish koeffitsiyenti. Energiya balansi A=A<sub>f</sub>+A<sub>ishq</sub> jonli tekshiriladi.</span>
+                            <span class="sim__meta"><span class="tag tag--cat">🚀 Mexanika</span><span class="tag">10-sinf</span></span>
+                        </span>
+                    </a>
+
+                    <a class="sim" href="modellar/om_qonuni_model.html" data-cat="elektr" data-grade="10" data-order="4" data-name="Om qonuni" style="--c:#f08c00">
+                        <span class="sim__thumb"><img src="img/om_qonuni.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                        <span class="sim__body">
+                            <span class="sim__title">Om qonuni</span>
+                            <span class="sim__desc">I = U/R. Ampermetr ketma-ket, voltmetr parallel ulangan zanjir. Zarralar tezligi tokka, rezistor qizishi quvvatga bog'liq.</span>
+                            <span class="sim__meta"><span class="tag tag--cat">⚡ Elektr va magnetizm</span><span class="tag">10-sinf</span></span>
+                        </span>
+                    </a>
+
+                    <a class="sim" href="modellar/induksiya_model.html" data-cat="elektr" data-grade="10" data-order="5" data-name="Elektromagnit induksiya" style="--c:#f08c00">
+                        <span class="sim__thumb"><img src="img/induksiya.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                        <span class="sim__body">
+                            <span class="sim__title">Elektromagnit induksiya</span>
+                            <span class="sim__desc">Faradey qonuni va Lens qoidasi. Magnitni harakatlantiring — galvanometr strelkasi oqim o'zgarishiga javob beradi.</span>
+                            <span class="sim__meta"><span class="tag tag--cat">⚡ Elektr va magnetizm</span><span class="tag">10-sinf</span></span>
+                        </span>
+                    </a>
+
+                    <a class="sim" href="modellar/prujinali_mayatnik_model.html" data-cat="tebranish" data-grade="10" data-order="6" data-name="Prujinali mayatnik" style="--c:#9c36b5">
+                        <span class="sim__thumb"><img src="img/prujinali_mayatnik.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                        <span class="sim__body">
+                            <span class="sim__title">Prujinali mayatnik</span>
+                            <span class="sim__desc">T = 2π√(m/k): massa va bikrlikni o'zgartirib davrni o'lchang. Kinetik va potensial energiya almashinuvi, so'nuvchi tebranish va x(t) grafigi.</span>
+                            <span class="sim__meta"><span class="tag tag--cat">〰️ Tebranishlar</span><span class="tag">10-sinf</span></span>
+                        </span>
+                    </a>
+
+                    <a class="sim" href="modellar/otilgan_jism_model.html" data-cat="mexanika" data-grade="10" data-order="7" data-name="Burchak ostida otilgan jism" style="--c:#1c7ed6">
+                        <span class="sim__thumb"><img src="img/otilgan_jism.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                        <span class="sim__body">
+                            <span class="sim__title">Burchak ostida otilgan jism</span>
+                            <span class="sim__desc">Traektoriya, ko'tarilish balandligi H va uchish uzoqligi L. 30° va 60° da L tengligini, 45° da eng uzoqqa borishini tekshiring.</span>
+                            <span class="sim__meta"><span class="tag tag--cat">🚀 Mexanika</span><span class="tag">10-sinf</span></span>
+                        </span>
+                    </a>
+
+                    <a class="sim" href="modellar/gaz_qonunlari_model.html" data-cat="molekulyar" data-grade="10" data-order="8" data-name="Ideal gaz qonunlari" style="--c:#e03131">
+                        <span class="sim__thumb"><img src="img/gaz_qonunlari.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                        <span class="sim__body">
+                            <span class="sim__title">Ideal gaz qonunlari</span>
+                            <span class="sim__desc">Izotermik, izobarik va izoxorik jarayonlar: porshenli silindr, manometr, molekulalar harakati va p–V diagramma. pV = νRT.</span>
+                            <span class="sim__meta"><span class="tag tag--cat">🎈 Molekulyar fizika</span><span class="tag">10-sinf</span></span>
+                        </span>
+                    </a>
+
+                    <a class="sim" href="modellar/kondensator_model.html" data-cat="elektr" data-grade="10" data-order="9" data-name="Yassi kondensator" style="--c:#f08c00">
+                        <span class="sim__thumb"><img src="img/kondensator.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                        <span class="sim__body">
+                            <span class="sim__title">Yassi kondensator</span>
+                            <span class="sim__desc">C = εε₀S/d. Qoplamalar yuzasi, oralig'i va dielektrikni o'zgartiring; manbaga ulangan va uzilgan holatlarda q, U, E, W qanday o'zgaradi?</span>
+                            <span class="sim__meta"><span class="tag tag--cat">⚡ Elektr va magnetizm</span><span class="tag">10-sinf</span></span>
+                        </span>
+                    </a>
+
+                    <a class="sim" href="modellar/impuls_model.html" data-cat="mexanika" data-grade="10" data-order="10" data-name="Impulsning saqlanish qonuni" style="--c:#1c7ed6">
+                        <span class="sim__thumb"><img src="img/impuls.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                        <span class="sim__body">
+                            <span class="sim__title">Impulsning saqlanish qonuni</span>
+                            <span class="sim__desc">Ikki aravachaning elastik, noelastik va qisman elastik to'qnashuvi: impuls saqlanishini tekshiring, kinetik energiyaning qancha qismi issiqlikka aylanishini o'lchang.</span>
+                            <span class="sim__meta"><span class="tag tag--cat">🚀 Mexanika</span><span class="tag">10-sinf</span></span>
+                        </span>
+                    </a>
+
+                    <a class="sim" href="modellar/yoruglik_sinishi_model.html" data-cat="optika" data-grade="11" data-order="11" data-name="Yorug&#x27;likning sinishi" style="--c:#0ca678">
+                        <span class="sim__thumb"><img src="img/yoruglik_sinishi.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                        <span class="sim__body">
+                            <span class="sim__title">Yorug'likning sinishi</span>
+                            <span class="sim__desc">Snellius qonuni n₁·sinα = n₂·sinβ, chegaraviy burchak va to'liq ichki qaytish. Nurlar ravshanligi Frenel formulalari bo'yicha, yorug'lik tezligi v = c/n.</span>
+                            <span class="sim__meta"><span class="tag tag--cat">🌈 Optika</span><span class="tag">11-sinf</span></span>
+                        </span>
+                    </a>
+
+                    <a class="sim" href="modellar/linza_model.html" data-cat="optika" data-grade="11" data-order="12" data-name="Yupqa linza" style="--c:#0ca678">
+                        <span class="sim__thumb"><img src="img/linza.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                        <span class="sim__body">
+                            <span class="sim__title">Yupqa linza</span>
+                            <span class="sim__desc">Yig'uvchi va sochuvchi linzada uchta xarakterli nur bilan tasvir yasash: 1/F = 1/d + 1/f, kattalashtirish va optik kuch. Buyumni sichqoncha bilan suring.</span>
+                            <span class="sim__meta"><span class="tag tag--cat">🌈 Optika</span><span class="tag">11-sinf</span></span>
+                        </span>
+                    </a>
+
+                    <a class="sim" href="modellar/fotoeffekt_model.html" data-cat="atom" data-grade="11" data-order="13" data-name="Fotoeffekt" style="--c:#5f3dc4">
+                        <span class="sim__thumb"><img src="img/fotoeffekt.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                        <span class="sim__body">
+                            <span class="sim__title">Fotoeffekt</span>
+                            <span class="sim__desc">Eynshteyn tenglamasi hν = A + E<sub>k</sub>: to'lqin uzunligi, metall va kuchlanishni o'zgartirib, qizil chegara va to'xtatuvchi kuchlanishni toping.</span>
+                            <span class="sim__meta"><span class="tag tag--cat">⚛️ Atom va yadro</span><span class="tag">11-sinf</span></span>
+                        </span>
+                    </a>
+
+                    <a class="sim" href="modellar/radioaktiv_yemirilish_model.html" data-cat="atom" data-grade="11" data-order="14" data-name="Radioaktiv yemirilish" style="--c:#5f3dc4">
+                        <span class="sim__thumb"><img src="img/radioaktiv_yemirilish.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                        <span class="sim__body">
+                            <span class="sim__title">Radioaktiv yemirilish</span>
+                            <span class="sim__desc">N = N₀·2<sup>−t/T½</sup>: yuzlab yadroning tasodifiy yemirilishi va statistik qonun. Yarim yemirilish davrini o'lchang, tebranishlarni kuzating.</span>
+                            <span class="sim__meta"><span class="tag tag--cat">⚛️ Atom va yadro</span><span class="tag">11-sinf</span></span>
+                        </span>
+                    </a>
+                        </div>
+                        <p class="empty" id="empty">Hech narsa topilmadi. Boshqa so'z bilan qidirib ko'ring yoki filtrlarni tozalang.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-foot" data-site-footer></footer>
+
+    <script src="theme.js?v=20261101m"></script>
+    <script src="catalog.js?v=20261101m"></script>
+</body>
+</html>

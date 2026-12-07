@@ -60,8 +60,18 @@
         var u = api.user();
         el.innerHTML = u ? '<button type="button" id="navBell" class="bell" aria-haspopup="true" aria-expanded="false" ' +
             'title="Bildirishnomalar" aria-label="Bildirishnomalar">🔔<span class="bell__n" id="bellN" hidden></span></button>' +
-            '<a href="' + ROOT + 'profil.html"' + (active === 'profil.html' ? ' aria-current="page"' : '') + '>Profil</a>' +
-            '<button type="button" id="navLogout">Chiqish</button>' : '';
+            '<a class="nav-wide" href="' + ROOT + 'profil.html"' + (active === 'profil.html' ? ' aria-current="page"' : '') + '>Profil</a>' +
+            '<button type="button" class="nav-wide" id="navLogout">Chiqish</button>' : '';
+        // Telefonda «Profil» va «Chiqish» menyuga (☰) ko'chadi — yuqori qatorga sig'maydi
+        var drop = document.querySelector('.site-nav .nav-drop');
+        if (drop) {
+            drop.querySelectorAll('[data-extra-drop]').forEach(function (x) { x.remove(); });
+            if (u) {
+                drop.insertAdjacentHTML('beforeend', '<hr data-extra-drop>' +
+                    '<a data-extra-drop href="' + ROOT + 'profil.html">Profil</a>' +
+                    '<button type="button" data-extra-drop id="navLogout2">Chiqish</button>');
+            }
+        }
         if (active) {
             document.querySelectorAll('[data-account]').forEach(function (a) {
                 if (a.getAttribute('href') && a.getAttribute('href').indexOf(active) > -1) a.setAttribute('aria-current', 'page');
@@ -69,7 +79,10 @@
         }
         if (u) initBell();
         var lo = document.getElementById('navLogout');
-        if (lo) lo.onclick = function () { api.logout().then(function () { location.href = ROOT + 'index.html'; }); };
+        var out = function () { api.logout().then(function () { location.href = ROOT + 'index.html'; }); };
+        if (lo) lo.onclick = out;
+        var lo2 = document.getElementById('navLogout2');
+        if (lo2) lo2.onclick = out;
     }
 
     // ---------- Bildirishnomalar (FT-9.1) ----------

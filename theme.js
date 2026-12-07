@@ -139,7 +139,7 @@ window.Fizika.esc = function (s) {
     // Sahifada <nav class="site-nav" data-site-header> va <footer class="site-foot" data-site-footer>
     // joylari bo'ladi — ichini shu yerda chizamiz, shunda menyu bitta joyda o'zgartiriladi.
     var NAV = [
-        ['index.html#modellar', 'Simulyatsiyalar'],
+        ['simulyatsiyalar.html', 'Simulyatsiyalar'],
         ['testlar/testlar_online.html', 'Testlar'],
         ['dars_ishlanmalar/index.html', 'Dars ishlanmalar'],
         ['index.html#oqituvchi', 'O\'qituvchilar uchun']
@@ -152,6 +152,7 @@ window.Fizika.esc = function (s) {
     }
     function isCurrent(href) {
         if (href.indexOf('#') > -1) return false;   // bosh sahifa bo'limlari — havola, sahifa emas
+        if (href.indexOf('/') < 0) return location.pathname.slice(-href.length - 1) === '/' + href;   // ildizdagi sahifa
         var dir = href.split('/')[0];
         return location.pathname.indexOf('/' + dir + '/') > -1;
     }
@@ -192,7 +193,7 @@ window.Fizika.esc = function (s) {
         el.innerHTML = '<div class="wrap"><div class="cols">' +
             '<div>' + brandHtml() + '<p>Fizik jarayonlarni modellashtirishning dasturiy ta\'minoti</p>' +
             '<p class="quote">"Bilim — yorug\'lik, bilim olish — eng ulug\' maqsad"</p></div>' +
-            '<div><h4>Simulyatsiyalar</h4><ul>' + CATS.map(function (c) { return li('index.html#modellar', c[1]); }).join('') + '</ul></div>' +
+            '<div><h4>Simulyatsiyalar</h4><ul>' + CATS.map(function (c) { return li('simulyatsiyalar.html?bolim=' + c[0], c[1]); }).join('') + '</ul></div>' +
             '<div><h4>Resurslar</h4><ul>' + li('dars_ishlanmalar/index.html', 'Dars ishlanmalar') +
             li('testlar/testlar_online.html', 'Onlayn interaktiv test') + li('hujjatlar/loyiha_algoritmi.html', 'Loyiha algoritmi') +
             li('maxfiylik.html', 'Maxfiylik siyosati') + '</ul></div>' +
@@ -243,7 +244,7 @@ window.Fizika.esc = function (s) {
         };
         document.head.appendChild(d);
     }
-    var I18N_VER = '20261101k';
+    var I18N_VER = '20261101m';
     window.fizikaLang = getLang;
 
     // ----- Scroll-to-top ko'rinishi -----

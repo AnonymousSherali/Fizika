@@ -50,7 +50,7 @@
         bar.className = 'sim-bar';
         bar.setAttribute('aria-label', 'Simulyatsiya navigatsiyasi');
         bar.innerHTML =
-            '<a class="sim-bar__home" href="../index.html#modellar" title="Bosh sahifa" aria-label="Bosh sahifa">🏠</a>' +
+            '<a class="sim-bar__home" href="../index.html" title="Bosh sahifa" aria-label="Bosh sahifa">🏠</a>' +
             '<span class="sim-bar__title">' + title + '</span>' +
             (prev ? '<a href="' + prev.file + '" title="' + prev.name + '" aria-label="Oldingi model">‹ <span class="sim-bar__txt">Oldingi</span></a>' : '') +
             (next ? '<a href="' + next.file + '" title="' + next.name + '" aria-label="Keyingi model"><span class="sim-bar__txt">Keyingi</span> ›</a>' : '') +

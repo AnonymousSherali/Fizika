@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
-    <script src="theme-init.js?v=20261101k"></script>
+    <script src="theme-init.js?v=20261101m"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="10-11 sinflar uchun 15 ta interaktiv fizika modeli: mexanika, molekulyar fizika, elektr, optika, kvant va yadro fizikasi. Onlayn testlar, laboratoriya jurnali va 22 ta dars ishlanma.">
     <meta name="keywords" content="fizika, simulyatsiya, interaktiv model, 10-sinf, 11-sinf, test, dars ishlanma">
@@ -11,211 +11,10 @@
     <meta property="og:type" content="website">
     <link rel="icon" href="img/icons/icon-192.png" type="image/png">
     <title>Fizik Modellar — Interaktiv O'quv Platformasi</title>
-    <link rel="stylesheet" href="styles.css?v=20261101k">
-    <link rel="stylesheet" href="site.css?v=20261101k">
-    <link rel="stylesheet" href="model-tools.css?v=20261101k">
-    <style>
-        /* ============================================================
-           Bosh sahifa: simulyatsiyalar katalogi (toza, yorug', rangli
-           bo'limlar). Ranglar shu sahifa uchun tokenlar orqali.
-           ============================================================ */
-        body.home {
-            /* Ranglar site.css dagi yagona tokenlardan (--c-*) */
-            padding: 0;
-            background: var(--c-bg);
-            color: var(--c-ink);
-        }
-        body.home::before { display: none; }
-        .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--sp-5); }
-
-        /* ----- Hero ----- */
-        .hero { background: linear-gradient(180deg, var(--c-sky) 0%, var(--c-bg) 100%); border-bottom: 1px solid var(--c-line); }
-        .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--sp-7); align-items: center; padding-top: var(--sp-8); padding-bottom: var(--sp-8); }
-        .hero h1 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.2rem); line-height: 1.08; letter-spacing: -0.035em; color: var(--c-ink); margin-bottom: var(--sp-4); }
-        .hero h1 em { font-style: normal; color: var(--c-primary); }
-        .hero .lead { font-size: 1.08rem; color: var(--c-muted); max-width: 52ch; margin-bottom: var(--sp-5); }
-        .search {
-            display: flex; align-items: center; gap: var(--sp-2); max-width: 520px;
-            background: var(--c-bg); border: 2px solid var(--c-line); border-radius: var(--r-pill);
-            padding: 6px 6px 6px 18px; box-shadow: var(--shadow-sm); transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
-        }
-        .search:focus-within { border-color: var(--c-primary); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-primary) 18%, transparent); }
-        .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 1rem; color: var(--c-ink); padding: 8px 0; }
-        .search button {
-            border: 0; background: var(--c-primary); color: #fff; font: inherit; font-weight: 700; font-size: 0.92rem;
-            padding: 10px 20px; border-radius: var(--r-pill); cursor: pointer;
-        }
-        .search button:hover { background: var(--c-primary-d); }
-        html.dark .search button, body.dark .search button { color: #0d1520; }
-        .hero-links { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); font-size: 0.88rem; color: var(--c-muted); align-items: center; }
-        .hero-links a { color: var(--c-primary); font-weight: 600; text-decoration: none; padding: 4px 12px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--c-primary) 9%, transparent); }
-        .hero-links a:hover { background: color-mix(in srgb, var(--c-primary) 16%, transparent); }
-        .mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-3); transform: rotate(-2deg); }
-        .mosaic img {
-            width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; display: block;
-            border-radius: var(--r-md); border: 4px solid var(--c-bg); box-shadow: var(--shadow-lg);
-        }
-        .mosaic img:nth-child(2) { transform: translateY(18px); }
-        .mosaic img:nth-child(4) { transform: translateY(18px); }
-        .stat-strip { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); margin-top: var(--sp-6); }
-        .stat-strip div { font-size: 0.85rem; color: var(--c-muted); }
-        .stat-strip b { display: block; font-size: 1.5rem; color: var(--c-ink); letter-spacing: -0.02em; }
-
-        /* ----- Bo'lim sarlavhalari ----- */
-        .block { padding: var(--sp-8) 0; }
-        .block--soft { background: var(--c-soft); border-top: 1px solid var(--c-line); border-bottom: 1px solid var(--c-line); }
-        .block h2 { font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2rem); letter-spacing: -0.025em; color: var(--c-ink); margin-bottom: var(--sp-2); }
-        .block .sub { color: var(--c-muted); margin-bottom: var(--sp-6); max-width: 70ch; }
-
-        /* ----- Bo'limlar (kategoriya plitkalari) ----- */
-        .cats { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-3); }
-        .cat-tile {
-            display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center;
-            padding: var(--sp-4) var(--sp-2); border-radius: var(--r-lg); cursor: pointer; font: inherit;
-            background: color-mix(in srgb, var(--c) 9%, var(--c-bg)); border: 2px solid color-mix(in srgb, var(--c) 22%, transparent);
-            color: var(--c-ink); transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
-        }
-        .cat-tile:hover, .cat-tile[aria-pressed="true"] { transform: translateY(-3px); border-color: var(--c); box-shadow: 0 10px 22px color-mix(in srgb, var(--c) 22%, transparent); }
-        .cat-tile[aria-pressed="true"] { background: color-mix(in srgb, var(--c) 18%, var(--c-bg)); }
-        .cat-tile__icon {
-            width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-size: 1.6rem;
-            background: var(--c-bg); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--c) 40%, transparent);
-        }
-        .cat-tile__name { font-weight: 700; font-size: 0.88rem; line-height: 1.25; }
-        .cat-tile__count { font-size: 0.75rem; color: var(--c-muted); }
-
-        /* ----- Katalog: filtr + to'r ----- */
-        .catalog { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
-        .filters { position: sticky; top: 84px; display: grid; gap: var(--sp-5); }
-        .filters h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-muted); margin-bottom: var(--sp-2); }
-        .check {
-            display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: var(--r-sm);
-            cursor: pointer; font-size: 0.92rem; color: var(--c-ink); user-select: none;
-        }
-        .check:hover { background: var(--c-soft); }
-        .check input { width: 17px; height: 17px; accent-color: var(--c-primary); margin: 0; flex-shrink: 0; }
-        .check__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
-        .check__n { margin-left: auto; font-size: 0.78rem; color: var(--c-muted); font-variant-numeric: tabular-nums; }
-        .linkbtn { background: none; border: 0; color: var(--c-primary); font: inherit; font-weight: 600; font-size: 0.85rem; cursor: pointer; padding: 4px 10px; }
-
-        .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); }
-        .toolbar .found { font-weight: 700; color: var(--c-ink); margin-right: auto; }
-        .toolbar .search { padding: 2px 4px 2px 14px; max-width: 280px; border-width: 1px; box-shadow: none; }
-        .toolbar .search input { font-size: 0.9rem; padding: 7px 0; }
-        .toolbar select {
-            padding: 8px 12px; border-radius: var(--r-sm); border: 1px solid var(--c-line); background: var(--c-bg);
-            color: var(--c-ink); font: inherit; font-size: 0.88rem;
-        }
-        .viewsw { display: inline-flex; border: 1px solid var(--c-line); border-radius: var(--r-sm); overflow: hidden; }
-        .viewsw button { border: 0; background: var(--c-bg); color: var(--c-muted); width: 38px; height: 36px; cursor: pointer; font-size: 1rem; }
-        .viewsw button[aria-pressed="true"] { background: var(--c-primary); color: #fff; }
-
-        .sims { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--sp-5) var(--sp-4); }
-        .sim { display: flex; flex-direction: column; text-decoration: none; color: var(--c-ink); border-radius: var(--r-md); }
-        .sim[hidden] { display: none; }
-        .sim__thumb {
-            position: relative; display: block; border-radius: var(--r-md); overflow: hidden;
-            border: 1px solid var(--c-line); box-shadow: 0 1px 2px rgba(15, 30, 50, 0.06);
-            transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease);
-            background: var(--c-soft);
-        }
-        .sim__thumb::after { content: ''; position: absolute; inset: auto 0 0 0; height: 4px; background: var(--c); }
-        .sim__thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; }
-        .sim__play {
-            position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px;
-            border-radius: 50%; background: var(--c-accent); color: #fff; display: grid; place-items: center;
-            font-size: 1.35rem; padding-left: 4px; box-shadow: 0 6px 18px rgba(0,0,0,0.3);
-            opacity: 0; transform: scale(0.8); transition: opacity 0.2s var(--ease), transform 0.25s var(--ease-out);
-        }
-        .sim:hover .sim__thumb, .sim:focus-visible .sim__thumb { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(15, 30, 50, 0.16); }
-        .sim:hover .sim__play, .sim:focus-visible .sim__play { opacity: 1; transform: scale(1); }
-        .sim:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 4px; }
-        .sim__body { display: flex; flex-direction: column; gap: 6px; padding: var(--sp-3) 2px 0; }
-        .sim__title { font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; line-height: 1.3; }
-        .sim__desc { display: none; font-size: 0.88rem; color: var(--c-muted); line-height: 1.55; }
-        .sim__meta { display: flex; flex-wrap: wrap; gap: 6px; }
-        .tag { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: var(--r-pill); background: var(--c-soft); color: var(--c-muted); border: 1px solid var(--c-line); }
-        .tag--cat { color: var(--c); background: color-mix(in srgb, var(--c) 10%, var(--c-bg)); border-color: color-mix(in srgb, var(--c) 25%, transparent); }
-        html.dark .tag--cat, body.dark .tag--cat { color: color-mix(in srgb, var(--c) 55%, white); }
-
-        /* Ro'yxat ko'rinishi */
-        .sims.is-list { grid-template-columns: 1fr; gap: var(--sp-3); }
-        .sims.is-list .sim { flex-direction: row; gap: var(--sp-4); padding: var(--sp-3); border: 1px solid var(--c-line); background: var(--c-bg); }
-        .sims.is-list .sim:hover { border-color: var(--c); }
-        .sims.is-list .sim__thumb { width: 220px; flex-shrink: 0; }
-        .sims.is-list .sim__body { padding: 0; }
-        .sims.is-list .sim__desc { display: block; }
-        .empty { display: none; text-align: center; padding: var(--sp-8) var(--sp-4); color: var(--c-muted); border: 2px dashed var(--c-line); border-radius: var(--r-lg); }
-
-        /* ----- O'qituvchilar uchun resurslar ----- */
-        .res { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); }
-        .res a {
-            display: flex; gap: var(--sp-4); align-items: flex-start; padding: var(--sp-5); text-decoration: none;
-            background: var(--c-bg); border: 1px solid var(--c-line); border-radius: var(--r-lg); color: var(--c-ink);
-            transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
-        }
-        .res a:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--c-primary) 40%, var(--c-line)); }
-        .res__icon { width: 48px; height: 48px; border-radius: var(--r-md); display: grid; place-items: center; font-size: 1.5rem; flex-shrink: 0; background: var(--c-sky); }
-        .res h3 { font-size: 1.02rem; margin-bottom: 4px; letter-spacing: -0.01em; }
-        .res p { font-size: 0.88rem; color: var(--c-muted); line-height: 1.55; }
-        .res .go { display: inline-block; margin-top: 8px; font-weight: 700; font-size: 0.85rem; color: var(--c-primary); }
-
-        /* ----- Afzalliklar va qadamlar ----- */
-        .feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-5) var(--sp-6); }
-        .feature h3 { font-size: 1rem; margin-bottom: 4px; color: var(--c-ink); }
-        .feature p { font-size: 0.9rem; color: var(--c-muted); line-height: 1.6; }
-        .feature a { color: var(--c-primary); font-weight: 600; }
-        .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); counter-reset: s; list-style: none; }
-        .how li {
-            position: relative; padding: var(--sp-5) var(--sp-5) var(--sp-5) 64px; background: var(--c-bg);
-            border: 1px solid var(--c-line); border-radius: var(--r-lg); font-size: 0.92rem; color: var(--c-ink); line-height: 1.55;
-        }
-        .how li::before {
-            counter-increment: s; content: counter(s); position: absolute; left: var(--sp-5); top: var(--sp-5);
-            width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
-            background: var(--c-primary); color: #fff; font-weight: 800; font-size: 0.9rem;
-        }
-        html.dark .how li::before, body.dark .how li::before { color: #0d1520; }
-        .kbd-line { margin-top: var(--sp-4); font-size: 0.85rem; color: var(--c-muted); }
-
-        /* ----- Moslashuvchanlik ----- */
-        @media (max-width: 1100px) { .cats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-        @media (max-width: 900px) {
-            .hero .wrap { grid-template-columns: minmax(0, 1fr); padding-top: var(--sp-7); padding-bottom: var(--sp-7); }
-            .mosaic { display: none; }
-            .catalog { grid-template-columns: minmax(0, 1fr); }
-            .filters { position: static; display: block; }
-            .filters > div:not(.filters__mobile) { display: none; }
-            .res, .feats, .how { grid-template-columns: minmax(0, 1fr); }
-        }
-        @media (max-width: 760px) {
-            .cats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .toolbar .search { max-width: none; flex: 1 1 100%; order: 3; }
-            .sims.is-list .sim { flex-direction: column; }
-            .sims.is-list .sim__thumb { width: 100%; }
-            .block { padding: var(--sp-7) 0; }
-            /* Telefonda ham ikki ustun — ro'yxat qisqa va ko'rinarli */
-            .sims:not(.is-list) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4) var(--sp-3); }
-            .sims:not(.is-list) .sim__title { font-size: 0.88rem; }
-            .sims:not(.is-list) .tag--cat { display: none; }
-            .sim__play { width: 44px; height: 44px; margin: -22px 0 0 -22px; font-size: 1rem; }
-        }
-        @media (max-width: 420px) {
-            .wrap { padding: 0 var(--sp-4); }
-            .search button { padding: 10px 14px; }
-            .stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
-            .stat-strip div { font-size: 0.72rem; line-height: 1.3; }
-            .stat-strip b { font-size: 1.15rem; }
-        }
-        .filters__mobile { display: flex; gap: var(--sp-2); overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
-        .filters__mobile .chip-m {
-            flex-shrink: 0; padding: 8px 14px; border-radius: var(--r-pill); border: 1px solid var(--c-line);
-            background: var(--c-bg); color: var(--c-ink); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
-        }
-        .filters__mobile .chip-m[aria-pressed="true"] { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
-        html.dark .filters__mobile .chip-m[aria-pressed="true"], body.dark .filters__mobile .chip-m[aria-pressed="true"] { color: #0d1520; }
-        @media (min-width: 901px) { .filters__mobile { display: none; } }
-    </style>
+    <link rel="stylesheet" href="styles.css?v=20261101m">
+    <link rel="stylesheet" href="site.css?v=20261101m">
+    <link rel="stylesheet" href="model-tools.css?v=20261101m">
+    <link rel="stylesheet" href="home.css?v=20261101m">
 </head>
 <body class="home">
     <!-- ===== Navigatsiya ===== -->
@@ -230,9 +29,9 @@
                     O'n beshta interaktiv model, yigirma ikkita tayyor dars ishlanma va avtomatik
                     baholanadigan onlayn testlar — bitta joyda, o'zbek tilida.
                 </p>
-                <form class="search" id="heroSearch" role="search">
+                <form class="search" id="heroSearch" role="search" action="simulyatsiyalar.html" method="get">
                     <span aria-hidden="true">🔍</span>
-                    <input type="search" id="heroQ" placeholder="Simulyatsiyani qidiring: mayatnik, linza, tok…" aria-label="Simulyatsiyalarni qidirish" autocomplete="off">
+                    <input type="search" id="heroQ" name="q" placeholder="Simulyatsiyani qidiring: mayatnik, linza, tok…" aria-label="Simulyatsiyalarni qidirish" autocomplete="off">
                     <button type="submit">Qidirish</button>
                 </form>
                 <div class="hero-links">
@@ -258,112 +57,58 @@
         <section class="block">
             <div class="wrap">
                 <h2>Fizika bo'limlari</h2>
-                <p class="sub">Bo'limni tanlang — pastdagi ro'yxat faqat shu mavzudagi simulyatsiyalarni ko'rsatadi.</p>
+                <p class="sub">Bo'limni tanlang — shu mavzudagi barcha simulyatsiyalar ochiladi.</p>
                 <div class="cats">
-                    <button type="button" class="cat-tile" data-cat="mexanika" style="--c:#1c7ed6">
+                    <a class="cat-tile" href="simulyatsiyalar.html?bolim=mexanika" data-cat="mexanika" style="--c:#1c7ed6">
                         <span class="cat-tile__icon" aria-hidden="true">🚀</span>
                         <span class="cat-tile__name">Mexanika</span>
                         <span class="cat-tile__count">3 ta model</span>
-                    </button>
-                    <button type="button" class="cat-tile" data-cat="tebranish" style="--c:#9c36b5">
+                    </a>
+                    <a class="cat-tile" href="simulyatsiyalar.html?bolim=tebranish" data-cat="tebranish" style="--c:#9c36b5">
                         <span class="cat-tile__icon" aria-hidden="true">〰️</span>
                         <span class="cat-tile__name">Tebranishlar</span>
                         <span class="cat-tile__count">2 ta model</span>
-                    </button>
-                    <button type="button" class="cat-tile" data-cat="molekulyar" style="--c:#e03131">
+                    </a>
+                    <a class="cat-tile" href="simulyatsiyalar.html?bolim=molekulyar" data-cat="molekulyar" style="--c:#e03131">
                         <span class="cat-tile__icon" aria-hidden="true">🎈</span>
                         <span class="cat-tile__name">Molekulyar fizika</span>
                         <span class="cat-tile__count">1 ta model</span>
-                    </button>
-                    <button type="button" class="cat-tile" data-cat="elektr" style="--c:#f08c00">
+                    </a>
+                    <a class="cat-tile" href="simulyatsiyalar.html?bolim=elektr" data-cat="elektr" style="--c:#f08c00">
                         <span class="cat-tile__icon" aria-hidden="true">⚡</span>
                         <span class="cat-tile__name">Elektr va magnetizm</span>
                         <span class="cat-tile__count">3 ta model</span>
-                    </button>
-                    <button type="button" class="cat-tile" data-cat="optika" style="--c:#0ca678">
+                    </a>
+                    <a class="cat-tile" href="simulyatsiyalar.html?bolim=optika" data-cat="optika" style="--c:#0ca678">
                         <span class="cat-tile__icon" aria-hidden="true">🌈</span>
                         <span class="cat-tile__name">Optika</span>
                         <span class="cat-tile__count">2 ta model</span>
-                    </button>
-                    <button type="button" class="cat-tile" data-cat="atom" style="--c:#5f3dc4">
+                    </a>
+                    <a class="cat-tile" href="simulyatsiyalar.html?bolim=atom" data-cat="atom" style="--c:#5f3dc4">
                         <span class="cat-tile__icon" aria-hidden="true">⚛️</span>
                         <span class="cat-tile__name">Atom va yadro</span>
                         <span class="cat-tile__count">3 ta model</span>
-                    </button>
-                    <button type="button" class="cat-tile" data-cat="astronomiya" style="--c:#364fc7">
+                    </a>
+                    <a class="cat-tile" href="simulyatsiyalar.html?bolim=astronomiya" data-cat="astronomiya" style="--c:#364fc7">
                         <span class="cat-tile__icon" aria-hidden="true">🪐</span>
                         <span class="cat-tile__name">Astronomiya</span>
                         <span class="cat-tile__count">1 ta model</span>
-                    </button>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <!-- ===== Katalog ===== -->
+        <!-- ===== Tavsiya etilgan simulyatsiyalar (to'liq katalog — simulyatsiyalar.html) ===== -->
         <section class="block block--soft" id="modellar">
             <div class="wrap">
-                <h2>Interaktiv simulyatsiyalar</h2>
-                <p class="sub">Har bir modelda tayyor topshiriq, jonli o'lchovlar va laboratoriya jurnali bor — natijalarni jadvalga yozib, hisobotga nusxalang.</p>
-                <div class="catalog">
-                    <aside class="filters" aria-label="Filtrlar">
-                        <div>
-                            <h3>Bo'lim</h3>
-                        <label class="check"><input type="checkbox" name="cat" value="mexanika"><span class="check__dot" style="--c:#1c7ed6"></span><span>Mexanika</span><span class="check__n">3</span></label>
-                        <label class="check"><input type="checkbox" name="cat" value="tebranish"><span class="check__dot" style="--c:#9c36b5"></span><span>Tebranishlar</span><span class="check__n">2</span></label>
-                        <label class="check"><input type="checkbox" name="cat" value="molekulyar"><span class="check__dot" style="--c:#e03131"></span><span>Molekulyar fizika</span><span class="check__n">1</span></label>
-                        <label class="check"><input type="checkbox" name="cat" value="elektr"><span class="check__dot" style="--c:#f08c00"></span><span>Elektr va magnetizm</span><span class="check__n">3</span></label>
-                        <label class="check"><input type="checkbox" name="cat" value="optika"><span class="check__dot" style="--c:#0ca678"></span><span>Optika</span><span class="check__n">2</span></label>
-                        <label class="check"><input type="checkbox" name="cat" value="atom"><span class="check__dot" style="--c:#5f3dc4"></span><span>Atom va yadro</span><span class="check__n">3</span></label>
-                        <label class="check"><input type="checkbox" name="cat" value="astronomiya"><span class="check__dot" style="--c:#364fc7"></span><span>Astronomiya</span><span class="check__n">1</span></label>
-                        </div>
-                        <div>
-                            <h3>Sinf</h3>
-                            <label class="check"><input type="checkbox" name="grade" value="10"><span>10-sinf</span></label>
-                            <label class="check"><input type="checkbox" name="grade" value="11"><span>11-sinf</span></label>
-                        </div>
-                        <div><button type="button" class="linkbtn" id="clearFilters">✕ Filtrlarni tozalash</button></div>
-                        <div class="filters__mobile" role="group" aria-label="Sinf">
-                            <button type="button" class="chip-m" data-g="" aria-pressed="true">Hammasi</button>
-                            <button type="button" class="chip-m" data-g="10" aria-pressed="false">10-sinf</button>
-                            <button type="button" class="chip-m" data-g="11" aria-pressed="false">11-sinf</button>
-                        </div>
-                    </aside>
+                <div class="block-head">
                     <div>
-                        <div class="toolbar">
-                            <span class="found" id="found" aria-live="polite">15 ta simulyatsiya</span>
-                            <label class="search" role="search">
-                                <span aria-hidden="true">🔍</span>
-                                <input type="search" id="q" placeholder="Qidirish…" aria-label="Simulyatsiyalarni qidirish" autocomplete="off">
-                            </label>
-                            <select id="sort" aria-label="Saralash">
-                                <option value="order">Tavsiya etilgan</option>
-                                <option value="name">Nomi bo'yicha (A–Z)</option>
-                                <option value="grade">Sinf bo'yicha</option>
-                            </select>
-                            <span class="viewsw" role="group" aria-label="Ko'rinish">
-                                <button type="button" data-view="grid" aria-pressed="true" title="To'r" aria-label="To'r ko'rinishi">▦</button>
-                                <button type="button" data-view="list" aria-pressed="false" title="Ro'yxat" aria-label="Ro'yxat ko'rinishi">☰</button>
-                            </span>
-                        </div>
-                        <div class="sims" id="sims">
-                    <a class="sim" href="modellar/rezerford_model.html" data-cat="atom" data-grade="11" data-order="0" data-name="Rezerford tajribasi" style="--c:#5f3dc4">
-                        <span class="sim__thumb"><img src="img/rezerford.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
-                        <span class="sim__body">
-                            <span class="sim__title">Rezerford tajribasi</span>
-                            <span class="sim__desc">Alfa zarralarning oltin folgadan sochilishi. Zarra energiyasi va yadroga minimal yaqinlashuv masofasi jonli hisoblanadi.</span>
-                            <span class="sim__meta"><span class="tag tag--cat">⚛️ Atom va yadro</span><span class="tag">11-sinf</span></span>
-                        </span>
-                    </a>
-
-                    <a class="sim" href="modellar/kepler_model.html" data-cat="astronomiya" data-grade="11" data-order="1" data-name="Kepler qonunlari" style="--c:#364fc7">
-                        <span class="sim__thumb"><img src="img/kepler.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
-                        <span class="sim__body">
-                            <span class="sim__title">Kepler qonunlari</span>
-                            <span class="sim__desc">Uchala qonun alohida bo'limda: ellips orbita, teng yuzalar va T²=a³ munosabati. Sekkizta sayyora haqiqiy ma'lumotlar bilan.</span>
-                            <span class="sim__meta"><span class="tag tag--cat">🪐 Astronomiya</span><span class="tag">11-sinf</span></span>
-                        </span>
-                    </a>
-
+                        <h2>Tavsiya etilgan simulyatsiyalar</h2>
+                        <p class="sub">Har bir modelda tayyor topshiriq, jonli o'lchovlar va laboratoriya jurnali bor — natijalarni jadvalga yozib, hisobotga nusxalang.</p>
+                    </div>
+                    <a class="btn-all" href="simulyatsiyalar.html">Barcha simulyatsiyalar →</a>
+                </div>
+                <div class="sims sims--featured" id="featured">
                     <a class="sim" href="modellar/mayatnik_model.html" data-cat="tebranish" data-grade="10" data-order="2" data-name="Matematik mayatnik" style="--c:#9c36b5">
                         <span class="sim__thumb"><img src="img/mayatnik.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
                         <span class="sim__body">
@@ -372,43 +117,6 @@
                             <span class="sim__meta"><span class="tag tag--cat">〰️ Tebranishlar</span><span class="tag">10-sinf</span></span>
                         </span>
                     </a>
-
-                    <a class="sim" href="modellar/qiya_tekislik_model.html" data-cat="mexanika" data-grade="10" data-order="3" data-name="Qiya tekislik (FIK)" style="--c:#1c7ed6">
-                        <span class="sim__thumb"><img src="img/qiya_tekislik.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
-                        <span class="sim__body">
-                            <span class="sim__title">Qiya tekislik (FIK)</span>
-                            <span class="sim__desc">To'rtta kuch vektori bilan foydali ish koeffitsiyenti. Energiya balansi A=A<sub>f</sub>+A<sub>ishq</sub> jonli tekshiriladi.</span>
-                            <span class="sim__meta"><span class="tag tag--cat">🚀 Mexanika</span><span class="tag">10-sinf</span></span>
-                        </span>
-                    </a>
-
-                    <a class="sim" href="modellar/om_qonuni_model.html" data-cat="elektr" data-grade="10" data-order="4" data-name="Om qonuni" style="--c:#f08c00">
-                        <span class="sim__thumb"><img src="img/om_qonuni.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
-                        <span class="sim__body">
-                            <span class="sim__title">Om qonuni</span>
-                            <span class="sim__desc">I = U/R. Ampermetr ketma-ket, voltmetr parallel ulangan zanjir. Zarralar tezligi tokka, rezistor qizishi quvvatga bog'liq.</span>
-                            <span class="sim__meta"><span class="tag tag--cat">⚡ Elektr va magnetizm</span><span class="tag">10-sinf</span></span>
-                        </span>
-                    </a>
-
-                    <a class="sim" href="modellar/induksiya_model.html" data-cat="elektr" data-grade="10" data-order="5" data-name="Elektromagnit induksiya" style="--c:#f08c00">
-                        <span class="sim__thumb"><img src="img/induksiya.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
-                        <span class="sim__body">
-                            <span class="sim__title">Elektromagnit induksiya</span>
-                            <span class="sim__desc">Faradey qonuni va Lens qoidasi. Magnitni harakatlantiring — galvanometr strelkasi oqim o'zgarishiga javob beradi.</span>
-                            <span class="sim__meta"><span class="tag tag--cat">⚡ Elektr va magnetizm</span><span class="tag">10-sinf</span></span>
-                        </span>
-                    </a>
-
-                    <a class="sim" href="modellar/prujinali_mayatnik_model.html" data-cat="tebranish" data-grade="10" data-order="6" data-name="Prujinali mayatnik" style="--c:#9c36b5">
-                        <span class="sim__thumb"><img src="img/prujinali_mayatnik.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
-                        <span class="sim__body">
-                            <span class="sim__title">Prujinali mayatnik</span>
-                            <span class="sim__desc">T = 2π√(m/k): massa va bikrlikni o'zgartirib davrni o'lchang. Kinetik va potensial energiya almashinuvi, so'nuvchi tebranish va x(t) grafigi.</span>
-                            <span class="sim__meta"><span class="tag tag--cat">〰️ Tebranishlar</span><span class="tag">10-sinf</span></span>
-                        </span>
-                    </a>
-
                     <a class="sim" href="modellar/otilgan_jism_model.html" data-cat="mexanika" data-grade="10" data-order="7" data-name="Burchak ostida otilgan jism" style="--c:#1c7ed6">
                         <span class="sim__thumb"><img src="img/otilgan_jism.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
                         <span class="sim__body">
@@ -417,7 +125,6 @@
                             <span class="sim__meta"><span class="tag tag--cat">🚀 Mexanika</span><span class="tag">10-sinf</span></span>
                         </span>
                     </a>
-
                     <a class="sim" href="modellar/gaz_qonunlari_model.html" data-cat="molekulyar" data-grade="10" data-order="8" data-name="Ideal gaz qonunlari" style="--c:#e03131">
                         <span class="sim__thumb"><img src="img/gaz_qonunlari.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
                         <span class="sim__body">
@@ -426,34 +133,14 @@
                             <span class="sim__meta"><span class="tag tag--cat">🎈 Molekulyar fizika</span><span class="tag">10-sinf</span></span>
                         </span>
                     </a>
-
-                    <a class="sim" href="modellar/kondensator_model.html" data-cat="elektr" data-grade="10" data-order="9" data-name="Yassi kondensator" style="--c:#f08c00">
-                        <span class="sim__thumb"><img src="img/kondensator.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                    <a class="sim" href="modellar/om_qonuni_model.html" data-cat="elektr" data-grade="10" data-order="4" data-name="Om qonuni" style="--c:#f08c00">
+                        <span class="sim__thumb"><img src="img/om_qonuni.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
                         <span class="sim__body">
-                            <span class="sim__title">Yassi kondensator</span>
-                            <span class="sim__desc">C = εε₀S/d. Qoplamalar yuzasi, oralig'i va dielektrikni o'zgartiring; manbaga ulangan va uzilgan holatlarda q, U, E, W qanday o'zgaradi?</span>
+                            <span class="sim__title">Om qonuni</span>
+                            <span class="sim__desc">I = U/R. Ampermetr ketma-ket, voltmetr parallel ulangan zanjir. Zarralar tezligi tokka, rezistor qizishi quvvatga bog'liq.</span>
                             <span class="sim__meta"><span class="tag tag--cat">⚡ Elektr va magnetizm</span><span class="tag">10-sinf</span></span>
                         </span>
                     </a>
-
-                    <a class="sim" href="modellar/impuls_model.html" data-cat="mexanika" data-grade="10" data-order="10" data-name="Impulsning saqlanish qonuni" style="--c:#1c7ed6">
-                        <span class="sim__thumb"><img src="img/impuls.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
-                        <span class="sim__body">
-                            <span class="sim__title">Impulsning saqlanish qonuni</span>
-                            <span class="sim__desc">Ikki aravachaning elastik, noelastik va qisman elastik to'qnashuvi: impuls saqlanishini tekshiring, kinetik energiyaning qancha qismi issiqlikka aylanishini o'lchang.</span>
-                            <span class="sim__meta"><span class="tag tag--cat">🚀 Mexanika</span><span class="tag">10-sinf</span></span>
-                        </span>
-                    </a>
-
-                    <a class="sim" href="modellar/yoruglik_sinishi_model.html" data-cat="optika" data-grade="11" data-order="11" data-name="Yorug&#x27;likning sinishi" style="--c:#0ca678">
-                        <span class="sim__thumb"><img src="img/yoruglik_sinishi.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
-                        <span class="sim__body">
-                            <span class="sim__title">Yorug'likning sinishi</span>
-                            <span class="sim__desc">Snellius qonuni n₁·sinα = n₂·sinβ, chegaraviy burchak va to'liq ichki qaytish. Nurlar ravshanligi Frenel formulalari bo'yicha, yorug'lik tezligi v = c/n.</span>
-                            <span class="sim__meta"><span class="tag tag--cat">🌈 Optika</span><span class="tag">11-sinf</span></span>
-                        </span>
-                    </a>
-
                     <a class="sim" href="modellar/linza_model.html" data-cat="optika" data-grade="11" data-order="12" data-name="Yupqa linza" style="--c:#0ca678">
                         <span class="sim__thumb"><img src="img/linza.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
                         <span class="sim__body">
@@ -462,28 +149,80 @@
                             <span class="sim__meta"><span class="tag tag--cat">🌈 Optika</span><span class="tag">11-sinf</span></span>
                         </span>
                     </a>
-
-                    <a class="sim" href="modellar/fotoeffekt_model.html" data-cat="atom" data-grade="11" data-order="13" data-name="Fotoeffekt" style="--c:#5f3dc4">
-                        <span class="sim__thumb"><img src="img/fotoeffekt.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
+                    <a class="sim" href="modellar/kepler_model.html" data-cat="astronomiya" data-grade="11" data-order="1" data-name="Kepler qonunlari" style="--c:#364fc7">
+                        <span class="sim__thumb"><img src="img/kepler.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
                         <span class="sim__body">
-                            <span class="sim__title">Fotoeffekt</span>
-                            <span class="sim__desc">Eynshteyn tenglamasi hν = A + E<sub>k</sub>: to'lqin uzunligi, metall va kuchlanishni o'zgartirib, qizil chegara va to'xtatuvchi kuchlanishni toping.</span>
-                            <span class="sim__meta"><span class="tag tag--cat">⚛️ Atom va yadro</span><span class="tag">11-sinf</span></span>
+                            <span class="sim__title">Kepler qonunlari</span>
+                            <span class="sim__desc">Uchala qonun alohida bo'limda: ellips orbita, teng yuzalar va T²=a³ munosabati. Sekkizta sayyora haqiqiy ma'lumotlar bilan.</span>
+                            <span class="sim__meta"><span class="tag tag--cat">🪐 Astronomiya</span><span class="tag">11-sinf</span></span>
                         </span>
                     </a>
-
-                    <a class="sim" href="modellar/radioaktiv_yemirilish_model.html" data-cat="atom" data-grade="11" data-order="14" data-name="Radioaktiv yemirilish" style="--c:#5f3dc4">
-                        <span class="sim__thumb"><img src="img/radioaktiv_yemirilish.jpg" alt="" width="480" height="300" loading="lazy" decoding="async"><span class="sim__play" aria-hidden="true">▶</span></span>
-                        <span class="sim__body">
-                            <span class="sim__title">Radioaktiv yemirilish</span>
-                            <span class="sim__desc">N = N₀·2<sup>−t/T½</sup>: yuzlab yadroning tasodifiy yemirilishi va statistik qonun. Yarim yemirilish davrini o'lchang, tebranishlarni kuzating.</span>
-                            <span class="sim__meta"><span class="tag tag--cat">⚛️ Atom va yadro</span><span class="tag">11-sinf</span></span>
-                        </span>
-                    </a>
-                        </div>
-                        <p class="empty" id="empty">Hech narsa topilmadi. Boshqa so'z bilan qidirib ko'ring yoki filtrlarni tozalang.</p>
-                    </div>
                 </div>
+                <p class="all-more"><a class="btn-all btn-all--big" href="simulyatsiyalar.html" data-sim-total>Barcha 15 ta simulyatsiyani ko'rish →</a></p>
+            </div>
+        </section>
+
+        <!-- ===== Dars ishlanmalar (to'liq ro'yxat — dars_ishlanmalar/index.html) ===== -->
+        <section class="block" id="darslar">
+            <div class="wrap">
+                <div class="block-head">
+                    <div>
+                        <h2>Dars ishlanmalar</h2>
+                        <p class="sub">Tayyor dars rejalari — PDF va tahrirlanadigan DOCX formatlarida, interaktiv model bilan birga.</p>
+                    </div>
+                    <a class="btn-all" href="dars_ishlanmalar/index.html">Barcha dars ishlanmalar →</a>
+                </div>
+                <div class="lessons lessons--featured" id="featuredLessons">
+                    <article class="lesson" data-grade="10" data-order="0" data-name="Matematik mayatnik yordamida erkin tushish tezlanishini aniqlash" data-model="1" data-docx="1" style="--c:#1c7ed6">
+                        <span class="lesson__icon" aria-hidden="true">🕰️</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Matematik mayatnik yordamida erkin tushish tezlanishini aniqlash</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">10-sinf</span><span class="tag tag--type">Amaliy laboratoriya</span></span>
+                            <a class="lesson__model" href="modellar/mayatnik_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="dars_ishlanmalar/10-sinf/matematik_mayatnik.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="dars_ishlanmalar/10-sinf/matematik_mayatnik.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="10" data-order="4" data-name="Qiya tekislikning foydali ish koeffitsiyentini aniqlash" data-model="1" data-docx="1" style="--c:#1c7ed6">
+                        <span class="lesson__icon" aria-hidden="true">📐</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Qiya tekislikning foydali ish koeffitsiyentini aniqlash</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">10-sinf</span><span class="tag tag--type">Interaktiv laboratoriya</span></span>
+                            <a class="lesson__model" href="modellar/qiya_tekislik_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="dars_ishlanmalar/10-sinf/qiya_tekislik.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="dars_ishlanmalar/10-sinf/qiya_tekislik.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="11" data-order="19" data-name="Yupqa linza. Tasvir yasash va linza formulasi" data-model="1" data-docx="1" style="--c:#5f3dc4">
+                        <span class="lesson__icon" aria-hidden="true">👓</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Yupqa linza. Tasvir yasash va linza formulasi</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">11-sinf</span><span class="tag tag--type">Yangi bilim + interaktiv tajriba</span></span>
+                            <a class="lesson__model" href="modellar/linza_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="dars_ishlanmalar/11-sinf/yupqa_linza.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="dars_ishlanmalar/11-sinf/yupqa_linza.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                    <article class="lesson" data-grade="11" data-order="20" data-name="Fotoeffekt. Eynshteyn tenglamasi" data-model="1" data-docx="1" style="--c:#5f3dc4">
+                        <span class="lesson__icon" aria-hidden="true">☀️</span>
+                        <span class="lesson__body">
+                            <h3 class="lesson__title">Fotoeffekt. Eynshteyn tenglamasi</h3>
+                            <span class="lesson__meta"><span class="tag tag--grade">11-sinf</span><span class="tag tag--type">Yangi bilim + interaktiv tajriba</span></span>
+                            <a class="lesson__model" href="modellar/fotoeffekt_model.html">🎮 Interaktiv model bor</a>
+                        </span>
+                        <span class="lesson__actions">
+                            <a class="lbtn lbtn--pdf" href="dars_ishlanmalar/11-sinf/fotoeffekt.pdf" download>📄 PDF</a>
+                            <a class="lbtn" href="dars_ishlanmalar/11-sinf/fotoeffekt.docx" download>✏️ DOCX</a>
+                        </span>
+                    </article>
+                </div>
+                <p class="all-more"><a class="btn-all btn-all--big" href="dars_ishlanmalar/index.html" data-lesson-total>Barcha 22 ta dars ishlanmani ko'rish →</a></p>
             </div>
         </section>
 
@@ -572,50 +311,11 @@
         </section>
     </main>
 
-    <!-- ===== Futer ===== -->
-    <footer class="site-foot">
-        <div class="wrap">
-            <div class="cols">
-                <div>
-                    <a class="brand" href="index.html">
-                        <img src="img/icons/icon-192.png" alt="" width="36" height="36">
-                        <span>Fizika 10–11<small>Interaktiv simulyatsiyalar</small></span>
-                    </a>
-                    <p>Fizik jarayonlarni modellashtirishning dasturiy ta'minoti</p>
-                    <p class="quote">"Bilim — yorug'lik, bilim olish — eng ulug' maqsad"</p>
-                </div>
-                <div>
-                    <h4>Simulyatsiyalar</h4>
-                    <ul>
-                    <li><a href="#modellar" data-cat-link="mexanika">Mexanika</a></li>
-                    <li><a href="#modellar" data-cat-link="tebranish">Tebranishlar</a></li>
-                    <li><a href="#modellar" data-cat-link="molekulyar">Molekulyar fizika</a></li>
-                    <li><a href="#modellar" data-cat-link="elektr">Elektr va magnetizm</a></li>
-                    <li><a href="#modellar" data-cat-link="optika">Optika</a></li>
-                    <li><a href="#modellar" data-cat-link="atom">Atom va yadro</a></li>
-                    <li><a href="#modellar" data-cat-link="astronomiya">Astronomiya</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4>Resurslar</h4>
-                    <ul>
-                        <li><a href="dars_ishlanmalar/index.html">Dars ishlanmalar</a></li>
-                        <li><a href="testlar/testlar_online.html">Onlayn interaktiv test</a></li>
-                        <li><a href="testlar/testlar.pdf" download>Testlar to'plami</a></li>
-                        <li><a href="hujjatlar/loyiha_algoritmi.html">Loyiha algoritmi</a></li>
-                        <li><a href="tekshiruv.html">Fayllar tekshiruvi</a></li>
-                        <li><a href="maxfiylik.html">Maxfiylik siyosati</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="bottom">
-                <span>10–11 sinflar uchun · Versiya 2.0 · 2026-yil</span>
-                <span>Ta'lim maqsadida bepul foydalanish uchun</span>
-            </div>
-        </div>
-    </footer>
+    <footer class="site-foot" data-site-footer></footer>
 
-    <script src="theme.js?v=20261101k"></script>
-    <script src="index.js?v=20261101k"></script>
+    <script src="theme.js?v=20261101m"></script>
+    <script src="catalog.js?v=20261101m"></script>
+    <script src="lessons.js?v=20261101m"></script>
+    <script src="index.js?v=20261101m"></script>
 </body>
 </html>

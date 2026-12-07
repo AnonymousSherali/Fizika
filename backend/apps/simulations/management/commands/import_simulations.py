@@ -2,7 +2,7 @@
 Mavjud statik saytdan modellar katalogini bazaga ko'chiradi (TZ 13: scripts/import_simulations).
 
 Manbalar (FRONTEND_DIR, standart — repozitoriy ildizi):
-  index.html               — katalog kartalari: nom, tavsif, bo'lim, sinf, rasm, tartib
+  simulyatsiyalar.html     — katalog kartalari: nom, tavsif, bo'lim, sinf, rasm, tartib
   modellar/*_model.html    — topshiriq qadamlari; *_model.js — jurnal ustunlari (window.labFields)
   backend/apps/simulations/data/expected.json — kutilgan natijalar (faqat o'qituvchiga API orqali;
                              ochiq saytda yo'q — avval model-tools.js da edi va ?oqituvchi=1 bilan hammaga ochilardi)
@@ -83,7 +83,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **opts):
         root = Path(opts["frontend"])
-        index = root / "index.html"
+        index = root / "simulyatsiyalar.html"   # to'liq katalog (bosh sahifada faqat tavsiya etilganlari)
         if not index.exists():
             raise CommandError(f"{index} topilmadi")
         ru = self._load_ru(root / "i18n-ru.js")
@@ -127,7 +127,7 @@ class Command(BaseCommand):
                 "icon": strip_tags(re.search(r'tag--cat">(.*?)</span>', block, re.S).group(1)).split(" ")[0],
             })
         if not cards:
-            raise CommandError("index.html da model kartalari topilmadi")
+            raise CommandError("simulyatsiyalar.html da model kartalari topilmadi")
         return cards
 
     def _parse_page(self, path: Path) -> tuple[list[str], list[dict]]:

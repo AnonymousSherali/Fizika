@@ -132,17 +132,17 @@ const ok = (name, cond, info) => {
     await save();
     await flush();
     p = await site('uz');
-    await p.goto(SITE + 'index.html');
+    await p.goto(SITE + 'simulyatsiyalar.html');
     await p.waitForTimeout(2500);
     ok(
-        "Model nomi o'zgartirildi → bosh sahifa katalogida",
+        "Model nomi o'zgartirildi → simulyatsiyalar katalogida",
         (await p.textContent('.sim[href*="kepler"] .sim__title')) === 'Kepler qonunlari (ADMIN)',
-        'index.html',
+        'simulyatsiyalar.html',
     );
     ok(
         "Model tavsifi o'zgartirildi → katalogda",
         (await p.textContent('.sim[href*="kepler"] .sim__desc')) === 'ADMIN tavsifi: orbitalar.',
-        'index.html',
+        'simulyatsiyalar.html',
     );
     await p.goto(SITE + 'modellar/mayatnik_model.html');
     await p.waitForTimeout(2500);
@@ -193,11 +193,19 @@ const ok = (name, cond, info) => {
     await save();
     await flush();
     p = await site('uz');
-    await p.goto(SITE + 'index.html');
+    await p.goto(SITE + 'simulyatsiyalar.html');
     await p.waitForTimeout(2500);
     ok(
         'Model nofaol qilindi → katalogdan yashirildi',
         (await p.locator('.sim[href*="kepler"]').count()) === 0,
+        'simulyatsiyalar.html',
+    );
+    await p.goto(SITE + 'index.html');
+    await p.waitForTimeout(2500);
+    ok(
+        "Model nofaol qilindi → bosh sahifadagi tavsiyalardan ham yashirildi, «Barcha N ta» soni kamaydi",
+        (await p.locator('.sim[href*="kepler"]').count()) === 0 &&
+            /\b14\b/.test(await p.textContent('[data-sim-total]')),
         'index.html',
     );
     await p.context().close();
